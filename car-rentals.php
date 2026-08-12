@@ -374,36 +374,36 @@ include __DIR__ . '/includes/public_header.php';
 <div class="car-hero">
   <div class="container car-hero-content">
     <div class="car-hero-badge">
-      <i class="fas fa-car"></i> Transport Services
+      <i class="fas fa-car"></i> <?= block('car-rentals', 'hero.badge') ?>
     </div>
-    <h1>Premium <span>Car Rentals</span><br>in Ghana</h1>
-    <p>Explore every destination with confidence. From executive saloon cars to spacious SUVs and minibuses — well-maintained, affordable, and available 24/7.</p>
+    <h1><?= block('car-rentals', 'hero.title') ?></h1>
+    <p><?= block('car-rentals', 'hero.subtitle') ?></p>
     <div class="car-hero-actions">
       <a href="#book-car" class="btn btn-primary btn-lg">
-        <i class="fas fa-calendar-check"></i> Reserve a Vehicle
+        <i class="fas fa-calendar-check"></i> <?= block('car-rentals', 'hero.cta1') ?>
       </a>
       <a href="https://wa.me/<?php echo get_setting('whatsapp','233543166474'); ?>" class="btn btn-outline-light btn-lg" target="_blank">
-        <i class="fab fa-whatsapp"></i> WhatsApp Us
+        <i class="fab fa-whatsapp"></i> <?= block('car-rentals', 'hero.cta2') ?>
       </a>
     </div>
     <div class="car-hero-stats">
       <div>
-        <span class="hero-stat-num">4+</span>
-        <span class="hero-stat-label">Vehicle Models</span>
+        <span class="hero-stat-num"><?= block('car-rentals', 'hero.stat.1.value') ?></span>
+        <span class="hero-stat-label"><?= block('car-rentals', 'hero.stat.1.label') ?></span>
       </div>
       <div>
-        <span class="hero-stat-num">24/7</span>
-        <span class="hero-stat-label">Availability</span>
+        <span class="hero-stat-num"><?= block('car-rentals', 'hero.stat.2.value') ?></span>
+        <span class="hero-stat-label"><?= block('car-rentals', 'hero.stat.2.label') ?></span>
       </div>
       <div>
-        <span class="hero-stat-num">100%</span>
-        <span class="hero-stat-label">Well-Maintained</span>
+        <span class="hero-stat-num"><?= block('car-rentals', 'hero.stat.3.value') ?></span>
+        <span class="hero-stat-label"><?= block('car-rentals', 'hero.stat.3.label') ?></span>
       </div>
     </div>
     <nav class="breadcrumb" style="margin-top:2rem;">
       <a href="/">Home</a><span>/</span>
       <a href="/services.php">Services</a><span>/</span>
-      <span>Car Rentals</span>
+      <span><?= block('car-rentals', 'hero.breadcrumb') ?></span>
     </nav>
   </div>
 </div>
@@ -412,10 +412,10 @@ include __DIR__ . '/includes/public_header.php';
 <section class="fleet-section">
   <div class="container">
     <div class="section-header">
-      <div class="section-label">Our Fleet</div>
-      <h2>Choose Your Ride</h2>
+      <div class="section-label"><?= block('car-rentals', 'fleet.eyebrow') ?></div>
+      <h2><?= block('car-rentals', 'fleet.heading') ?></h2>
       <p style="color:var(--grey-text);max-width:520px;margin:0 auto;line-height:1.7;">
-        Every vehicle in our fleet is regularly inspected, cleaned, and ready for the road — whether it's a city run or a cross-country trip.
+        <?= block('car-rentals', 'fleet.subtitle') ?>
       </p>
     </div>
 
@@ -423,19 +423,19 @@ include __DIR__ . '/includes/public_header.php';
       <!-- Chevrolet Cruze -->
       <div class="fleet-card animate-on-scroll">
         <div class="fleet-card-img">
-          <img src="/assets/images/cars/chevrolet-cruze.jpg" alt="Chevrolet Cruze" loading="lazy">
-          <span class="fleet-card-badge">Saloon</span>
+          <img src="<?= block('car-rentals', 'car.1.image') ?>" alt="Chevrolet Cruze" loading="lazy">
+          <span class="fleet-card-badge"><?= block('car-rentals', 'car.1.badge') ?></span>
         </div>
         <div class="fleet-card-body">
-          <div class="fleet-card-name">Chevrolet Cruze</div>
-          <div class="fleet-card-type">Executive Saloon</div>
+          <div class="fleet-card-name"><?= block('car-rentals', 'car.1.name') ?></div>
+          <div class="fleet-card-type"><?= block('car-rentals', 'car.1.type') ?></div>
           <div class="fleet-card-specs">
             <div class="fleet-spec"><i class="fas fa-user-friends"></i> 5 Seats</div>
             <div class="fleet-spec"><i class="fas fa-snowflake"></i> AC</div>
             <div class="fleet-spec"><i class="fas fa-gas-pump"></i> Petrol</div>
           </div>
           <div class="fleet-card-footer">
-            <div class="fleet-price">Contact Us <span>/ for rate</span></div>
+            <div class="fleet-price"><?= block('car-rentals', 'car.1.price') ?> <span>/ for rate</span></div>
             <a href="#book-car" class="btn-fleet"><i class="fas fa-arrow-right"></i> Book Now</a>
           </div>
         </div>
@@ -444,19 +444,19 @@ include __DIR__ . '/includes/public_header.php';
       <!-- Honda CRV -->
       <div class="fleet-card animate-on-scroll delay-1">
         <div class="fleet-card-img">
-          <img src="/assets/images/cars/honda-crv.jpg" alt="Honda CRV" loading="lazy">
-          <span class="fleet-card-badge">SUV</span>
+          <img src="<?= block('car-rentals', 'car.2.image') ?>" alt="Honda CRV" loading="lazy">
+          <span class="fleet-card-badge"><?= block('car-rentals', 'car.2.badge') ?></span>
         </div>
         <div class="fleet-card-body">
-          <div class="fleet-card-name">Honda CR-V</div>
-          <div class="fleet-card-type">Compact SUV</div>
+          <div class="fleet-card-name"><?= block('car-rentals', 'car.2.name') ?></div>
+          <div class="fleet-card-type"><?= block('car-rentals', 'car.2.type') ?></div>
           <div class="fleet-card-specs">
             <div class="fleet-spec"><i class="fas fa-user-friends"></i> 5 Seats</div>
             <div class="fleet-spec"><i class="fas fa-snowflake"></i> AC</div>
             <div class="fleet-spec"><i class="fas fa-road"></i> AWD</div>
           </div>
           <div class="fleet-card-footer">
-            <div class="fleet-price">Contact Us <span>/ for rate</span></div>
+            <div class="fleet-price"><?= block('car-rentals', 'car.2.price') ?> <span>/ for rate</span></div>
             <a href="#book-car" class="btn-fleet"><i class="fas fa-arrow-right"></i> Book Now</a>
           </div>
         </div>
@@ -465,19 +465,19 @@ include __DIR__ . '/includes/public_header.php';
       <!-- Chevrolet Equinox -->
       <div class="fleet-card animate-on-scroll delay-2">
         <div class="fleet-card-img">
-          <img src="/assets/images/cars/chevrolet-equinox.webp" alt="Chevrolet Equinox" loading="lazy">
-          <span class="fleet-card-badge">SUV</span>
+          <img src="<?= block('car-rentals', 'car.3.image') ?>" alt="Chevrolet Equinox" loading="lazy">
+          <span class="fleet-card-badge"><?= block('car-rentals', 'car.3.badge') ?></span>
         </div>
         <div class="fleet-card-body">
-          <div class="fleet-card-name">Chevrolet Equinox</div>
-          <div class="fleet-card-type">Mid-Size SUV</div>
+          <div class="fleet-card-name"><?= block('car-rentals', 'car.3.name') ?></div>
+          <div class="fleet-card-type"><?= block('car-rentals', 'car.3.type') ?></div>
           <div class="fleet-card-specs">
             <div class="fleet-spec"><i class="fas fa-user-friends"></i> 5 Seats</div>
             <div class="fleet-spec"><i class="fas fa-snowflake"></i> AC</div>
             <div class="fleet-spec"><i class="fas fa-suitcase"></i> Spacious</div>
           </div>
           <div class="fleet-card-footer">
-            <div class="fleet-price">Contact Us <span>/ for rate</span></div>
+            <div class="fleet-price"><?= block('car-rentals', 'car.3.price') ?> <span>/ for rate</span></div>
             <a href="#book-car" class="btn-fleet"><i class="fas fa-arrow-right"></i> Book Now</a>
           </div>
         </div>
@@ -486,19 +486,19 @@ include __DIR__ . '/includes/public_header.php';
       <!-- Hyundai Accent -->
       <div class="fleet-card animate-on-scroll delay-3">
         <div class="fleet-card-img">
-          <img src="/assets/images/cars/hyundai-accent.avif" alt="Hyundai Accent" loading="lazy">
-          <span class="fleet-card-badge" style="background:#0a5c36;">Economy</span>
+          <img src="<?= block('car-rentals', 'car.4.image') ?>" alt="Hyundai Accent" loading="lazy">
+          <span class="fleet-card-badge" style="background:#0a5c36;"><?= block('car-rentals', 'car.4.badge') ?></span>
         </div>
         <div class="fleet-card-body">
-          <div class="fleet-card-name">Hyundai Accent</div>
-          <div class="fleet-card-type">Economy Sedan</div>
+          <div class="fleet-card-name"><?= block('car-rentals', 'car.4.name') ?></div>
+          <div class="fleet-card-type"><?= block('car-rentals', 'car.4.type') ?></div>
           <div class="fleet-card-specs">
             <div class="fleet-spec"><i class="fas fa-user-friends"></i> 5 Seats</div>
             <div class="fleet-spec"><i class="fas fa-snowflake"></i> AC</div>
             <div class="fleet-spec"><i class="fas fa-leaf"></i> Fuel Efficient</div>
           </div>
           <div class="fleet-card-footer">
-            <div class="fleet-price">Contact Us <span>/ for rate</span></div>
+            <div class="fleet-price"><?= block('car-rentals', 'car.4.price') ?> <span>/ for rate</span></div>
             <a href="#book-car" class="btn-fleet"><i class="fas fa-arrow-right"></i> Book Now</a>
           </div>
         </div>
@@ -513,23 +513,23 @@ include __DIR__ . '/includes/public_header.php';
     <div class="benefits-grid">
       <div class="benefit-item animate-on-scroll">
         <div class="benefit-icon"><i class="fas fa-tools"></i></div>
-        <h4>Well-Maintained</h4>
-        <p>Every vehicle undergoes routine checks before each rental.</p>
+        <h4><?= block('car-rentals', 'benefit.1.title') ?></h4>
+        <p><?= block('car-rentals', 'benefit.1.text') ?></p>
       </div>
       <div class="benefit-item animate-on-scroll delay-1">
         <div class="benefit-icon"><i class="fas fa-calendar-alt"></i></div>
-        <h4>Flexible Packages</h4>
-        <p>Daily, weekly, and monthly rental options to fit any schedule.</p>
+        <h4><?= block('car-rentals', 'benefit.2.title') ?></h4>
+        <p><?= block('car-rentals', 'benefit.2.text') ?></p>
       </div>
       <div class="benefit-item animate-on-scroll delay-2">
         <div class="benefit-icon"><i class="fas fa-map-marker-alt"></i></div>
-        <h4>Pickup or Delivery</h4>
-        <p>Collect from our office or we deliver directly to you.</p>
+        <h4><?= block('car-rentals', 'benefit.3.title') ?></h4>
+        <p><?= block('car-rentals', 'benefit.3.text') ?></p>
       </div>
       <div class="benefit-item animate-on-scroll delay-3">
         <div class="benefit-icon"><i class="fas fa-headset"></i></div>
-        <h4>24/7 Support</h4>
-        <p>Round-the-clock assistance and roadside support on every trip.</p>
+        <h4><?= block('car-rentals', 'benefit.4.title') ?></h4>
+        <p><?= block('car-rentals', 'benefit.4.text') ?></p>
       </div>
     </div>
   </div>
@@ -541,39 +541,39 @@ include __DIR__ . '/includes/public_header.php';
     <div class="info-form-grid">
       <!-- Left: Info -->
       <div class="animate-on-scroll">
-        <div class="section-label">How It Works</div>
-        <h2 style="margin-bottom:1rem;">Easy Booking, Smooth Ride</h2>
+        <div class="section-label"><?= block('car-rentals', 'how.eyebrow') ?></div>
+        <h2 style="margin-bottom:1rem;"><?= block('car-rentals', 'how.heading') ?></h2>
         <p style="color:var(--grey-text);line-height:1.8;margin-bottom:2rem;">
-          Whether you're a business traveler, tourist, or a local needing a reliable car, our process is simple and stress-free. No hidden fees, no surprises.
+          <?= block('car-rentals', 'how.text') ?>
         </p>
 
         <ol class="steps-list">
           <li class="step-item">
             <div class="step-num">1</div>
             <div class="step-body">
-              <strong>Select Your Vehicle</strong>
-              <p>Browse our fleet above and pick the car that suits your trip — size, style, or budget.</p>
+              <strong><?= block('car-rentals', 'step.1.title') ?></strong>
+              <p><?= block('car-rentals', 'step.1.text') ?></p>
             </div>
           </li>
           <li class="step-item">
             <div class="step-num">2</div>
             <div class="step-body">
-              <strong>Send a Booking Request</strong>
-              <p>Fill out the form with your preferred vehicle, travel dates, and pickup location.</p>
+              <strong><?= block('car-rentals', 'step.2.title') ?></strong>
+              <p><?= block('car-rentals', 'step.2.text') ?></p>
             </div>
           </li>
           <li class="step-item">
             <div class="step-num">3</div>
             <div class="step-body">
-              <strong>Receive Confirmation</strong>
-              <p>Our team will confirm availability and pricing within a few hours.</p>
+              <strong><?= block('car-rentals', 'step.3.title') ?></strong>
+              <p><?= block('car-rentals', 'step.3.text') ?></p>
             </div>
           </li>
           <li class="step-item">
             <div class="step-num">4</div>
             <div class="step-body">
-              <strong>Drive with Confidence</strong>
-              <p>Enjoy your journey backed by 24/7 roadside assistance and full customer support.</p>
+              <strong><?= block('car-rentals', 'step.4.title') ?></strong>
+              <p><?= block('car-rentals', 'step.4.text') ?></p>
             </div>
           </li>
         </ol>
@@ -583,9 +583,9 @@ include __DIR__ . '/includes/public_header.php';
             <i class="fas fa-info-circle" style="color:var(--teal);font-size:1.1rem;"></i>
           </div>
           <div>
-            <div style="font-weight:700;color:var(--navy);margin-bottom:.3rem;">Driver Included</div>
+            <div style="font-weight:700;color:var(--navy);margin-bottom:.3rem;"><?= block('car-rentals', 'note.title') ?></div>
             <p style="font-size:.88rem;color:var(--grey-text);margin:0;line-height:1.6;">
-              All our rentals come with an experienced, professional driver familiar with routes across Accra, Takoradi, and beyond.
+              <?= block('car-rentals', 'note.text') ?>
             </p>
           </div>
         </div>
@@ -595,8 +595,8 @@ include __DIR__ . '/includes/public_header.php';
       <div class="animate-on-scroll delay-2">
         <div class="booking-card">
           <div class="booking-card-header">
-            <h3><i class="fas fa-car-side"></i> Book a Vehicle</h3>
-            <p>We'll confirm your booking within a few hours</p>
+            <h3><i class="fas fa-car-side"></i> <?= block('car-rentals', 'form.heading') ?></h3>
+            <p><?= block('car-rentals', 'form.subtitle') ?></p>
           </div>
           <div class="booking-card-body">
             <form action="/contact.php" method="POST">

@@ -40,13 +40,13 @@ $body_class = 'navbar-dark-init';
 include __DIR__ . '/includes/public_header.php';
 ?>
 
-<div class="page-hero has-photo" style="background-image:url('/assets/images/services/contact.jpg');">
+<div class="page-hero has-photo" style="background-image:url('<?= block('contact', 'hero.image') ?>');">
   <div class="page-hero-overlay"></div>
   <div class="container page-hero-content">
-    <div class="section-label">Get In Touch</div>
-    <h1>Contact Us</h1>
-    <p>Have questions? Our team is ready to help you navigate your next journey.</p>
-    <nav class="breadcrumb"><a href="/">Home</a><span>/</span><span>Contact</span></nav>
+    <div class="section-label"><?= block('contact', 'hero.eyebrow') ?></div>
+    <h1><?= block('contact', 'hero.title') ?></h1>
+    <p><?= block('contact', 'hero.subtitle') ?></p>
+    <nav class="breadcrumb"><a href="/">Home</a><span>/</span><span><?= block('contact', 'hero.breadcrumb') ?></span></nav>
   </div>
 </div>
 
@@ -56,17 +56,20 @@ include __DIR__ . '/includes/public_header.php';
 
       <!-- Contact Info -->
       <div class="animate-on-scroll">
-        <div class="section-label">Our Details</div>
-        <h2>We'd Love to Hear From You</h2>
-        <p style="color:var(--grey-text);margin-bottom:2rem;">Reach out through any of the channels below or fill in the form. We respond to all enquiries within 24 hours.</p>
+        <div class="section-label"><?= block('contact', 'intro.eyebrow') ?></div>
+        <h2><?= block('contact', 'intro.heading') ?></h2>
+        <p style="color:var(--grey-text);margin-bottom:2rem;"><?= block('contact', 'intro.text') ?></p>
 
         <?php
+        // Labels are editable in Admin → Pages → Contact Us; the values themselves
+        // live in Site Settings so they stay consistent across the site.
         $info = [
-          ['fas fa-map-marker-alt','Office Address',get_setting('address','Anaji Queen of Peace Inside, Nhyira Hotel, Takoradi, Ghana')],
-          ['fas fa-phone','Ghana Phone',get_setting('phone_gh','+233 244 135 696')],
-          ['fas fa-phone','UK Phone',get_setting('phone_uk','+44 743 522 1725')],
-          ['fas fa-envelope','Email',get_setting('site_email','info@bnsconsultancy.com')],
-          ['fas fa-clock','Working Hours','Mon – Sat: 8:00 AM – 6:00 PM GMT'],
+          ['fas fa-map-marker-alt', block('contact','info.address_label'),  get_setting('address','Anaji Queen of Peace Inside, Nhyira Hotel, Takoradi, Ghana')],
+          ['fas fa-phone',          block('contact','info.phone_gh_label'), get_setting('phone_gh','+233 244 135 696')],
+          ['fas fa-phone',          block('contact','info.phone_uk_label'), get_setting('phone_uk','+44 743 522 1725')],
+          ['fas fa-envelope',       block('contact','info.email_label'),    get_setting('site_email','info@bnsconsultancy.com')],
+          // block_raw here: the loop below runs the value through htmlspecialchars.
+          ['fas fa-clock',          block('contact','info.hours_label'),    block_raw('contact','info.hours_value')],
         ];
         foreach ($info as [$icon, $label, $val]):
         ?>
@@ -80,21 +83,21 @@ include __DIR__ . '/includes/public_header.php';
         <?php endforeach; ?>
 
         <div style="margin-top:2rem;display:flex;gap:.75rem;">
-          <a href="https://wa.me/<?= get_setting('whatsapp','233246718658') ?>" class="btn btn-primary" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
-          <a href="tel:<?= preg_replace('/\D/','',get_setting('phone_gh')) ?>" class="btn btn-navy"><i class="fas fa-phone"></i> Call Now</a>
+          <a href="https://wa.me/<?= get_setting('whatsapp','233246718658') ?>" class="btn btn-primary" target="_blank"><i class="fab fa-whatsapp"></i> <?= block('contact', 'cta.whatsapp') ?></a>
+          <a href="tel:<?= preg_replace('/\D/','',get_setting('phone_gh')) ?>" class="btn btn-navy"><i class="fas fa-phone"></i> <?= block('contact', 'cta.call') ?></a>
         </div>
       </div>
 
       <!-- Contact Form -->
       <div class="animate-on-scroll delay-2">
         <?php if ($success): ?>
-        <div class="alert alert-success"><i class="fas fa-check-circle"></i><div><strong>Message sent!</strong> We will get back to you within 24 hours.</div></div>
+        <div class="alert alert-success"><i class="fas fa-check-circle"></i><div><strong><?= block('contact', 'form.success_title') ?></strong> <?= block('contact', 'form.success_text') ?></div></div>
         <?php else: ?>
         <?php if (!empty($errors)): ?>
         <div class="alert alert-error"><i class="fas fa-exclamation-circle"></i><div><?= implode('<br>', array_map('htmlspecialchars', $errors)) ?></div></div>
         <?php endif; ?>
         <div class="card" style="padding:2rem;">
-          <h3 style="margin-bottom:1.25rem;">Send Us a Message</h3>
+          <h3 style="margin-bottom:1.25rem;"><?= block('contact', 'form.heading') ?></h3>
           <form method="POST">
             <div class="form-row">
               <div class="form-group"><label>Your Name <span class="req">*</span></label><input type="text" name="name" class="form-control" value="<?= htmlspecialchars($_POST['name'] ?? $_GET['name'] ?? '') ?>" required></div>
@@ -105,7 +108,7 @@ include __DIR__ . '/includes/public_header.php';
               <div class="form-group"><label>Subject</label><input type="text" name="subject" class="form-control" value="<?= htmlspecialchars($_POST['subject'] ?? $_GET['subject'] ?? '') ?>"></div>
             </div>
             <div class="form-group"><label>Message <span class="req">*</span></label><textarea name="message" class="form-control" rows="5" required><?= htmlspecialchars($_POST['message'] ?? $_GET['message'] ?? '') ?></textarea></div>
-            <button type="submit" class="btn btn-primary w-full btn-lg"><i class="fas fa-paper-plane"></i> Send Message</button>
+            <button type="submit" class="btn btn-primary w-full btn-lg"><i class="fas fa-paper-plane"></i> <?= block('contact', 'form.button') ?></button>
           </form>
         </div>
         <?php endif; ?>

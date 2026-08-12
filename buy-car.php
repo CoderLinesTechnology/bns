@@ -354,28 +354,28 @@ include __DIR__ . '/includes/public_header.php';
 <div class="buycar-hero">
   <div class="buycar-hero-bg"></div>
   <!-- Decorative background car silhouette -->
-  <img class="buycar-hero-car" src="/assets/images/cars/chevrolet-equinox.webp" alt="" aria-hidden="true">
+  <img class="buycar-hero-car" src="<?= block('buy-car', 'hero.image') ?>" alt="" aria-hidden="true">
   <div class="container buycar-hero-content">
-    <div class="buycar-badge"><i class="fas fa-car"></i> Car Sourcing Service</div>
-    <h1>Order <span>Any Car</span><br>At All</h1>
-    <p>No matter the make, model, year, or specification—if the vehicle exists, we can source, import, clear, and deliver it directly to you in Ghana. Brand new, foreign-used, or local.</p>
+    <div class="buycar-badge"><i class="fas fa-car"></i> <?= block('buy-car', 'hero.badge') ?></div>
+    <h1><?= block('buy-car', 'hero.title') ?></h1>
+    <p><?= block('buy-car', 'hero.subtitle') ?></p>
     <div style="display:flex;gap:1rem;flex-wrap:wrap;">
       <a href="#order-form" class="btn btn-primary btn-lg">
-        <i class="fas fa-clipboard-list"></i> Place Your Order
+        <i class="fas fa-clipboard-list"></i> <?= block('buy-car', 'hero.cta1') ?>
       </a>
       <a href="https://wa.me/447468628147" class="btn btn-outline-light btn-lg" target="_blank">
-        <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+        <i class="fab fa-whatsapp"></i> <?= block('buy-car', 'hero.cta2') ?>
       </a>
     </div>
     <div class="buycar-hero-stats">
-      <div><span class="bc-stat-num">Any</span><span class="bc-stat-label">Make &amp; Model</span></div>
-      <div><span class="bc-stat-num">New</span><span class="bc-stat-label">or Used Cars</span></div>
-      <div><span class="bc-stat-num">GH</span><span class="bc-stat-label">Delivered in Ghana</span></div>
+      <div><span class="bc-stat-num"><?= block('buy-car', 'hero.stat.1.value') ?></span><span class="bc-stat-label"><?= block('buy-car', 'hero.stat.1.label') ?></span></div>
+      <div><span class="bc-stat-num"><?= block('buy-car', 'hero.stat.2.value') ?></span><span class="bc-stat-label"><?= block('buy-car', 'hero.stat.2.label') ?></span></div>
+      <div><span class="bc-stat-num"><?= block('buy-car', 'hero.stat.3.value') ?></span><span class="bc-stat-label"><?= block('buy-car', 'hero.stat.3.label') ?></span></div>
     </div>
     <nav class="breadcrumb" style="margin-top:2rem;">
       <a href="/">Home</a><span>/</span>
       <a href="/services.php">Services</a><span>/</span>
-      <span>Buy a Car</span>
+      <span><?= block('buy-car', 'hero.breadcrumb') ?></span>
     </nav>
   </div>
 </div>
@@ -384,36 +384,36 @@ include __DIR__ . '/includes/public_header.php';
 <section class="hiw-section">
   <div class="container">
     <div class="section-header center">
-      <div class="section-label">Simple Process</div>
-      <h2>How It Works</h2>
+      <div class="section-label"><?= block('buy-car', 'hiw.eyebrow') ?></div>
+      <h2><?= block('buy-car', 'hiw.heading') ?></h2>
       <p style="color:var(--grey-text);max-width:500px;margin:.5rem auto 0;line-height:1.7;">
-        From your order to your driveway — we handle everything in between.
+        <?= block('buy-car', 'hiw.subtitle') ?>
       </p>
     </div>
     <div class="hiw-grid">
       <div class="hiw-card animate-on-scroll">
         <div class="hiw-num">01</div>
         <div class="hiw-icon"><i class="fas fa-clipboard-list"></i></div>
-        <h4>Submit Your Order</h4>
-        <p>Fill in the order form with the car make, model, year, colour, and any special requirements.</p>
+        <h4><?= block('buy-car', 'hiw.1.title') ?></h4>
+        <p><?= block('buy-car', 'hiw.1.text') ?></p>
       </div>
       <div class="hiw-card animate-on-scroll delay-1">
         <div class="hiw-num">02</div>
         <div class="hiw-icon"><i class="fas fa-search"></i></div>
-        <h4>We Source the Car</h4>
-        <p>Our team searches local and international markets to find the best match for your specifications and budget.</p>
+        <h4><?= block('buy-car', 'hiw.2.title') ?></h4>
+        <p><?= block('buy-car', 'hiw.2.text') ?></p>
       </div>
       <div class="hiw-card animate-on-scroll delay-2">
         <div class="hiw-num">03</div>
         <div class="hiw-icon"><i class="fas fa-file-invoice-dollar"></i></div>
-        <h4>Get a Quote</h4>
-        <p>We send you a transparent, all-inclusive quote covering the vehicle price, shipping, and duties — no surprises.</p>
+        <h4><?= block('buy-car', 'hiw.3.title') ?></h4>
+        <p><?= block('buy-car', 'hiw.3.text') ?></p>
       </div>
       <div class="hiw-card animate-on-scroll delay-3">
         <div class="hiw-num">04</div>
         <div class="hiw-icon"><i class="fas fa-truck"></i></div>
-        <h4>Delivery to You</h4>
-        <p>Once you confirm and pay, we handle import clearance and deliver the car directly to your location in Ghana.</p>
+        <h4><?= block('buy-car', 'hiw.4.title') ?></h4>
+        <p><?= block('buy-car', 'hiw.4.text') ?></p>
       </div>
     </div>
   </div>
@@ -423,27 +423,24 @@ include __DIR__ . '/includes/public_header.php';
 <section class="brands-section">
   <div class="container">
     <div class="section-header center">
-      <div class="section-label">Brands</div>
-      <h2>Any Type of Vehicle, Any Brand</h2>
+      <div class="section-label"><?= block('buy-car', 'brands.eyebrow') ?></div>
+      <h2><?= block('buy-car', 'brands.heading') ?></h2>
       <p style="color:var(--grey-text);max-width:600px;margin:.5rem auto 0;">
-        From luxury saloons and family SUVs to heavy-duty pickups, commercial vans, hatchbacks, and electric vehicles—we can source absolutely any type of vehicle from any manufacturer globally.
+        <?= block('buy-car', 'brands.subtitle') ?>
       </p>
     </div>
     <div class="brands-grid">
       <?php
-      $brands = [
-        ['fas fa-car-side','Toyota'],['fas fa-car-side','Honda'],
-        ['fas fa-car-side','Hyundai'],['fas fa-car-side','Mercedes'],
-        ['fas fa-car-side','BMW'],['fas fa-car-side','Ford'],
-        ['fas fa-car-side','Chevrolet'],['fas fa-car-side','Nissan'],
-        ['fas fa-car-side','Lexus'],['fas fa-car-side','Kia'],
-        ['fas fa-car-side','Volkswagen'],['fas fa-car-side','Other…'],
-      ];
+      // Brand names come from Admin → Pages → Buy a Car; blank ones are skipped.
+      $brands = [];
+      for ($bi = 1; $bi <= 12; $bi++) {
+          if (block_has('buy-car', "brand.$bi")) $brands[] = ['fas fa-car-side', block('buy-car', "brand.$bi")];
+      }
       foreach($brands as [$ic,$name]):
       ?>
       <div class="brand-pill animate-on-scroll">
         <i class="<?= $ic ?>"></i>
-        <?= htmlspecialchars($name) ?>
+        <?= $name ?>
       </div>
       <?php endforeach; ?>
     </div>
@@ -454,43 +451,42 @@ include __DIR__ . '/includes/public_header.php';
 <section class="showcase-section">
   <div class="container">
     <div class="section-header center">
-      <div class="section-label">Available Types</div>
-      <h2>Any Type of Car Sourced</h2>
-      <p>Saloons, hatchbacks, compact crossovers, full-size SUVs, pickups, electric cars, or commercial vans—we cover every category.</p>
+      <div class="section-label"><?= block('buy-car', 'showcase.eyebrow') ?></div>
+      <h2><?= block('buy-car', 'showcase.heading') ?></h2>
+      <p><?= block('buy-car', 'showcase.subtitle') ?></p>
     </div>
     <div class="car-showcase-grid">
       <?php
-      $showcase_cars = [
-        ['bmw-5-series.jpg',        'BMW 5 Series',         'Executive Saloon', 'Comfort, performance and prestige in one elegant package.'],
-        ['toyota-land-cruiser.jpg', 'Toyota Land Cruiser',  'Full-Size SUV',    'The ultimate off-road SUV with legendary reliability.'],
-        ['mercedes-gle.jpg',        'Mercedes GLE',         'Luxury SUV',       'Unmatched refinement and cutting-edge tech for every journey.'],
-        ['lexus-lx.jpg',            'Lexus LX',             'Premium SUV',      'Top-tier luxury with exceptional off-road capability.'],
-        ['hyundai-tucson.jpg',      'Hyundai Tucson',       'Compact SUV',      'Stylish, fuel-efficient and perfect for city and highway.'],
-        ['nissan-pathfinder.jpg',   'Nissan Pathfinder',    'Family SUV',       'Spacious 7-seater built for family adventures.'],
-        ['chevrolet-cruze.jpg',     'Chevrolet Cruze',      'Compact Saloon',   'Sleek styling with a smooth, economical drive.'],
-        ['honda-crv.jpg',           'Honda CR-V',           'Crossover SUV',    'Dependable, roomy and backed by Honda reliability.'],
-        ['chevrolet-equinox.webp',  'Chevrolet Equinox',    'Mid-Size SUV',     'Versatile everyday SUV with modern comfort features.'],
-        ['hyundai-accent.avif',     'Hyundai Accent',       'Economy Saloon',   'Budget-friendly, fuel-efficient and easy to maintain.'],
-      ];
+      // Vehicle cards come from Admin → Pages → Buy a Car; blank names are skipped.
+      $showcase_cars = [];
+      for ($si = 1; $si <= 10; $si++) {
+          if (!block_has('buy-car', "show.$si.name")) continue;
+          $showcase_cars[] = [
+              block('buy-car', "show.$si.image"),
+              block('buy-car', "show.$si.name"),
+              block('buy-car', "show.$si.type"),
+              block('buy-car', "show.$si.desc"),
+          ];
+      }
       foreach($showcase_cars as [$img, $name, $type, $desc]):
       ?>
       <div class="car-showcase-card animate-on-scroll">
         <div class="car-showcase-img">
-          <img src="/assets/images/cars/<?= htmlspecialchars($img) ?>" alt="<?= htmlspecialchars($name) ?>" loading="lazy">
-          <span class="car-type-badge"><?= htmlspecialchars($type) ?></span>
+          <img src="<?= $img ?>" alt="<?= $name ?>" loading="lazy">
+          <span class="car-type-badge"><?= $type ?></span>
         </div>
         <div class="car-showcase-body">
-          <h4><?= htmlspecialchars($name) ?></h4>
-          <p><?= htmlspecialchars($desc) ?></p>
+          <h4><?= $name ?></h4>
+          <p><?= $desc ?></p>
           <a href="#order-form" class="car-showcase-cta">
-            Order This Type <i class="fas fa-arrow-right" style="font-size:.7rem;"></i>
+            <?= block('buy-car', 'showcase.button') ?> <i class="fas fa-arrow-right" style="font-size:.7rem;"></i>
           </a>
         </div>
       </div>
       <?php endforeach; ?>
     </div>
     <p class="showcase-note">
-      Don't see what you need? <a href="#order-form">Submit a custom order</a> and we'll source it for you.
+      <?= block('buy-car', 'showcase.note') ?>
     </p>
   </div>
 </section>
@@ -502,10 +498,10 @@ include __DIR__ . '/includes/public_header.php';
 
       <!-- Left info -->
       <div class="animate-on-scroll">
-        <div class="section-label">Place Your Order</div>
-        <h2 style="margin-bottom:1rem;">Tell Us Exactly<br>What You Want</h2>
+        <div class="section-label"><?= block('buy-car', 'order.eyebrow') ?></div>
+        <h2 style="margin-bottom:1rem;"><?= block('buy-car', 'order.heading') ?></h2>
         <p style="color:var(--grey-text);line-height:1.8;margin-bottom:.5rem;">
-          Whether it's a brand-new saloon, a rugged 4×4, a commercial minibus, or a luxury executive car — we'll find it for you. Fill in as much detail as possible so we can give you the most accurate quote.
+          <?= block('buy-car', 'order.text') ?>
         </p>
 
         <div class="order-perks">

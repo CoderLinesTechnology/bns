@@ -1,0 +1,6 @@
+# Never execute anything in this directory — it holds user uploads.
+php_flag engine off
+AddType text/plain .php .php3 .php4 .php5 .php7 .phtml .phps .pl .py .cgi .sh
+<FilesMatch "\.(php|php3|php4|php5|php7|phtml|phps|pl|py|cgi|sh|htaccess)$">
+    Require all denied
+</FilesMatch>

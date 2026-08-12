@@ -4,3 +4,7 @@
 # Local archives / backups
 Archive.zip
 *.zip
+
+# Uploaded media (keep the folder + its .htaccess, not the images)
+uploads/*
+!uploads/.htaccess

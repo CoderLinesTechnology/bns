@@ -71,13 +71,13 @@ $body_class = 'navbar-dark-init';
 include __DIR__ . '/includes/public_header.php';
 ?>
 
-<div class="page-hero has-photo" style="background-image:url('/assets/images/services/china_hero.jpg');">
+<div class="page-hero has-photo" style="background-image:url('<?= block('business-trip', 'hero.image') ?>');">
   <div class="page-hero-overlay"></div>
   <div class="container page-hero-content">
-    <div class="section-label">Business Travel</div>
-    <h1>Business Trip Package</h1>
-    <p>Seamless business travel arrangements designed for professionals on the move.</p>
-    <nav class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/services.php">Services</a><span>/</span><span>Business Trip</span></nav>
+    <div class="section-label"><?= block('business-trip', 'hero.eyebrow') ?></div>
+    <h1><?= block('business-trip', 'hero.title') ?></h1>
+    <p><?= block('business-trip', 'hero.subtitle') ?></p>
+    <nav class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/services.php">Services</a><span>/</span><span><?= block('business-trip', 'hero.breadcrumb') ?></span></nav>
   </div>
 </div>
 
@@ -87,22 +87,22 @@ include __DIR__ . '/includes/public_header.php';
     <div class="grid-2" style="gap:2rem;margin-bottom:3rem;">
       <div class="card" style="padding:2rem;border-top:4px solid var(--teal);">
         <div style="font-size:1.5rem;margin-bottom:.75rem;color:var(--teal);"><i class="fas fa-city"></i></div>
-        <h3>Dubai Business Trip</h3>
-        <p style="color:var(--grey-text);">Explore Dubai's thriving business ecosystem — meet suppliers, visit trade exhibitions, discover investment opportunities, and experience world-class networking in the UAE.</p>
+        <h3><?= block('business-trip', 'dubai.title') ?></h3>
+        <p style="color:var(--grey-text);"><?= block('business-trip', 'dubai.text') ?></p>
         <ul style="list-style:none;display:flex;flex-direction:column;gap:.5rem;margin-top:1rem;">
-          <?php foreach(['Dubai Expo &amp; Trade Shows','Supplier &amp; Factory Meetings','Business Visa Included','Hotel &amp; Airport Transfers','Networking Events'] as $f): ?>
+          <?php for ($bi = 1; $bi <= 6; $bi++): if (!block_has('business-trip', "dubai.point.$bi")) continue; $f = block('business-trip', "dubai.point.$bi"); ?>
           <li style="display:flex;align-items:center;gap:.5rem;font-size:.875rem;"><i class="fas fa-check-circle" style="color:var(--teal);"></i> <?= $f ?></li>
-          <?php endforeach; ?>
+          <?php endfor; ?>
         </ul>
       </div>
       <div class="card" style="padding:2rem;border-top:4px solid var(--gold);">
         <div style="font-size:1.5rem;margin-bottom:.75rem;color:var(--gold);"><i class="fas fa-globe-asia"></i></div>
-        <h3>China Business Trip</h3>
-        <p style="color:var(--grey-text);">Connect with world-class Chinese manufacturers in Guangzhou, Yiwu, and Shanghai. Discover profitable products, negotiate directly with suppliers, and learn the secrets of international trade.</p>
+        <h3><?= block('business-trip', 'china.title') ?></h3>
+        <p style="color:var(--grey-text);"><?= block('business-trip', 'china.text') ?></p>
         <ul style="list-style:none;display:flex;flex-direction:column;gap:.5rem;margin-top:1rem;">
-          <?php foreach(['Guangzhou &amp; Yiwu Factory Tours','Direct Supplier Negotiations','China Visa Assistance','Hotel &amp; Local Transport','Trade Secrets Seminar'] as $f): ?>
+          <?php for ($bi = 1; $bi <= 6; $bi++): if (!block_has('business-trip', "china.point.$bi")) continue; $f = block('business-trip', "china.point.$bi"); ?>
           <li style="display:flex;align-items:center;gap:.5rem;font-size:.875rem;"><i class="fas fa-check-circle" style="color:var(--gold);"></i> <?= $f ?></li>
-          <?php endforeach; ?>
+          <?php endfor; ?>
         </ul>
       </div>
     </div>
@@ -110,18 +110,18 @@ include __DIR__ . '/includes/public_header.php';
     <!-- FLYER SECTION -->
     <div class="grid-2" style="gap:3rem;align-items:center;margin-bottom:3rem;">
       <div class="animate-on-scroll">
-        <div class="section-label">Official Brochure</div>
-        <h2>Trip Promotional Flyer</h2>
-        <p style="color:var(--grey-text);margin-bottom:1.5rem;">Take a look at our official China Business Trip promotional package flyer. Explore partnership opportunities, cities to explore, and market insights.</p>
-        <img src="/assets/images/services/business-trip.jpg" alt="China Business Trip Flyer" style="border-radius:var(--radius-lg);width:100%;max-width:480px;height:auto;display:block;margin:0 auto;box-shadow:var(--shadow-lg);" loading="lazy">
+        <div class="section-label"><?= block('business-trip', 'flyer.eyebrow') ?></div>
+        <h2><?= block('business-trip', 'flyer.heading') ?></h2>
+        <p style="color:var(--grey-text);margin-bottom:1.5rem;"><?= block('business-trip', 'flyer.text') ?></p>
+        <img src="<?= block('business-trip', 'flyer.image') ?>" alt="China Business Trip Flyer" style="border-radius:var(--radius-lg);width:100%;max-width:480px;height:auto;display:block;margin:0 auto;box-shadow:var(--shadow-lg);" loading="lazy">
       </div>
       <div class="animate-on-scroll delay-2">
-        <div class="section-label">About the Trip</div>
-        <h2>Expand Globally</h2>
-        <p style="color:var(--grey-text);margin-bottom:1rem;">Our China Business Trip is designed for ambitious traders, wholesale buyers, and business owners looking to source directly from factories in China. BNS Consultancy handles the end-to-end travel logistics so you can focus on building trade relationships.</p>
+        <div class="section-label"><?= block('business-trip', 'about.eyebrow') ?></div>
+        <h2><?= block('business-trip', 'about.heading') ?></h2>
+        <p style="color:var(--grey-text);margin-bottom:1rem;"><?= block('business-trip', 'about.text') ?></p>
         <div style="background:var(--off-white);padding:1.5rem;border-radius:var(--radius-md);border:1px solid var(--grey-light);">
-          <h4 style="margin-bottom:.5rem;"><i class="fas fa-plane-departure" style="color:var(--teal);"></i> Complete Packages Include:</h4>
-          <p style="font-size:.875rem;color:var(--grey-text);">Visa acquisition, flight booking, premium hotel reservations, local Chinese translators, guided factory visits, and import-export licensing seminars.</p>
+          <h4 style="margin-bottom:.5rem;"><i class="fas fa-plane-departure" style="color:var(--teal);"></i> <?= block('business-trip', 'about.box_heading') ?></h4>
+          <p style="font-size:.875rem;color:var(--grey-text);"><?= block('business-trip', 'about.box_text') ?></p>
         </div>
       </div>
     </div>
@@ -132,8 +132,8 @@ include __DIR__ . '/includes/public_header.php';
        <div class="alert alert-success">
         <i class="fas fa-check-circle"></i>
         <div>
-          <strong>Application submitted successfully!</strong><br>
-          We will contact you within 24 hours to confirm your package details. Check your email for a confirmation.<br><br>
+          <strong><?= block('business-trip', 'form.success_title') ?></strong><br>
+          <?= block('business-trip', 'form.success_text') ?><br><br>
           <strong>Our Contact Details:</strong><br>
           • Email: <a href="mailto:<?= htmlspecialchars($app_email) ?>"><?= htmlspecialchars($app_email) ?></a><br>
           • WhatsApp: <a href="https://wa.me/<?= htmlspecialchars($whatsapp_num) ?>" target="_blank">+<?= htmlspecialchars($whatsapp_num) ?></a><br>
@@ -158,9 +158,9 @@ include __DIR__ . '/includes/public_header.php';
 
       <div class="card" style="padding:2rem;">
         <h3 style="margin-bottom:.25rem;display:flex;align-items:center;gap:.6rem;">
-          <i class="fas fa-briefcase" style="color:var(--teal);"></i> Business Trip Application
+          <i class="fas fa-briefcase" style="color:var(--teal);"></i> <?= block('business-trip', 'form.heading') ?>
         </h3>
-        <p style="color:var(--grey-text);font-size:.85rem;margin-bottom:1.5rem;">Select your destination and complete the form. Our team will follow up within 24 hours.</p>
+        <p style="color:var(--grey-text);font-size:.85rem;margin-bottom:1.5rem;"><?= block('business-trip', 'form.subtitle') ?></p>
 
         <div class="form-steps-nav" id="stepsNav">
           <div class="step-btn active" id="stepBtn1"><span class="step-num">1</span> Personal</div>

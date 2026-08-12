@@ -12,13 +12,13 @@ $body_class = 'navbar-dark-init';
 include __DIR__ . '/includes/public_header.php';
 ?>
 
-<div class="page-hero has-photo" style="background-image:url('/assets/images/services/visa.jpg');">
+<div class="page-hero has-photo" style="background-image:url('<?= block('visa', 'hero.image') ?>');">
   <div class="page-hero-overlay"></div>
   <div class="container page-hero-content">
-    <div class="section-label">Our Services</div>
-    <h1>Visa Application Assistance</h1>
-    <p>Applying for a visa can be complex. We make the entire process simple and stress-free.</p>
-    <nav class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/services.php">Services</a><span>/</span><span>Visa Assistance</span></nav>
+    <div class="section-label"><?= block('visa', 'hero.eyebrow') ?></div>
+    <h1><?= block('visa', 'hero.title') ?></h1>
+    <p><?= block('visa', 'hero.subtitle') ?></p>
+    <nav class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/services.php">Services</a><span>/</span><span><?= block('visa', 'hero.breadcrumb') ?></span></nav>
   </div>
 </div>
 
@@ -26,38 +26,21 @@ include __DIR__ . '/includes/public_header.php';
   <div class="container">
     <div class="grid-2" style="align-items:start;gap:3rem;">
       <div class="animate-on-scroll">
-        <div class="section-label">Visa Services</div>
-        <h2>Expert Visa Application Assistance</h2>
-        <p style="color:var(--grey-text); line-height:1.8; margin-bottom:1.5rem;">Applying for a visa can be a complex and time-consuming process, filled with paperwork and ever-changing requirements. At BNS Consultancy, we take the stress out of visa applications by offering comprehensive support and expert guidance. Whether you're traveling for leisure, business, or study, our team of experienced consultants is here to help you navigate the process with ease and confidence.</p>
-        
-        <h3 style="margin-top:2rem; margin-bottom:1rem; font-family:var(--font-head); font-weight:700;"><i class="fas fa-tasks" style="color:var(--teal); margin-right:.5rem;"></i> How It Works</h3>
-        <ul style="list-style:none; padding-left:0; display:flex; flex-direction:column; gap:.75rem; margin-bottom:2rem;">
-          <li style="display:flex; gap:.75rem; align-items:start;"><span style="color:var(--teal);"><i class="fas fa-check-circle"></i></span> <div><strong>Initial Consultation</strong> — We start with a free consultation to understand your travel plans, destination, and visa requirements.</div></li>
-          <li style="display:flex; gap:.75rem; align-items:start;"><span style="color:var(--teal);"><i class="fas fa-check-circle"></i></span> <div><strong>Document Preparation</strong> — Our team assists you in gathering all the necessary documents, ensuring they meet the specific requirements of the embassy or consulate.</div></li>
-          <li style="display:flex; gap:.75rem; align-items:start;"><span style="color:var(--teal);"><i class="fas fa-check-circle"></i></span> <div><strong>Application Submission</strong> — We handle the submission of your application to the relevant authorities.</div></li>
-          <li style="display:flex; gap:.75rem; align-items:start;"><span style="color:var(--teal);"><i class="fas fa-check-circle"></i></span> <div><strong>Interview Preparation (if required)</strong> — We prepare you for any required visa interview.</div></li>
-          <li style="display:flex; gap:.75rem; align-items:start;"><span style="color:var(--teal);"><i class="fas fa-check-circle"></i></span> <div><strong>Follow-Up and Updates</strong> — We monitor your application status and provide regular updates.</div></li>
-        </ul>
-
-        <h3 style="margin-bottom:1rem; font-family:var(--font-head); font-weight:700;"><i class="fas fa-star" style="color:var(--teal); margin-right:.5rem;"></i> Benefits of Using Our Service</h3>
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:2rem;">
-          <div style="background:var(--white); padding:1rem; border-radius:var(--radius-md); border:1px solid var(--grey-light); display:flex; align-items:center; gap:.5rem;"><i class="fas fa-user-shield" style="color:var(--teal);"></i> Expert Guidance</div>
-          <div style="background:var(--white); padding:1rem; border-radius:var(--radius-md); border:1px solid var(--grey-light); display:flex; align-items:center; gap:.5rem;"><i class="fas fa-clock" style="color:var(--teal);"></i> Time-Saving</div>
-          <div style="background:var(--white); padding:1rem; border-radius:var(--radius-md); border:1px solid var(--grey-light); display:flex; align-items:center; gap:.5rem;"><i class="fas fa-chart-line" style="color:var(--teal);"></i> High Success Rate</div>
-          <div style="background:var(--white); padding:1rem; border-radius:var(--radius-md); border:1px solid var(--grey-light); display:flex; align-items:center; gap:.5rem;"><i class="fas fa-handshake" style="color:var(--teal);"></i> Personalized Support</div>
-        </div>
+        <div class="section-label"><?= block('visa', 'intro.eyebrow') ?></div>
+        <h2><?= block('visa', 'intro.heading') ?></h2>
+        <?= block('visa', 'body') ?>
 
         <div style="display:flex;gap:1rem;flex-wrap:wrap;">
-          <a href="/contact.php" class="btn btn-primary btn-lg"><i class="fas fa-paper-plane"></i> Enquire Now</a>
-          <a href="https://wa.me/<?php echo get_setting('whatsapp','233543166474'); ?>" class="btn btn-navy btn-lg" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp Us</a>
+          <a href="/contact.php" class="btn btn-primary btn-lg"><i class="fas fa-paper-plane"></i> <?= block('visa', 'cta.primary') ?></a>
+          <a href="https://wa.me/<?php echo get_setting('whatsapp','233543166474'); ?>" class="btn btn-navy btn-lg" target="_blank"><i class="fab fa-whatsapp"></i> <?= block('visa', 'cta.whatsapp') ?></a>
         </div>
       </div>
 
       <div class="animate-on-scroll delay-2">
         <div class="card" style="padding:2rem;">
-          <h3 style="margin-bottom:1.25rem;display:flex;align-items:center;gap:.6rem;"><i class="fas fa-passport" style="color:var(--teal);"></i> Quick Enquiry</h3>
+          <h3 style="margin-bottom:1.25rem;display:flex;align-items:center;gap:.6rem;"><i class="fas fa-passport" style="color:var(--teal);"></i> <?= block('visa', 'form.heading') ?></h3>
           <form action="/contact.php" method="POST">
-            <input type="hidden" name="subject" value="Visa Application Assistance request">
+            <input type="hidden" name="subject" value="<?= block('visa', 'form.subject') ?>">
             <div class="form-group">
               <label for="qe_name">Full Name <span class="req">*</span></label>
               <input type="text" id="qe_name" name="name" class="form-control" placeholder="Your full name" required>
@@ -72,7 +55,7 @@ include __DIR__ . '/includes/public_header.php';
             </div>
             <div class="form-group">
               <label for="qe_msg">Your Message <span class="req">*</span></label>
-              <textarea id="qe_msg" name="message" class="form-control" rows="3" required>I am interested in Visa Application Assistance.</textarea>
+              <textarea id="qe_msg" name="message" class="form-control" rows="3" required><?= block('visa', 'form.message') ?></textarea>
             </div>
             <button type="submit" class="btn btn-primary w-full">Send Request <i class="fas fa-arrow-right"></i></button>
           </form>

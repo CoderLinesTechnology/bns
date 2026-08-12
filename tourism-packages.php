@@ -16,19 +16,19 @@ include __DIR__ . '/includes/public_header.php';
 <div class="tp-hero">
   <div class="tp-hero-overlay"></div>
   <div class="tp-hero-content">
-    <div class="section-label" style="color:rgba(255,255,255,.75);">Travel &amp; Tours</div>
-    <h1>Tourism Packages</h1>
-    <p>Explore Ghana's rich history, vibrant culture, and stunning landscapes with our expertly curated tours.</p>
+    <div class="section-label" style="color:rgba(255,255,255,.75);"><?= block('tourism-packages', 'hero.eyebrow') ?></div>
+    <h1><?= block('tourism-packages', 'hero.title') ?></h1>
+    <p><?= block('tourism-packages', 'hero.subtitle') ?></p>
     <div class="tp-hero-btns">
-      <a href="#packages" class="btn btn-primary btn-lg"><i class="fas fa-compass"></i> Explore Packages</a>
-      <a href="#enquiry" class="btn btn-outline-white btn-lg"><i class="fas fa-paper-plane"></i> Book a Tour</a>
+      <a href="#packages" class="btn btn-primary btn-lg"><i class="fas fa-compass"></i> <?= block('tourism-packages', 'hero.cta1') ?></a>
+      <a href="#enquiry" class="btn btn-outline-white btn-lg"><i class="fas fa-paper-plane"></i> <?= block('tourism-packages', 'hero.cta2') ?></a>
     </div>
     <nav class="breadcrumb" style="justify-content:center; margin-top:1.5rem;">
       <a href="/" style="color:rgba(255,255,255,.7);">Home</a>
       <span style="color:rgba(255,255,255,.4);">/</span>
       <a href="/services.php" style="color:rgba(255,255,255,.7);">Services</a>
       <span style="color:rgba(255,255,255,.4);">/</span>
-      <span style="color:#fff;">Tourism Packages</span>
+      <span style="color:#fff;"><?= block('tourism-packages', 'hero.breadcrumb') ?></span>
     </nav>
   </div>
 </div>
@@ -36,18 +36,14 @@ include __DIR__ . '/includes/public_header.php';
 <!-- Intro -->
 <section class="section bg-offwhite" style="padding-top:4rem;padding-bottom:3rem;">
   <div class="container" style="max-width:780px;text-align:center;">
-    <div class="section-label animate-on-scroll">Why Travel With Us</div>
-    <h2 class="animate-on-scroll" style="margin-bottom:1.25rem;">Discover the Best of Ghana</h2>
-    <p class="animate-on-scroll" style="color:var(--grey-text);line-height:1.9;font-size:1.05rem;">
-      Ghana is a land of vibrant culture, stunning landscapes, and rich history. At BNS Consultancy,
-      we offer carefully curated tourism packages that allow you to explore Ghana's most captivating
-      destinations — from historic slave castles along the coast to lush rainforests and wildlife reserves in the north.
-    </p>
+    <div class="section-label animate-on-scroll"><?= block('tourism-packages', 'intro.eyebrow') ?></div>
+    <h2 class="animate-on-scroll" style="margin-bottom:1.25rem;"><?= block('tourism-packages', 'intro.heading') ?></h2>
+    <p class="animate-on-scroll" style="color:var(--grey-text);line-height:1.9;font-size:1.05rem;"><?= block('tourism-packages', 'intro.text') ?></p>
     <div class="tp-stats animate-on-scroll delay-2">
-      <div class="tp-stat"><span class="tp-stat-num">15+</span><span class="tp-stat-label">Destinations</span></div>
-      <div class="tp-stat"><span class="tp-stat-num">4</span><span class="tp-stat-label">Package Types</span></div>
-      <div class="tp-stat"><span class="tp-stat-num">100%</span><span class="tp-stat-label">Guided Tours</span></div>
-      <div class="tp-stat"><span class="tp-stat-num">5★</span><span class="tp-stat-label">Rated Service</span></div>
+      <div class="tp-stat"><span class="tp-stat-num"><?= block('tourism-packages', 'stat.1.value') ?></span><span class="tp-stat-label"><?= block('tourism-packages', 'stat.1.label') ?></span></div>
+      <div class="tp-stat"><span class="tp-stat-num"><?= block('tourism-packages', 'stat.2.value') ?></span><span class="tp-stat-label"><?= block('tourism-packages', 'stat.2.label') ?></span></div>
+      <div class="tp-stat"><span class="tp-stat-num"><?= block('tourism-packages', 'stat.3.value') ?></span><span class="tp-stat-label"><?= block('tourism-packages', 'stat.3.label') ?></span></div>
+      <div class="tp-stat"><span class="tp-stat-num"><?= block('tourism-packages', 'stat.4.value') ?></span><span class="tp-stat-label"><?= block('tourism-packages', 'stat.4.label') ?></span></div>
     </div>
   </div>
 </section>
@@ -56,84 +52,80 @@ include __DIR__ . '/includes/public_header.php';
 <section id="packages" class="section" style="background:#fff;">
   <div class="container">
     <div style="text-align:center;margin-bottom:3rem;">
-      <div class="section-label animate-on-scroll">Our Offerings</div>
-      <h2 class="animate-on-scroll">Featured Tourism Packages</h2>
+      <div class="section-label animate-on-scroll"><?= block('tourism-packages', 'packages.eyebrow') ?></div>
+      <h2 class="animate-on-scroll"><?= block('tourism-packages', 'packages.heading') ?></h2>
     </div>
     <div class="tp-packages-grid">
 
       <!-- Historic Ghana -->
       <div class="tp-pkg-card animate-on-scroll">
         <div class="tp-pkg-img-wrap">
-          <img src="/assets/images/tourism/cape-coast-castle.jpg" alt="Cape Coast Castle" class="tp-pkg-img">
-          <div class="tp-pkg-badge"><i class="fas fa-landmark"></i> Historic</div>
+          <img src="<?= block('tourism-packages', 'pkg.1.image') ?>" alt="Cape Coast Castle" class="tp-pkg-img">
+          <div class="tp-pkg-badge"><i class="fas fa-landmark"></i> <?= block('tourism-packages', 'pkg.1.badge') ?></div>
         </div>
         <div class="tp-pkg-body">
-          <h3>Historic Ghana Tour</h3>
-          <p>Discover Ghana's rich history with guided tours of Cape Coast Castle, Elmina Castle, and other significant heritage sites along the coast.</p>
+          <h3><?= block('tourism-packages', 'pkg.1.title') ?></h3>
+          <p><?= block('tourism-packages', 'pkg.1.text') ?></p>
           <ul class="tp-pkg-includes">
-            <li><i class="fas fa-check-circle"></i> Cape Coast Castle</li>
-            <li><i class="fas fa-check-circle"></i> Elmina Castle</li>
-            <li><i class="fas fa-check-circle"></i> Assin Manso Slave River</li>
-            <li><i class="fas fa-check-circle"></i> Guided tours + Accommodation</li>
+            <?php for ($pi = 1; $pi <= 5; $pi++): if (!block_has('tourism-packages', "pkg.1.item.$pi")) continue; ?>
+            <li><i class="fas fa-check-circle"></i> <?= block('tourism-packages', "pkg.1.item.$pi") ?></li>
+            <?php endfor; ?>
           </ul>
-          <a href="#enquiry" class="btn btn-primary" style="width:100%;margin-top:auto;"><i class="fas fa-compass"></i> Book This Package</a>
+          <a href="#enquiry" class="btn btn-primary" style="width:100%;margin-top:auto;"><i class="fas fa-compass"></i> <?= block('tourism-packages', 'pkg.1.button') ?></a>
         </div>
       </div>
 
       <!-- Nature & Adventure -->
       <div class="tp-pkg-card animate-on-scroll delay-1">
         <div class="tp-pkg-img-wrap">
-          <img src="/assets/images/tourism/wli-falls.jpg" onerror="this.src='/assets/images/tourism/afadjato.jpg'" alt="Wli Waterfalls" class="tp-pkg-img">
-          <div class="tp-pkg-badge" style="background:var(--teal);"><i class="fas fa-hiking"></i> Adventure</div>
+          <img src="<?= block('tourism-packages', 'pkg.2.image') ?>" onerror="this.src='/assets/images/tourism/afadjato.jpg'" alt="Wli Waterfalls" class="tp-pkg-img">
+          <div class="tp-pkg-badge" style="background:var(--teal);"><i class="fas fa-hiking"></i> <?= block('tourism-packages', 'pkg.2.badge') ?></div>
         </div>
         <div class="tp-pkg-body">
-          <h3>Nature &amp; Adventure Package</h3>
-          <p>Experience Ghana's wildlife, breathtaking landscapes, and natural beauty through Kakum National Park, Wli Waterfalls, and Mole National Park.</p>
+          <h3><?= block('tourism-packages', 'pkg.2.title') ?></h3>
+          <p><?= block('tourism-packages', 'pkg.2.text') ?></p>
           <ul class="tp-pkg-includes">
-            <li><i class="fas fa-check-circle"></i> Kakum National Park</li>
-            <li><i class="fas fa-check-circle"></i> Wli Waterfalls</li>
-            <li><i class="fas fa-check-circle"></i> Mole National Park</li>
-            <li><i class="fas fa-check-circle"></i> Transportation included</li>
+            <?php for ($pi = 1; $pi <= 5; $pi++): if (!block_has('tourism-packages', "pkg.2.item.$pi")) continue; ?>
+            <li><i class="fas fa-check-circle"></i> <?= block('tourism-packages', "pkg.2.item.$pi") ?></li>
+            <?php endfor; ?>
           </ul>
-          <a href="#enquiry" class="btn btn-primary" style="width:100%;margin-top:auto;"><i class="fas fa-compass"></i> Book This Package</a>
+          <a href="#enquiry" class="btn btn-primary" style="width:100%;margin-top:auto;"><i class="fas fa-compass"></i> <?= block('tourism-packages', 'pkg.2.button') ?></a>
         </div>
       </div>
 
       <!-- Cultural -->
       <div class="tp-pkg-card animate-on-scroll delay-2">
         <div class="tp-pkg-img-wrap">
-          <img src="/assets/images/tourism/monkey-sanctuary.jpg" onerror="this.src='/assets/images/tourism/museum.jpg'" alt="Cultural Tour" class="tp-pkg-img">
-          <div class="tp-pkg-badge" style="background:#8B4513;"><i class="fas fa-masks-theater"></i> Cultural</div>
+          <img src="<?= block('tourism-packages', 'pkg.3.image') ?>" onerror="this.src='/assets/images/tourism/museum.jpg'" alt="Cultural Tour" class="tp-pkg-img">
+          <div class="tp-pkg-badge" style="background:#8B4513;"><i class="fas fa-masks-theater"></i> <?= block('tourism-packages', 'pkg.3.badge') ?></div>
         </div>
         <div class="tp-pkg-body">
-          <h3>Cultural Experience Tour</h3>
-          <p>Immerse yourself in Ghanaian culture with visits to traditional villages, craft markets, and festivals featuring local dance and traditional cuisine.</p>
+          <h3><?= block('tourism-packages', 'pkg.3.title') ?></h3>
+          <p><?= block('tourism-packages', 'pkg.3.text') ?></p>
           <ul class="tp-pkg-includes">
-            <li><i class="fas fa-check-circle"></i> Traditional village visits</li>
-            <li><i class="fas fa-check-circle"></i> Craft markets &amp; festivals</li>
-            <li><i class="fas fa-check-circle"></i> Cultural dance performances</li>
-            <li><i class="fas fa-check-circle"></i> Traditional cuisine experiences</li>
+            <?php for ($pi = 1; $pi <= 5; $pi++): if (!block_has('tourism-packages', "pkg.3.item.$pi")) continue; ?>
+            <li><i class="fas fa-check-circle"></i> <?= block('tourism-packages', "pkg.3.item.$pi") ?></li>
+            <?php endfor; ?>
           </ul>
-          <a href="#enquiry" class="btn btn-primary" style="width:100%;margin-top:auto;"><i class="fas fa-compass"></i> Book This Package</a>
+          <a href="#enquiry" class="btn btn-primary" style="width:100%;margin-top:auto;"><i class="fas fa-compass"></i> <?= block('tourism-packages', 'pkg.3.button') ?></a>
         </div>
       </div>
 
       <!-- Beach Getaway -->
       <div class="tp-pkg-card animate-on-scroll delay-3">
         <div class="tp-pkg-img-wrap">
-          <img src="/assets/images/tourism/kokrobite-beach.webp" alt="Kokrobite Beach" class="tp-pkg-img">
-          <div class="tp-pkg-badge" style="background:#1a7fc1;"><i class="fas fa-umbrella-beach"></i> Beach</div>
+          <img src="<?= block('tourism-packages', 'pkg.4.image') ?>" alt="Kokrobite Beach" class="tp-pkg-img">
+          <div class="tp-pkg-badge" style="background:#1a7fc1;"><i class="fas fa-umbrella-beach"></i> <?= block('tourism-packages', 'pkg.4.badge') ?></div>
         </div>
         <div class="tp-pkg-body">
-          <h3>Beach Getaway Package</h3>
-          <p>Relax on the beautiful beaches of Ghana with our beach getaway package, featuring stays at resorts in Ada Foah, Busua Beach, and Cape Coast.</p>
+          <h3><?= block('tourism-packages', 'pkg.4.title') ?></h3>
+          <p><?= block('tourism-packages', 'pkg.4.text') ?></p>
           <ul class="tp-pkg-includes">
-            <li><i class="fas fa-check-circle"></i> Ada Foah Resort Stay</li>
-            <li><i class="fas fa-check-circle"></i> Busua Beach</li>
-            <li><i class="fas fa-check-circle"></i> Cape Coast Beach</li>
-            <li><i class="fas fa-check-circle"></i> Kokrobite Beach visit</li>
+            <?php for ($pi = 1; $pi <= 5; $pi++): if (!block_has('tourism-packages', "pkg.4.item.$pi")) continue; ?>
+            <li><i class="fas fa-check-circle"></i> <?= block('tourism-packages', "pkg.4.item.$pi") ?></li>
+            <?php endfor; ?>
           </ul>
-          <a href="#enquiry" class="btn btn-primary" style="width:100%;margin-top:auto;"><i class="fas fa-compass"></i> Book This Package</a>
+          <a href="#enquiry" class="btn btn-primary" style="width:100%;margin-top:auto;"><i class="fas fa-compass"></i> <?= block('tourism-packages', 'pkg.4.button') ?></a>
         </div>
       </div>
 
@@ -145,193 +137,12 @@ include __DIR__ . '/includes/public_header.php';
 <section class="section bg-offwhite">
   <div class="container">
     <div style="text-align:center;margin-bottom:3rem;">
-      <div class="section-label animate-on-scroll">Popular Destinations</div>
-      <h2 class="animate-on-scroll">Tourist Sites by Region</h2>
-      <p class="animate-on-scroll" style="color:var(--grey-text);max-width:580px;margin:0 auto;">Explore Ghana's top attractions spread across its diverse regions — each with unique history, nature, and culture.</p>
+      <div class="section-label animate-on-scroll"><?= block('tourism-packages', 'dest.eyebrow') ?></div>
+      <h2 class="animate-on-scroll"><?= block('tourism-packages', 'dest.heading') ?></h2>
+      <p class="animate-on-scroll" style="color:var(--grey-text);max-width:580px;margin:0 auto;"><?= block('tourism-packages', 'dest.subtitle') ?></p>
     </div>
 
-    <!-- Greater Accra -->
-    <div class="tp-region animate-on-scroll">
-      <div class="tp-region-header">
-        <i class="fas fa-map-marker-alt"></i>
-        <h3>Greater Accra Region</h3>
-      </div>
-      <div class="tp-destination-grid">
-        <div class="tp-dest-card">
-          <div class="tp-dest-img-wrap">
-            <img src="/assets/images/tourism/museum.jpg" alt="Kwame Nkrumah Museum">
-          </div>
-          <div class="tp-dest-info">
-            <h4>Kwame Nkrumah Museum &amp; Mausoleum</h4>
-            <p>Ghana's founding father's final resting place and a monument to the country's independence journey.</p>
-          </div>
-        </div>
-        <div class="tp-dest-card">
-          <div class="tp-dest-img-wrap">
-            <img src="/assets/images/tourism/ada-foah.jpg" alt="Ada Foah">
-          </div>
-          <div class="tp-dest-info">
-            <h4>Ada Foah Beach Resort</h4>
-            <p>A scenic estuary where the Volta River meets the sea — popular for water sports and relaxation.</p>
-          </div>
-        </div>
-        <div class="tp-dest-card">
-          <div class="tp-dest-img-wrap">
-            <img src="/assets/images/tourism/legon-gardens.jpg" alt="Legon Botanical Gardens">
-          </div>
-          <div class="tp-dest-info">
-            <h4>Legon Botanical Gardens</h4>
-            <p>A serene green oasis on the University of Ghana campus with rich tropical flora and peaceful walking trails.</p>
-          </div>
-        </div>
-        <div class="tp-dest-card">
-          <div class="tp-dest-img-wrap">
-            <img src="/assets/images/tourism/kokrobite-beach.webp" alt="Kokrobite Beach">
-          </div>
-          <div class="tp-dest-info">
-            <h4>Kokrobite Beach</h4>
-            <p>A lively beach community known for its Afrobeat music, drumming circles, and relaxed beach vibes.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Central Region -->
-    <div class="tp-region animate-on-scroll">
-      <div class="tp-region-header">
-        <i class="fas fa-map-marker-alt"></i>
-        <h3>Central Region</h3>
-      </div>
-      <div class="tp-destination-grid">
-        <div class="tp-dest-card">
-          <div class="tp-dest-img-wrap">
-            <img src="/assets/images/tourism/cape-coast-castle.jpg" alt="Cape Coast Castle">
-          </div>
-          <div class="tp-dest-info">
-            <h4>Cape Coast Castle</h4>
-            <p>A UNESCO World Heritage Site — a deeply moving monument to the transatlantic slave trade history.</p>
-          </div>
-        </div>
-        <div class="tp-dest-card">
-          <div class="tp-dest-img-wrap">
-            <img src="/assets/images/tourism/elmina-castle.jpg" alt="Elmina Castle">
-          </div>
-          <div class="tp-dest-info">
-            <h4>Elmina Castle</h4>
-            <p>Built by the Portuguese in 1482, the oldest European building in sub-Saharan Africa, rich with colonial history.</p>
-          </div>
-        </div>
-        <div class="tp-dest-card">
-          <div class="tp-dest-img-wrap">
-            <img src="/assets/images/tourism/hans-cottage.jpg" alt="Hans Cottage Botel">
-          </div>
-          <div class="tp-dest-info">
-            <h4>Hans Cottage Botel</h4>
-            <p>A unique eco-resort built over a crocodile lagoon, offering an unforgettable lakeside dining experience.</p>
-          </div>
-        </div>
-        <div class="tp-dest-card">
-          <div class="tp-dest-img-wrap">
-            <img src="/assets/images/tourism/posuban-shrines.webp" alt="Posuban Shrines">
-          </div>
-          <div class="tp-dest-info">
-            <h4>Posuban Shrines (Asafo)</h4>
-            <p>Brightly coloured military shrines of the Fante people, each one unique and architecturally striking.</p>
-          </div>
-        </div>
-        <div class="tp-dest-card">
-          <div class="tp-dest-img-wrap">
-            <img src="/assets/images/tourism/assin-manso.jpg" alt="Assin Manso Slave River">
-          </div>
-          <div class="tp-dest-info">
-            <h4>Assin Manso Slave River</h4>
-            <p>The last bathing place of enslaved Africans before embarkation — a poignant and historical site.</p>
-          </div>
-        </div>
-        <div class="tp-dest-card">
-          <div class="tp-dest-img-wrap">
-            <img src="/assets/images/tourism/bee-centre.jpg" alt="Stingless Bee Centre">
-          </div>
-          <div class="tp-dest-info">
-            <h4>Stingless Bee Centre</h4>
-            <p>A unique ecotourism experience showcasing Ghana's stingless bees and their medicinal honey production.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Volta Region -->
-    <div class="tp-region animate-on-scroll">
-      <div class="tp-region-header">
-        <i class="fas fa-map-marker-alt"></i>
-        <h3>Volta Region</h3>
-      </div>
-      <div class="tp-destination-grid">
-        <div class="tp-dest-card">
-          <div class="tp-dest-img-wrap">
-            <img src="/assets/images/tourism/afadjato.jpg" alt="Mount Afadjato">
-          </div>
-          <div class="tp-dest-info">
-            <h4>Mount Afadjato</h4>
-            <p>Ghana's highest mountain at 885m — a challenging and rewarding trek with panoramic views of the landscape.</p>
-          </div>
-        </div>
-        <div class="tp-dest-card">
-          <div class="tp-dest-img-wrap">
-            <img src="/assets/images/tourism/amedzofe.jpg" alt="Amedzofe">
-          </div>
-          <div class="tp-dest-info">
-            <h4>Amedzofe Village</h4>
-            <p>A misty mountaintop village with spectacular views, known for its waterfall and serene highland environment.</p>
-          </div>
-        </div>
-        <div class="tp-dest-card">
-          <div class="tp-dest-img-wrap">
-            <img src="/assets/images/tourism/wli-falls.jpg" onerror="this.src='/assets/images/tourism/afadjato.jpg'" alt="Wli Waterfalls">
-          </div>
-          <div class="tp-dest-info">
-            <h4>Wli Waterfalls</h4>
-            <p>West Africa's highest waterfall, a stunning natural wonder hidden in a lush forest accessible by a scenic hike.</p>
-          </div>
-        </div>
-        <div class="tp-dest-card">
-          <div class="tp-dest-img-wrap">
-            <img src="/assets/images/tourism/monkey-sanctuary.jpg" onerror="this.src='/assets/images/tourism/museum.jpg'" alt="Tafi Atome Monkey Sanctuary">
-          </div>
-          <div class="tp-dest-info">
-            <h4>Tafi Atome Monkey Sanctuary</h4>
-            <p>A community-managed wildlife sanctuary where sacred Mona monkeys roam freely among villagers.</p>
-          </div>
-        </div>
-        <div class="tp-dest-card">
-          <div class="tp-dest-img-wrap">
-            <img src="/assets/images/tourism/crocodile-pond.jpg" onerror="this.src='/assets/images/tourism/hans-cottage.jpg'" alt="Akatekyi Crocodile Pond">
-          </div>
-          <div class="tp-dest-info">
-            <h4>Akatekyi Crocodile Pond</h4>
-            <p>A sacred crocodile pond where these revered creatures live in harmony with the local community.</p>
-          </div>
-        </div>
-        <div class="tp-dest-card">
-          <div class="tp-dest-img-wrap">
-            <img src="/assets/images/tourism/umbrella-rock.webp" alt="Umbrella Rock">
-          </div>
-          <div class="tp-dest-info">
-            <h4>Umbrella Rock</h4>
-            <p>A striking rock formation in the Volta Region offering panoramic views of the surrounding highlands.</p>
-          </div>
-        </div>
-        <div class="tp-dest-card">
-          <div class="tp-dest-img-wrap">
-            <img src="/assets/images/tourism/stilt-village.jpg" onerror="this.src='/assets/images/tourism/ada-foah.jpg'" alt="Stilt Village">
-          </div>
-          <div class="tp-dest-info">
-            <h4>Nzulezu Stilt Village</h4>
-            <p>A traditional village built entirely on Lake Tadane, accessible only by canoe — a truly unique experience.</p>
-          </div>
-        </div>
-      </div>
-    </div>
+    <?= block('tourism-packages', 'dest.gallery') ?>
 
   </div>
 </section>
@@ -341,11 +152,11 @@ include __DIR__ . '/includes/public_header.php';
   <div class="container">
     <div class="tp-enquiry-wrap">
       <div class="tp-enquiry-form animate-on-scroll">
-        <div class="section-label">Plan Your Trip</div>
-        <h2>Book a Tour</h2>
-        <p style="color:var(--grey-text);margin-bottom:2rem;">Tell us which package or destinations interest you and our team will get in touch to arrange your perfect Ghana experience.</p>
+        <div class="section-label"><?= block('tourism-packages', 'form.eyebrow') ?></div>
+        <h2><?= block('tourism-packages', 'form.heading') ?></h2>
+        <p style="color:var(--grey-text);margin-bottom:2rem;"><?= block('tourism-packages', 'form.text') ?></p>
         <form action="/contact.php" method="POST">
-          <input type="hidden" name="subject" value="Tourism Package Booking">
+          <input type="hidden" name="subject" value="<?= block('tourism-packages', 'form.subject') ?>">
           <div class="form-group">
             <label for="qe_name">Full Name <span class="req">*</span></label>
             <input type="text" id="qe_name" name="name" class="form-control" placeholder="Your full name" required>

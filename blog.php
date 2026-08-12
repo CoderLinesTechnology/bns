@@ -15,13 +15,13 @@ $body_class = 'navbar-dark-init';
 include __DIR__ . '/includes/public_header.php';
 ?>
 
-<div class="page-hero has-photo" style="background-image:url('/assets/images/services/blog.jpg');">
+<div class="page-hero has-photo" style="background-image:url('<?= block('blog', 'hero.image') ?>');">
   <div class="page-hero-overlay"></div>
   <div class="container page-hero-content">
-    <div class="section-label">Our Blog</div>
-    <h1>Latest News &amp; Updates</h1>
-    <p>Travel tips, visa guides, recruitment insights, and BNS announcements.</p>
-    <nav class="breadcrumb"><a href="/">Home</a><span>/</span><span>Blog</span></nav>
+    <div class="section-label"><?= block('blog', 'hero.eyebrow') ?></div>
+    <h1><?= block('blog', 'hero.title') ?></h1>
+    <p><?= block('blog', 'hero.subtitle') ?></p>
+    <nav class="breadcrumb"><a href="/">Home</a><span>/</span><span><?= block('blog', 'hero.breadcrumb') ?></span></nav>
   </div>
 </div>
 
@@ -30,8 +30,8 @@ include __DIR__ . '/includes/public_header.php';
     <?php if (empty($posts)): ?>
     <div style="text-align:center;padding:4rem 0;">
       <i class="fas fa-newspaper" style="font-size:3rem;color:var(--grey-mid);display:block;margin-bottom:1rem;"></i>
-      <h3 style="color:var(--grey-text);">No posts published yet.</h3>
-      <p style="color:var(--grey-text);">Check back soon for updates from BNS Consultancy.</p>
+      <h3 style="color:var(--grey-text);"><?= block('blog', 'empty.heading') ?></h3>
+      <p style="color:var(--grey-text);"><?= block('blog', 'empty.text') ?></p>
     </div>
     <?php else: ?>
     <div class="grid-3">

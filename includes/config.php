@@ -1,6 +1,10 @@
 <?php
 defined('BNS_INIT') or die('Direct access not allowed.');
 
+// Editable page blocks — every public page includes config.php, so block() is
+// available everywhere without touching each template's require list.
+require_once __DIR__ . '/blocks.php';
+
 function get_setting(string $key, string $default = ''): string {
     static $settings = null;
     if ($settings === null) {

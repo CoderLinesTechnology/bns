@@ -17,6 +17,7 @@ function ais(string $prefix): string {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="csrf-token" content="<?= htmlspecialchars(csrf_token()) ?>">
   <title><?= htmlspecialchars($admin_page_title ?? 'Dashboard') ?> — BNS Admin</title>
   <link rel="icon" href="/assets/images/logo.png" type="image/png">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -82,6 +83,11 @@ function ais(string $prefix): string {
       <a href="/admin/events/index.php" class="nav-item <?= ais('events') ?>">
         <i class="fas fa-calendar-alt"></i> Events
       </a>
+      <?php if (can('manage_media') || can('edit_pages')): ?>
+      <a href="/admin/media/index.php" class="nav-item <?= ais('media') ?>">
+        <i class="fas fa-images"></i> Media Library
+      </a>
+      <?php endif; ?>
 
       <?php if (can('manage_admins') || can('configure_mail') || can('edit_settings') || can('view_activity_log')): ?>
       <div class="nav-section-label">System</div>

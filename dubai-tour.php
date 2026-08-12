@@ -80,10 +80,10 @@ include __DIR__ . '/includes/public_header.php';
   <div class="container">
     <div style="max-width:800px;margin:0 auto;text-align:center;">
       <h1 class="animate-on-scroll" style="font-size:clamp(2.5rem, 6vw, 3.75rem);font-family:var(--font-head);font-weight:800;line-height:1.1;margin-bottom:1.5rem;">
-        Dubai Tour <span style="background:linear-gradient(to right, var(--teal-light), var(--teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Package Details</span>
+        <?= block('dubai-tour', 'hero.title') ?>
       </h1>
       <p class="lead animate-on-scroll delay-1" style="font-size:clamp(1.1rem, 2vw, 1.25rem);opacity:.9;line-height:1.6;margin-bottom:2.5rem;font-weight:300;">
-        Experience the futuristic skyline, world-class entertainment, and luxury shopping of Dubai. Review the requirements and submit your application below.
+        <?= block('dubai-tour', 'hero.subtitle') ?>
       </p>
     </div>
   </div>
@@ -93,45 +93,38 @@ include __DIR__ . '/includes/public_header.php';
   <div class="container">
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;" class="grid-1">
       <div class="animate-on-scroll">
-        <h2 style="font-family:var(--font-head);font-weight:700;margin-bottom:1.5rem;font-size:2rem;color:var(--navy-dark);">Package Inclusions &amp; Requirements</h2>
+        <h2 style="font-family:var(--font-head);font-weight:700;margin-bottom:1.5rem;font-size:2rem;color:var(--navy-dark);"><?= block('dubai-tour', 'pkg.heading') ?></h2>
         <p style="margin-bottom:2rem;line-height:1.7;color:var(--grey-text);">
-          Our comprehensive package ensures a hassle-free journey from start to finish. We handle visa processing, flights, hotel reservations, and select tours to make your Dubai experience unforgettable.
+          <?= block('dubai-tour', 'pkg.text') ?>
         </p>
 
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:2.5rem;" class="grid-1">
           <?php
-          $inclusions = [
-            'UAE Tourist Visa (30 Days)',
-            'Return Flight Ticket (Accra - Dubai - Accra)',
-            '4-Star Hotel Accommodation (5 Nights)',
-            'Daily Buffet Breakfast',
-            'Desert Safari with BBQ Dinner',
-            'Dubai Marina Dhow Cruise with Dinner',
-            'Half-Day Dubai City Tour',
-            'Airport Transfers in Dubai'
-          ];
+          // Inclusions come from Admin → Pages → Dubai Tour; blank ones are skipped.
+          $inclusions = [];
+          for ($ii = 1; $ii <= 10; $ii++) {
+              if (block_has('dubai-tour', "inc.$ii")) $inclusions[] = block('dubai-tour', "inc.$ii");
+          }
           foreach ($inclusions as $inc):
           ?>
           <div style="display:flex;align-items:center;gap:.75rem;font-size:.95rem;font-weight:500;"><i class="fas fa-check" style="color:var(--teal);font-size:1.1rem;"></i> <?= $inc ?></div>
           <?php endforeach; ?>
         </div>
 
-        <h3 style="font-family:var(--font-head);font-weight:700;margin-bottom:1rem;font-size:1.4rem;color:var(--navy-dark);">Required Documents</h3>
-        <p style="color:var(--grey-text);margin-bottom:1.5rem;font-size:.9rem;">Please ensure you have scans/copies of these ready during follow-up:</p>
+        <h3 style="font-family:var(--font-head);font-weight:700;margin-bottom:1rem;font-size:1.4rem;color:var(--navy-dark);"><?= block('dubai-tour', 'docs.heading') ?></h3>
+        <p style="color:var(--grey-text);margin-bottom:1.5rem;font-size:.9rem;"><?= block('dubai-tour', 'docs.text') ?></p>
         <div style="display:flex;flex-direction:column;gap:.75rem;margin-bottom:2.5rem;">
           <?php
-          $reqs = [
-            'Bio-data page of passport (valid for at least 6 months)',
-            'One recent passport-sized photograph (white background)',
-            'Proof of employment / business registration documents',
-            'Last 3 months personal bank statement'
-          ];
+          $reqs = [];
+          for ($di = 1; $di <= 6; $di++) {
+              if (block_has('dubai-tour', "doc.$di")) $reqs[] = block('dubai-tour', "doc.$di");
+          }
           foreach ($reqs as $f):
           ?>
           <div style="display:flex;align-items:center;gap:.5rem;font-size:.875rem;"><i class="fas fa-check-circle" style="color:var(--teal);"></i> <?= $f ?></div>
           <?php endforeach; ?>
         </div>
-        <img src="/assets/images/services/dubai-tour.jpg" alt="Dubai Tour Flyer" style="border-radius:var(--radius-lg);width:100%;height:auto;display:block;" loading="lazy">
+        <img src="<?= block('dubai-tour', 'flyer.image') ?>" alt="Dubai Tour Flyer" style="border-radius:var(--radius-lg);width:100%;height:auto;display:block;" loading="lazy">
       </div>
       <div class="animate-on-scroll delay-2">
         <!-- APPLICATION FORM -->
@@ -139,8 +132,8 @@ include __DIR__ . '/includes/public_header.php';
         <div class="alert alert-success">
           <i class="fas fa-check-circle"></i>
           <div>
-            <strong>Application submitted successfully!</strong><br>
-            We will contact you within 24 hours to confirm your package details. Check your email for a confirmation.<br><br>
+            <strong><?= block('dubai-tour', 'form.success_title') ?></strong><br>
+            <?= block('dubai-tour', 'form.success_text') ?><br><br>
             <strong>Our Contact Details:</strong><br>
             • Email: <a href="mailto:<?= htmlspecialchars($app_email) ?>"><?= htmlspecialchars($app_email) ?></a><br>
             • WhatsApp: <a href="https://wa.me/<?= htmlspecialchars($whatsapp_num) ?>" target="_blank">+<?= htmlspecialchars($whatsapp_num) ?></a><br>
@@ -164,8 +157,8 @@ include __DIR__ . '/includes/public_header.php';
         <?php endif; ?>
 
         <div class="card" style="padding:2rem;">
-          <h3 style="margin-bottom:.25rem;">Apply for Dubai Tour</h3>
-          <p style="color:var(--grey-text);font-size:.85rem;margin-bottom:1.5rem;">Fill in the form below — our team will follow up within 24 hours.</p>
+          <h3 style="margin-bottom:.25rem;"><?= block('dubai-tour', 'form.heading') ?></h3>
+          <p style="color:var(--grey-text);font-size:.85rem;margin-bottom:1.5rem;"><?= block('dubai-tour', 'form.subtitle') ?></p>
 
           <div class="form-steps-nav" id="stepsNav">
             <div class="step-btn active" id="stepBtn1"><span class="step-num">1</span> Personal</div>

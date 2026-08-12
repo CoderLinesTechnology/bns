@@ -238,6 +238,40 @@ CREATE TABLE IF NOT EXISTS events (
     INDEX idx_is_published (is_published)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- 14. Create page_blocks
+-- A row here is an OVERRIDE of the default declared in includes/blocks-registry.php.
+-- If no row exists the registry default renders, so pages are never blank.
+CREATE TABLE IF NOT EXISTS page_blocks (
+    id INT NOT NULL AUTO_INCREMENT,
+    page_slug VARCHAR(100) NOT NULL,
+    block_key VARCHAR(150) NOT NULL,
+    block_value LONGTEXT DEFAULT NULL,
+    updated_by INT DEFAULT NULL,
+    updated_at DATETIME DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (id),
+    UNIQUE KEY uq_page_block (page_slug, block_key),
+    INDEX idx_page_slug (page_slug)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- 15. Create media
+CREATE TABLE IF NOT EXISTS media (
+    id INT NOT NULL AUTO_INCREMENT,
+    filename VARCHAR(255) NOT NULL,
+    path VARCHAR(500) NOT NULL,
+    original_name VARCHAR(255) DEFAULT NULL,
+    mime VARCHAR(100) DEFAULT NULL,
+    size_bytes INT DEFAULT NULL,
+    width INT DEFAULT NULL,
+    height INT DEFAULT NULL,
+    alt_text VARCHAR(300) DEFAULT NULL,
+    uploaded_by INT DEFAULT NULL,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (id),
+    UNIQUE KEY uq_path (path),
+    INDEX idx_created_at (created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 
 -- ==========================================
 -- SEED DATA
@@ -259,16 +293,16 @@ INSERT IGNORE INTO admin_permissions (role_id, permission) VALUES
 (1, 'read_messages'), (1, 'reply_messages'), (1, 'manage_blog'),
 (1, 'delete_blog'), (1, 'manage_events'), (1, 'delete_events'),
 (1, 'manage_admins'), (1, 'manage_roles'), (1, 'configure_mail'),
-(1, 'edit_settings'), (1, 'view_activity_log'),
+(1, 'edit_settings'), (1, 'view_activity_log'), (1, 'manage_media'),
 -- Admin permissions (Level 2)
 (2, 'edit_pages'), (2, 'view_applications'), (2, 'update_application_status'),
 (2, 'add_admin_notes'), (2, 'export_applications'), (2, 'read_messages'),
 (2, 'reply_messages'), (2, 'manage_blog'), (2, 'delete_blog'),
 (2, 'manage_events'), (2, 'delete_events'), (2, 'view_activity_log'),
-(2, 'configure_mail'), (2, 'edit_settings'),
+(2, 'configure_mail'), (2, 'edit_settings'), (2, 'manage_media'),
 -- Editor permissions (Level 3)
 (3, 'edit_pages'), (3, 'view_applications'), (3, 'manage_blog'),
-(3, 'manage_events'),
+(3, 'manage_events'), (3, 'manage_media'),
 -- Viewer permissions (Level 4)
 (4, 'view_applications'), (4, 'read_messages'), (4, 'manage_blog'),
 (4, 'manage_events'),

@@ -70,7 +70,8 @@ $meta_desc    = $meta_desc  ?? 'BNS Consultancy — Your trusted partner for vis
   // 2. FAQPage Schema (Triggered on faq.php when $faqs is loaded)
   if (isset($faqs) && is_array($faqs)) {
       $mainEntity = [];
-      foreach ($faqs as $category => $items) {
+      // faq.php builds $faqs from editable blocks as [[heading, [[q, a], ...]], ...]
+      foreach ($faqs as [$category, $items]) {
           foreach ($items as [$q, $a]) {
               $mainEntity[] = [
                   "@type" => "Question",

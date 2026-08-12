@@ -14,13 +14,13 @@ $body_class = 'navbar-dark-init';
 include __DIR__ . '/includes/public_header.php';
 ?>
 
-<div class="page-hero has-photo" style="background-image:url('/assets/images/services/events.jpg');">
+<div class="page-hero has-photo" style="background-image:url('<?= block('events', 'hero.image') ?>');">
   <div class="page-hero-overlay"></div>
   <div class="container page-hero-content">
-    <div class="section-label">What's On</div>
-    <h1>Upcoming Events</h1>
-    <p>Stay informed about our seminars, trips, recruitment drives, and training sessions.</p>
-    <nav class="breadcrumb"><a href="/">Home</a><span>/</span><span>Events</span></nav>
+    <div class="section-label"><?= block('events', 'hero.eyebrow') ?></div>
+    <h1><?= block('events', 'hero.title') ?></h1>
+    <p><?= block('events', 'hero.subtitle') ?></p>
+    <nav class="breadcrumb"><a href="/">Home</a><span>/</span><span><?= block('events', 'hero.breadcrumb') ?></span></nav>
   </div>
 </div>
 
@@ -29,8 +29,8 @@ include __DIR__ . '/includes/public_header.php';
     <?php if (empty($events)): ?>
     <div style="text-align:center;padding:4rem 0;">
       <i class="fas fa-calendar-times" style="font-size:3rem;color:var(--grey-mid);display:block;margin-bottom:1rem;"></i>
-      <h3 style="color:var(--grey-text);">No upcoming events at this time.</h3>
-      <p style="color:var(--grey-text);">Follow us on social media or check back soon.</p>
+      <h3 style="color:var(--grey-text);"><?= block('events', 'empty.heading') ?></h3>
+      <p style="color:var(--grey-text);"><?= block('events', 'empty.text') ?></p>
     </div>
     <?php else: ?>
     <div style="display:flex;flex-direction:column;gap:1.25rem;max-width:820px;margin:0 auto;">

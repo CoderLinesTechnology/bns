@@ -12,13 +12,13 @@ $body_class = 'navbar-dark-init';
 include __DIR__ . '/includes/public_header.php';
 ?>
 
-<div class="page-hero has-photo" style="background-image:url('/assets/images/services/job-recruitment.jpg');">
+<div class="page-hero has-photo" style="background-image:url('<?= block('job-recruitment', 'hero.image') ?>');">
   <div class="page-hero-overlay"></div>
   <div class="container page-hero-content">
-    <div class="section-label">Recruitment</div>
-    <h1>Job Recruitment</h1>
-    <p>Connecting talented professionals with outstanding employers both locally and internationally.</p>
-    <nav class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/services.php">Services</a><span>/</span><span>Job Recruitment</span></nav>
+    <div class="section-label"><?= block('job-recruitment', 'hero.eyebrow') ?></div>
+    <h1><?= block('job-recruitment', 'hero.title') ?></h1>
+    <p><?= block('job-recruitment', 'hero.subtitle') ?></p>
+    <nav class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/services.php">Services</a><span>/</span><span><?= block('job-recruitment', 'hero.breadcrumb') ?></span></nav>
   </div>
 </div>
 
@@ -26,39 +26,21 @@ include __DIR__ . '/includes/public_header.php';
   <div class="container">
     <div class="grid-2" style="align-items:start;gap:3rem;">
       <div class="animate-on-scroll">
-        <div class="section-label">Career Solutions</div>
-        <h2>Your Gateway to Global Employment</h2>
-        <p style="color:var(--grey-text); line-height:1.8; margin-bottom:1.5rem;">Finding the right job can be challenging, especially when aiming for opportunities with foreign companies. At BNS Consultancy, we specialize in connecting qualified candidates with reputable recruiters and companies abroad.</p>
-        
-        <h3 style="margin-top:2rem; margin-bottom:1rem; font-family:var(--font-head); font-weight:700;"><i class="fas fa-tasks" style="color:var(--teal); margin-right:.5rem;"></i> How We Help</h3>
-        <ul style="list-style:none; padding-left:0; display:flex; flex-direction:column; gap:.75rem; margin-bottom:2rem;">
-          <li style="display:flex; gap:.75rem; align-items:start;"><span style="color:var(--teal);"><i class="fas fa-check-circle"></i></span> <div><strong>Job Matching and Search Assistance</strong> — We assess your qualifications, skills, and career goals to match you with suitable job opportunities abroad.</div></li>
-          <li style="display:flex; gap:.75rem; align-items:start;"><span style="color:var(--teal);"><i class="fas fa-check-circle"></i></span> <div><strong>CV and Resume Optimization</strong> — Our experts help you create or enhance your CV to meet international standards.</div></li>
-          <li style="display:flex; gap:.75rem; align-items:start;"><span style="color:var(--teal);"><i class="fas fa-check-circle"></i></span> <div><strong>Application and Submission Assistance</strong> — We guide you through the application process, including preparing cover letters.</div></li>
-          <li style="display:flex; gap:.75rem; align-items:start;"><span style="color:var(--teal);"><i class="fas fa-check-circle"></i></span> <div><strong>Interview Preparation</strong> — We provide personalized interview coaching and tips.</div></li>
-          <li style="display:flex; gap:.75rem; align-items:start;"><span style="color:var(--teal);"><i class="fas fa-check-circle"></i></span> <div><strong>Visa and Work Permit Guidance</strong> — If you secure a job offer, we assist with visa and work permit applications.</div></li>
-        </ul>
-
-        <h3 style="margin-bottom:1rem; font-family:var(--font-head); font-weight:700;"><i class="fas fa-briefcase" style="color:var(--teal); margin-right:.5rem;"></i> Types of Recruitment Services</h3>
-        <ul style="list-style:none; padding-left:0; display:flex; flex-direction:column; gap:.6rem; margin-bottom:2rem;">
-          <li><i class="fas fa-globe" style="color:var(--teal); margin-right:.5rem;"></i> <strong>1. International Job Search Assistance</strong> — IT, healthcare, engineering, and more.</li>
-          <li><i class="fas fa-file-invoice" style="color:var(--teal); margin-right:.5rem;"></i> <strong>2. Resume and Cover Letter Writing</strong> — Tailored to your target global market.</li>
-          <li><i class="fas fa-project-diagram" style="color:var(--teal); margin-right:.5rem;"></i> <strong>3. Application Process Management</strong> — From submission to scheduling interviews.</li>
-          <li><i class="fas fa-comments" style="color:var(--teal); margin-right:.5rem;"></i> <strong>4. Interview Coaching</strong> — Mock interviews and detailed feedback.</li>
-          <li><i class="fas fa-plane-departure" style="color:var(--teal); margin-right:.5rem;"></i> <strong>5. Post-Employment Support</strong> — Visa processing and settling abroad.</li>
-        </ul>
+        <div class="section-label"><?= block('job-recruitment', 'intro.eyebrow') ?></div>
+        <h2><?= block('job-recruitment', 'intro.heading') ?></h2>
+        <?= block('job-recruitment', 'body') ?>
 
         <div style="display:flex;gap:1rem;flex-wrap:wrap;">
-          <a href="/contact.php" class="btn btn-primary btn-lg"><i class="fas fa-paper-plane"></i> Apply for Support</a>
-          <a href="https://wa.me/<?php echo get_setting('whatsapp','233543166474'); ?>" class="btn btn-navy btn-lg" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp Us</a>
+          <a href="/contact.php" class="btn btn-primary btn-lg"><i class="fas fa-paper-plane"></i> <?= block('job-recruitment', 'cta.primary') ?></a>
+          <a href="https://wa.me/<?php echo get_setting('whatsapp','233543166474'); ?>" class="btn btn-navy btn-lg" target="_blank"><i class="fab fa-whatsapp"></i> <?= block('job-recruitment', 'cta.whatsapp') ?></a>
         </div>
       </div>
 
       <div class="animate-on-scroll delay-2">
         <div class="card" style="padding:2rem;">
-          <h3 style="margin-bottom:1.25rem;display:flex;align-items:center;gap:.6rem;"><i class="fas fa-file-alt" style="color:var(--teal);"></i> Job Support Form</h3>
+          <h3 style="margin-bottom:1.25rem;display:flex;align-items:center;gap:.6rem;"><i class="fas fa-file-alt" style="color:var(--teal);"></i> <?= block('job-recruitment', 'form.heading') ?></h3>
           <form action="/contact.php" method="POST">
-            <input type="hidden" name="subject" value="Job Recruitment Assistance request">
+            <input type="hidden" name="subject" value="<?= block('job-recruitment', 'form.subject') ?>">
             <div class="form-group">
               <label for="qe_name">Full Name <span class="req">*</span></label>
               <input type="text" id="qe_name" name="name" class="form-control" placeholder="Your full name" required>
@@ -73,7 +55,7 @@ include __DIR__ . '/includes/public_header.php';
             </div>
             <div class="form-group">
               <label for="qe_msg">Qualifications &amp; Target Industry <span class="req">*</span></label>
-              <textarea id="qe_msg" name="message" class="form-control" rows="3" required>I am interested in Job Recruitment Assistance. Target field: </textarea>
+              <textarea id="qe_msg" name="message" class="form-control" rows="3" required><?= block('job-recruitment', 'form.message') ?></textarea>
             </div>
             <button type="submit" class="btn btn-primary w-full">Send Request <i class="fas fa-arrow-right"></i></button>
           </form>
