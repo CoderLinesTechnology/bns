@@ -56,79 +56,26 @@ include __DIR__ . '/includes/public_header.php';
       <h2 class="animate-on-scroll"><?= block('tourism-packages', 'packages.heading') ?></h2>
     </div>
     <div class="tp-packages-grid">
-
-      <!-- Historic Ghana -->
-      <div class="tp-pkg-card animate-on-scroll">
+      <?php foreach (repeater_items('tourism-packages', 'pkg') as $pi => $pk): ?>
+      <div class="tp-pkg-card animate-on-scroll<?= $pi ? ' delay-' . min($pi, 3) : '' ?>">
         <div class="tp-pkg-img-wrap">
-          <img src="<?= block('tourism-packages', 'pkg.1.image') ?>" alt="Cape Coast Castle" class="tp-pkg-img">
-          <div class="tp-pkg-badge"><i class="fas fa-landmark"></i> <?= block('tourism-packages', 'pkg.1.badge') ?></div>
+          <img src="<?= $pk['image'] ?>"<?= $pk['fallback'] ? ' onerror="this.src=\'' . $pk['fallback'] . '\'"' : '' ?> alt="<?= $pk['title'] ?>" class="tp-pkg-img">
+          <?php if ($pk['badge']): ?>
+          <div class="tp-pkg-badge"<?= $pk['colour'] ? ' style="background:' . $pk['colour'] . ';"' : '' ?>><i class="<?= $pk['icon'] ?: 'fas fa-star' ?>"></i> <?= $pk['badge'] ?></div>
+          <?php endif; ?>
         </div>
         <div class="tp-pkg-body">
-          <h3><?= block('tourism-packages', 'pkg.1.title') ?></h3>
-          <p><?= block('tourism-packages', 'pkg.1.text') ?></p>
+          <h3><?= $pk['title'] ?></h3>
+          <p><?= $pk['text'] ?></p>
           <ul class="tp-pkg-includes">
-            <?php for ($pi = 1; $pi <= 5; $pi++): if (!block_has('tourism-packages', "pkg.1.item.$pi")) continue; ?>
-            <li><i class="fas fa-check-circle"></i> <?= block('tourism-packages', "pkg.1.item.$pi") ?></li>
-            <?php endfor; ?>
+            <?php foreach ($pk['items'] as $inc): ?>
+            <li><i class="fas fa-check-circle"></i> <?= $inc ?></li>
+            <?php endforeach; ?>
           </ul>
-          <a href="#enquiry" class="btn btn-primary" style="width:100%;margin-top:auto;"><i class="fas fa-compass"></i> <?= block('tourism-packages', 'pkg.1.button') ?></a>
+          <a href="#enquiry" class="btn btn-primary" style="width:100%;margin-top:auto;"><i class="fas fa-compass"></i> <?= $pk['button'] ?></a>
         </div>
       </div>
-
-      <!-- Nature & Adventure -->
-      <div class="tp-pkg-card animate-on-scroll delay-1">
-        <div class="tp-pkg-img-wrap">
-          <img src="<?= block('tourism-packages', 'pkg.2.image') ?>" onerror="this.src='/assets/images/tourism/afadjato.jpg'" alt="Wli Waterfalls" class="tp-pkg-img">
-          <div class="tp-pkg-badge" style="background:var(--teal);"><i class="fas fa-hiking"></i> <?= block('tourism-packages', 'pkg.2.badge') ?></div>
-        </div>
-        <div class="tp-pkg-body">
-          <h3><?= block('tourism-packages', 'pkg.2.title') ?></h3>
-          <p><?= block('tourism-packages', 'pkg.2.text') ?></p>
-          <ul class="tp-pkg-includes">
-            <?php for ($pi = 1; $pi <= 5; $pi++): if (!block_has('tourism-packages', "pkg.2.item.$pi")) continue; ?>
-            <li><i class="fas fa-check-circle"></i> <?= block('tourism-packages', "pkg.2.item.$pi") ?></li>
-            <?php endfor; ?>
-          </ul>
-          <a href="#enquiry" class="btn btn-primary" style="width:100%;margin-top:auto;"><i class="fas fa-compass"></i> <?= block('tourism-packages', 'pkg.2.button') ?></a>
-        </div>
-      </div>
-
-      <!-- Cultural -->
-      <div class="tp-pkg-card animate-on-scroll delay-2">
-        <div class="tp-pkg-img-wrap">
-          <img src="<?= block('tourism-packages', 'pkg.3.image') ?>" onerror="this.src='/assets/images/tourism/museum.jpg'" alt="Cultural Tour" class="tp-pkg-img">
-          <div class="tp-pkg-badge" style="background:#8B4513;"><i class="fas fa-masks-theater"></i> <?= block('tourism-packages', 'pkg.3.badge') ?></div>
-        </div>
-        <div class="tp-pkg-body">
-          <h3><?= block('tourism-packages', 'pkg.3.title') ?></h3>
-          <p><?= block('tourism-packages', 'pkg.3.text') ?></p>
-          <ul class="tp-pkg-includes">
-            <?php for ($pi = 1; $pi <= 5; $pi++): if (!block_has('tourism-packages', "pkg.3.item.$pi")) continue; ?>
-            <li><i class="fas fa-check-circle"></i> <?= block('tourism-packages', "pkg.3.item.$pi") ?></li>
-            <?php endfor; ?>
-          </ul>
-          <a href="#enquiry" class="btn btn-primary" style="width:100%;margin-top:auto;"><i class="fas fa-compass"></i> <?= block('tourism-packages', 'pkg.3.button') ?></a>
-        </div>
-      </div>
-
-      <!-- Beach Getaway -->
-      <div class="tp-pkg-card animate-on-scroll delay-3">
-        <div class="tp-pkg-img-wrap">
-          <img src="<?= block('tourism-packages', 'pkg.4.image') ?>" alt="Kokrobite Beach" class="tp-pkg-img">
-          <div class="tp-pkg-badge" style="background:#1a7fc1;"><i class="fas fa-umbrella-beach"></i> <?= block('tourism-packages', 'pkg.4.badge') ?></div>
-        </div>
-        <div class="tp-pkg-body">
-          <h3><?= block('tourism-packages', 'pkg.4.title') ?></h3>
-          <p><?= block('tourism-packages', 'pkg.4.text') ?></p>
-          <ul class="tp-pkg-includes">
-            <?php for ($pi = 1; $pi <= 5; $pi++): if (!block_has('tourism-packages', "pkg.4.item.$pi")) continue; ?>
-            <li><i class="fas fa-check-circle"></i> <?= block('tourism-packages', "pkg.4.item.$pi") ?></li>
-            <?php endfor; ?>
-          </ul>
-          <a href="#enquiry" class="btn btn-primary" style="width:100%;margin-top:auto;"><i class="fas fa-compass"></i> <?= block('tourism-packages', 'pkg.4.button') ?></a>
-        </div>
-      </div>
-
+      <?php endforeach; ?>
     </div>
   </div>
 </section>
@@ -142,7 +89,35 @@ include __DIR__ . '/includes/public_header.php';
       <p class="animate-on-scroll" style="color:var(--grey-text);max-width:580px;margin:0 auto;"><?= block('tourism-packages', 'dest.subtitle') ?></p>
     </div>
 
-    <?= block('tourism-packages', 'dest.gallery') ?>
+    <?php
+    // Destinations come from Admin → Pages → Tourism Packages and are grouped
+    // by their Region field, in the order they appear there.
+    $by_region = [];
+    foreach (repeater_items('tourism-packages', 'dest') as $d) {
+        $by_region[$d['region']][] = $d;
+    }
+    foreach ($by_region as $region => $sites):
+    ?>
+    <div class="tp-region animate-on-scroll">
+      <div class="tp-region-header">
+        <i class="fas fa-map-marker-alt"></i>
+        <h3><?= $region ?></h3>
+      </div>
+      <div class="tp-destination-grid">
+        <?php foreach ($sites as $d): ?>
+        <div class="tp-dest-card">
+          <div class="tp-dest-img-wrap">
+            <img src="<?= $d['image'] ?>"<?= $d['fallback'] ? ' onerror="this.src=\'' . $d['fallback'] . '\'"' : '' ?> alt="<?= $d['title'] ?>">
+          </div>
+          <div class="tp-dest-info">
+            <h4><?= $d['title'] ?></h4>
+            <p><?= $d['desc'] ?></p>
+          </div>
+        </div>
+        <?php endforeach; ?>
+      </div>
+    </div>
+    <?php endforeach; ?>
 
   </div>
 </section>

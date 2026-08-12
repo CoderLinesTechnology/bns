@@ -63,6 +63,50 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_page'])) {
             }
         }
 
+        // Repeaters. The browser submits rep[name][row][field] with arbitrary row
+        // keys (new rows get a "new_*" key), so renumber them 1..n in the order
+        // they were posted and record the resulting count.
+        foreach ($registry[$slug]['repeaters'] ?? [] as $rname => $rdef) {
+            if (!isset($_POST['rep'][$rname])) continue;
+
+            $rows = $_POST['rep'][$rname];
+            if (!is_array($rows)) continue;
+
+            $max   = (int)($rdef['max'] ?? 50);
+            $index = 0;
+
+            foreach ($rows as $row) {
+                if (!is_array($row) || $index >= $max) continue;
+
+                // Drop a row the admin blanked out entirely.
+                $key_field = $rdef['key_field'] ?? null;
+                if ($key_field !== null && trim((string)($row[$key_field] ?? '')) === '') {
+                    $has_content = false;
+                    foreach ($rdef['fields'] as $f => $fdef) {
+                        if (trim((string)($row[$f] ?? '')) !== '') { $has_content = true; break; }
+                    }
+                    if (!$has_content) continue;
+                }
+
+                $index++;
+                foreach ($rdef['fields'] as $field => $fdef) {
+                    $value = sanitize_block_value($fdef['type'] ?? 'text', (string)($row[$field] ?? ''));
+                    $upsert->execute([$slug, "$rname.$index.$field", $value, $_SESSION['admin_id'] ?? null]);
+                }
+            }
+
+            $upsert->execute([$slug, "$rname.__count", (string)$index, $_SESSION['admin_id'] ?? null]);
+            $changed++;
+
+            // Clear rows left over from a longer previous list.
+            $stale = $db->prepare(
+                "DELETE FROM page_blocks
+                 WHERE page_slug = ? AND block_key REGEXP ?
+                   AND CAST(SUBSTRING_INDEX(SUBSTRING_INDEX(block_key, '.', 2), '.', -1) AS UNSIGNED) > ?"
+            );
+            $stale->execute([$slug, '^' . preg_quote($rname, '/') . '\\.[0-9]+\\.', $index]);
+        }
+
         log_action('EditPage', 'site_pages', 0, "Updated \"{$registry[$slug]['label']}\" ($changed customised block(s))");
         header('Location: /admin/pages/index.php?page=' . urlencode($slug) . '&saved=1');
         exit;
@@ -103,24 +147,23 @@ include __DIR__ . '/../header.php';
 <?php if (!empty($_GET['saved'])): ?><div class="aalert aalert-success mb-2"><i class="fas fa-check-circle"></i> Page saved. <a href="<?= htmlspecialchars($page['url']) ?>" target="_blank" style="color:inherit;text-decoration:underline;">View it on the site</a>.</div><?php endif; ?>
 <?php if ($error): ?><div class="aalert aalert-error mb-2"><i class="fas fa-exclamation-circle"></i> <?= htmlspecialchars($error) ?></div><?php endif; ?>
 
-<div class="grid-2a" style="align-items:start;grid-template-columns:260px 1fr;">
+<div class="bns-pages-layout">
 
   <!-- PAGE LIST -->
   <div class="acard">
     <div class="acard-header"><h3><i class="fas fa-file-alt"></i> Pages</h3></div>
     <div class="acard-body" style="padding:.5rem;">
-      <?php foreach ($registry as $s => $p): ?>
-      <a href="?page=<?= urlencode($s) ?>"
-         class="nav-item <?= $s === $slug ? 'active' : '' ?>"
-         style="display:flex;align-items:center;gap:.5rem;margin-bottom:.15rem;">
-        <i class="fas fa-<?= $s === $slug ? 'circle-dot' : 'circle' ?>" style="font-size:.5rem;"></i>
-        <span style="flex:1;"><?= htmlspecialchars($p['label']) ?></span>
-        <?php if (!empty($counts[$s])): ?>
-        <span title="<?= (int)$counts[$s] ?> field(s) changed from the original"
-              style="background:var(--a-teal);color:#fff;font-size:.6rem;font-weight:700;padding:.05rem .35rem;border-radius:999px;"><?= (int)$counts[$s] ?></span>
-        <?php endif; ?>
-      </a>
-      <?php endforeach; ?>
+      <div class="bns-page-list">
+        <?php foreach ($registry as $s => $p): ?>
+        <a href="?page=<?= urlencode($s) ?>" class="bns-page-link <?= $s === $slug ? 'is-active' : '' ?>">
+          <i class="fas fa-<?= $s === $slug ? 'circle-dot' : 'circle' ?>"></i>
+          <span class="label"><?= htmlspecialchars($p['label']) ?></span>
+          <?php if (!empty($counts[$s])): ?>
+          <span class="bns-page-count" title="<?= (int)$counts[$s] ?> field(s) changed from the original"><?= (int)$counts[$s] ?></span>
+          <?php endif; ?>
+        </a>
+        <?php endforeach; ?>
+      </div>
     </div>
   </div>
 
@@ -211,6 +254,10 @@ include __DIR__ . '/../header.php';
           <?php elseif ($def['type'] === 'rich'): ?>
             <textarea id="<?= $id ?>" name="block[<?= htmlspecialchars($key) ?>]" data-rich
                       class="aform-control" rows="10"><?= htmlspecialchars($value) ?></textarea>
+          <?php elseif ($def['type'] === 'lines'): ?>
+            <textarea id="<?= $id ?>" name="block[<?= htmlspecialchars($key) ?>]"
+                      class="aform-control bns-lines" rows="5"
+                      placeholder="One item per line"><?= htmlspecialchars($value) ?></textarea>
           <?php else: ?>
             <?php $long = mb_strlen($value) > 90; ?>
             <?php if ($long): ?>
@@ -225,6 +272,118 @@ include __DIR__ . '/../header.php';
           <?php if (!empty($def['hint'])): ?>
           <span class="bns-hint"><?= $def['hint'] ?></span>
           <?php endif; ?>
+        </div>
+        <?php endforeach; ?>
+
+        <?php
+        /* Repeaters attached to this group: a list the admin can grow and shrink. */
+        foreach ($page['repeaters'] ?? [] as $rname => $rdef):
+            if (($rdef['group'] ?? null) !== $group_name) continue;
+            $items = repeater_count($slug, $rname);
+        ?>
+        <div class="bns-repeater" data-repeater="<?= htmlspecialchars($rname) ?>"
+             data-item-label="<?= htmlspecialchars($rdef['item_label'] ?? 'Item') ?>"
+             data-max="<?= (int)($rdef['max'] ?? 50) ?>">
+          <div class="bns-repeater-head">
+            <h5><i class="fas fa-layer-group"></i> <?= htmlspecialchars($rdef['label']) ?>
+              <span class="bns-repeater-count"><?= $items ?></span>
+            </h5>
+            <button type="button" class="abtn abtn-primary abtn-sm" data-action="add-item">
+              <i class="fas fa-plus"></i> Add <?= htmlspecialchars(strtolower($rdef['item_label'] ?? 'item')) ?>
+            </button>
+          </div>
+
+          <div class="bns-repeater-items">
+            <?php for ($ri = 1; $ri <= $items; $ri++): ?>
+            <div class="bns-repeater-item">
+              <div class="bns-repeater-item-head">
+                <span class="bns-repeater-handle"><i class="fas fa-grip-vertical"></i></span>
+                <strong class="bns-repeater-title"><?= htmlspecialchars($rdef['item_label'] ?? 'Item') ?> <span class="num"><?= $ri ?></span></strong>
+                <button type="button" class="abtn abtn-danger abtn-sm" data-action="remove-item" title="Remove this card">
+                  <i class="fas fa-trash"></i> Remove
+                </button>
+              </div>
+              <?php foreach ($rdef['fields'] as $field => $fdef):
+                    $rval = repeater_raw($slug, $rname, $ri, $field);
+                    $rid  = "r_{$rname}_{$ri}_{$field}";
+              ?>
+              <div class="bns-block-field">
+                <label for="<?= $rid ?>"><?= htmlspecialchars($fdef['label']) ?></label>
+                <?php if (($fdef['type'] ?? 'text') === 'image'): ?>
+                  <div class="bns-imgfield">
+                    <div class="bns-imgfield-preview is-empty"><span>No image</span></div>
+                    <div class="bns-imgfield-body">
+                      <input type="text" id="<?= $rid ?>" name="rep[<?= htmlspecialchars($rname) ?>][<?= $ri ?>][<?= htmlspecialchars($field) ?>]"
+                             class="aform-control" value="<?= htmlspecialchars($rval) ?>" placeholder="/uploads/example.jpg">
+                      <div class="bns-imgfield-actions">
+                        <button type="button" class="abtn abtn-primary abtn-sm" data-action="choose"><i class="fas fa-images"></i> Choose image</button>
+                        <button type="button" class="abtn abtn-outline abtn-sm" data-action="clear"><i class="fas fa-xmark"></i> Clear</button>
+                      </div>
+                    </div>
+                  </div>
+                <?php elseif (($fdef['type'] ?? 'text') === 'rich'): ?>
+                  <textarea id="<?= $rid ?>" data-rich name="rep[<?= htmlspecialchars($rname) ?>][<?= $ri ?>][<?= htmlspecialchars($field) ?>]"
+                            class="aform-control" rows="6"><?= htmlspecialchars($rval) ?></textarea>
+                <?php elseif (($fdef['type'] ?? 'text') === 'lines'): ?>
+                  <textarea id="<?= $rid ?>" name="rep[<?= htmlspecialchars($rname) ?>][<?= $ri ?>][<?= htmlspecialchars($field) ?>]"
+                            class="aform-control bns-lines" rows="4"
+                            placeholder="One item per line"><?= htmlspecialchars($rval) ?></textarea>
+                <?php elseif (mb_strlen($rval) > 90): ?>
+                  <textarea id="<?= $rid ?>" name="rep[<?= htmlspecialchars($rname) ?>][<?= $ri ?>][<?= htmlspecialchars($field) ?>]"
+                            class="aform-control" rows="2"><?= htmlspecialchars($rval) ?></textarea>
+                <?php else: ?>
+                  <input type="text" id="<?= $rid ?>" name="rep[<?= htmlspecialchars($rname) ?>][<?= $ri ?>][<?= htmlspecialchars($field) ?>]"
+                         class="aform-control" value="<?= htmlspecialchars($rval) ?>">
+                <?php endif; ?>
+                <?php if (!empty($fdef['hint'])): ?><span class="bns-hint"><?= $fdef['hint'] ?></span><?php endif; ?>
+              </div>
+              <?php endforeach; ?>
+            </div>
+            <?php endfor; ?>
+          </div>
+
+          <p class="bns-hint">
+            Removing a card here only takes it off the page — the photo stays in your Media Library.
+          </p>
+
+          <!-- Blank row cloned by the "Add" button. __IDX__ is replaced with a unique key. -->
+          <template data-repeater-template>
+            <div class="bns-repeater-item is-new">
+              <div class="bns-repeater-item-head">
+                <span class="bns-repeater-handle"><i class="fas fa-grip-vertical"></i></span>
+                <strong class="bns-repeater-title"><?= htmlspecialchars($rdef['item_label'] ?? 'Item') ?> <span class="num"></span></strong>
+                <button type="button" class="abtn abtn-danger abtn-sm" data-action="remove-item"><i class="fas fa-trash"></i> Remove</button>
+              </div>
+              <?php foreach ($rdef['fields'] as $field => $fdef): ?>
+              <div class="bns-block-field">
+                <label><?= htmlspecialchars($fdef['label']) ?></label>
+                <?php if (($fdef['type'] ?? 'text') === 'image'): ?>
+                  <div class="bns-imgfield">
+                    <div class="bns-imgfield-preview is-empty"><span>No image</span></div>
+                    <div class="bns-imgfield-body">
+                      <input type="text" name="rep[<?= htmlspecialchars($rname) ?>][__IDX__][<?= htmlspecialchars($field) ?>]"
+                             class="aform-control" value="" placeholder="/uploads/example.jpg">
+                      <div class="bns-imgfield-actions">
+                        <button type="button" class="abtn abtn-primary abtn-sm" data-action="choose"><i class="fas fa-images"></i> Choose image</button>
+                        <button type="button" class="abtn abtn-outline abtn-sm" data-action="clear"><i class="fas fa-xmark"></i> Clear</button>
+                      </div>
+                    </div>
+                  </div>
+                <?php elseif (($fdef['type'] ?? 'text') === 'rich'): ?>
+                  <textarea data-rich name="rep[<?= htmlspecialchars($rname) ?>][__IDX__][<?= htmlspecialchars($field) ?>]"
+                            class="aform-control" rows="6"></textarea>
+                <?php elseif (($fdef['type'] ?? 'text') === 'lines'): ?>
+                  <textarea name="rep[<?= htmlspecialchars($rname) ?>][__IDX__][<?= htmlspecialchars($field) ?>]"
+                            class="aform-control bns-lines" rows="4" placeholder="One item per line"></textarea>
+                <?php else: ?>
+                  <input type="text" name="rep[<?= htmlspecialchars($rname) ?>][__IDX__][<?= htmlspecialchars($field) ?>]"
+                         class="aform-control" value="">
+                <?php endif; ?>
+                <?php if (!empty($fdef['hint'])): ?><span class="bns-hint"><?= $fdef['hint'] ?></span><?php endif; ?>
+              </div>
+              <?php endforeach; ?>
+            </div>
+          </template>
         </div>
         <?php endforeach; ?>
       </div>

@@ -391,30 +391,14 @@ include __DIR__ . '/includes/public_header.php';
       </p>
     </div>
     <div class="hiw-grid">
-      <div class="hiw-card animate-on-scroll">
-        <div class="hiw-num">01</div>
-        <div class="hiw-icon"><i class="fas fa-clipboard-list"></i></div>
-        <h4><?= block('buy-car', 'hiw.1.title') ?></h4>
-        <p><?= block('buy-car', 'hiw.1.text') ?></p>
+      <?php foreach (repeater_items('buy-car', 'hiw') as $hi => $st): ?>
+      <div class="hiw-card animate-on-scroll<?= $hi ? ' delay-' . min($hi, 3) : '' ?>">
+        <div class="hiw-num"><?= str_pad((string)($hi + 1), 2, '0', STR_PAD_LEFT) ?></div>
+        <div class="hiw-icon"><i class="<?= $st['icon'] ?: 'fas fa-circle-check' ?>"></i></div>
+        <h4><?= $st['title'] ?></h4>
+        <p><?= $st['text'] ?></p>
       </div>
-      <div class="hiw-card animate-on-scroll delay-1">
-        <div class="hiw-num">02</div>
-        <div class="hiw-icon"><i class="fas fa-search"></i></div>
-        <h4><?= block('buy-car', 'hiw.2.title') ?></h4>
-        <p><?= block('buy-car', 'hiw.2.text') ?></p>
-      </div>
-      <div class="hiw-card animate-on-scroll delay-2">
-        <div class="hiw-num">03</div>
-        <div class="hiw-icon"><i class="fas fa-file-invoice-dollar"></i></div>
-        <h4><?= block('buy-car', 'hiw.3.title') ?></h4>
-        <p><?= block('buy-car', 'hiw.3.text') ?></p>
-      </div>
-      <div class="hiw-card animate-on-scroll delay-3">
-        <div class="hiw-num">04</div>
-        <div class="hiw-icon"><i class="fas fa-truck"></i></div>
-        <h4><?= block('buy-car', 'hiw.4.title') ?></h4>
-        <p><?= block('buy-car', 'hiw.4.text') ?></p>
-      </div>
+      <?php endforeach; ?>
     </div>
   </div>
 </section>
@@ -431,11 +415,9 @@ include __DIR__ . '/includes/public_header.php';
     </div>
     <div class="brands-grid">
       <?php
-      // Brand names come from Admin → Pages → Buy a Car; blank ones are skipped.
+      // Brand names come from Admin → Pages → Buy a Car, one per line.
       $brands = [];
-      for ($bi = 1; $bi <= 12; $bi++) {
-          if (block_has('buy-car', "brand.$bi")) $brands[] = ['fas fa-car-side', block('buy-car', "brand.$bi")];
-      }
+      foreach (block_lines('buy-car', 'brands') as $bname) $brands[] = ['fas fa-car-side', $bname];
       foreach($brands as [$ic,$name]):
       ?>
       <div class="brand-pill animate-on-scroll">
@@ -457,16 +439,11 @@ include __DIR__ . '/includes/public_header.php';
     </div>
     <div class="car-showcase-grid">
       <?php
-      // Vehicle cards come from Admin → Pages → Buy a Car; blank names are skipped.
+      // Vehicle cards come from Admin → Pages → Buy a Car, where they can be
+      // added and removed freely. Cards with a blank name are skipped.
       $showcase_cars = [];
-      for ($si = 1; $si <= 10; $si++) {
-          if (!block_has('buy-car', "show.$si.name")) continue;
-          $showcase_cars[] = [
-              block('buy-car', "show.$si.image"),
-              block('buy-car', "show.$si.name"),
-              block('buy-car', "show.$si.type"),
-              block('buy-car', "show.$si.desc"),
-          ];
+      foreach (repeater_items('buy-car', 'show') as $sc) {
+          $showcase_cars[] = [$sc['image'], $sc['name'], $sc['type'], $sc['desc']];
       }
       foreach($showcase_cars as [$img, $name, $type, $desc]):
       ?>

@@ -924,40 +924,44 @@ BNSBLOCK],
                 'vision.heading'  => ['label' => 'Vision heading',  'type' => 'text', 'default' => 'Our Vision'],
                 'vision.text'     => ['label' => 'Vision text',     'type' => 'text', 'default' => 'To become the leading travel and consultancy firm in West Africa, recognized for excellence, integrity, and innovation in connecting people to global opportunities.'],
                 'values.heading'  => ['label' => 'Values heading',  'type' => 'text', 'default' => 'Our Values'],
-                'values.1'        => ['label' => 'Value 1', 'type' => 'text', 'default' => 'Integrity & Transparency'],
-                'values.2'        => ['label' => 'Value 2', 'type' => 'text', 'default' => 'Client-First Approach'],
-                'values.3'        => ['label' => 'Value 3', 'type' => 'text', 'default' => 'Excellence in Service Delivery'],
-                'values.4'        => ['label' => 'Value 4', 'type' => 'text', 'default' => 'Innovation & Continuous Improvement'],
+                'values.list' => ['label' => 'Values list', 'type' => 'lines', 'hint' => 'One value per line.', 'default' => 'Integrity & Transparency
+Client-First Approach
+Excellence in Service Delivery
+Innovation & Continuous Improvement'],
             ],
             'Team' => [
                 'team.eyebrow'  => ['label' => 'Section label',   'type' => 'text', 'default' => 'Our People'],
                 'team.heading'  => ['label' => 'Section heading', 'type' => 'text', 'default' => 'Meet the Team'],
                 'team.subtitle' => ['label' => 'Section subtitle','type' => 'text', 'default' => 'Dedicated professionals committed to making your global ambitions a reality.'],
 
-                'team.1.photo' => ['label' => 'Member 1 — photo', 'type' => 'image', 'default' => '/assets/images/team/team_bright.jpg'],
-                'team.1.name'  => ['label' => 'Member 1 — name',  'type' => 'text',  'default' => 'Rev. Bright Nana Nkrumah'],
-                'team.1.role'  => ['label' => 'Member 1 — role',  'type' => 'text',  'default' => 'CEO'],
-                'team.1.bio'   => ['label' => 'Member 1 — bio',   'type' => 'text',  'default' => 'Leading BNS Consultancy with a strategic vision for global opportunities.'],
-
-                'team.2.photo' => ['label' => 'Member 2 — photo', 'type' => 'image', 'default' => '/assets/images/team/team_matthew.jpg'],
-                'team.2.name'  => ['label' => 'Member 2 — name',  'type' => 'text',  'default' => 'Matthew Ananzo Quarm'],
-                'team.2.role'  => ['label' => 'Member 2 — role',  'type' => 'text',  'default' => 'Travel Consultant'],
-                'team.2.bio'   => ['label' => 'Member 2 — bio',   'type' => 'text',  'default' => 'Expert travel guidance, planning, and destination advisory.'],
-
-                'team.3.photo' => ['label' => 'Member 3 — photo', 'type' => 'image', 'default' => '/assets/images/team/team_bismarck.jpg'],
-                'team.3.name'  => ['label' => 'Member 3 — name',  'type' => 'text',  'default' => 'Bismarck Asare'],
-                'team.3.role'  => ['label' => 'Member 3 — role',  'type' => 'text',  'default' => 'Customer Service'],
-                'team.3.bio'   => ['label' => 'Member 3 — bio',   'type' => 'text',  'default' => 'Providing exceptional, warm support and client care.'],
-
-                'team.4.photo' => ['label' => 'Member 4 — photo', 'type' => 'image', 'default' => '/assets/images/team/team_dennis_real.jpg'],
-                'team.4.name'  => ['label' => 'Member 4 — name',  'type' => 'text',  'default' => 'Dennis Sarfo'],
-                'team.4.role'  => ['label' => 'Member 4 — role',  'type' => 'text',  'default' => 'Customer Care Director'],
-                'team.4.bio'   => ['label' => 'Member 4 — bio',   'type' => 'text',  'default' => 'Ensuring maximum client satisfaction across all travel programs.'],
-
-                'team.5.photo' => ['label' => 'Member 5 — photo', 'type' => 'image', 'default' => '/assets/images/team/team_anita.jpg'],
-                'team.5.name'  => ['label' => 'Member 5 — name',  'type' => 'text',  'default' => 'Ms. Anita Arloo'],
-                'team.5.role'  => ['label' => 'Member 5 — role',  'type' => 'text',  'default' => 'Procurement Officer'],
-                'team.5.bio'   => ['label' => 'Member 5 — bio',   'type' => 'text',  'default' => 'Managing procurement, partnerships, and operations.'],
+                // Team members are a repeater — see 'repeaters' below, so members can
+                // be added and removed instead of filling fixed slots.
+            ],
+        ],
+        'repeaters' => [
+            'team' => [
+                'label'      => 'Team members',
+                'group'      => 'Team',
+                'item_label' => 'Member',
+                'key_field'  => 'name',
+                'max'        => 30,
+                'fields'     => [
+                    'photo' => ['label' => 'Photo', 'type' => 'image', 'hint' => 'Square portraits look best — the card crops to a circle.'],
+                    'name'  => ['label' => 'Name',  'type' => 'text'],
+                    'role'  => ['label' => 'Job title', 'type' => 'text', 'hint' => 'Shown in uppercase under the name.'],
+                    'bio'   => ['label' => 'Short bio', 'type' => 'text'],
+                    'icon'  => ['label' => 'Icon', 'type' => 'text', 'hint' => 'Font Awesome class shown beside the job title, e.g. <code>fas fa-user-tie</code>, <code>fas fa-compass</code>, <code>fas fa-headset</code>, <code>fas fa-users</code>, <code>fas fa-briefcase</code>.'],
+                ],
+                'defaults' => [
+                    ['photo' => '/assets/images/team/team_bright.jpg',      'name' => 'Rev. Bright Nana Nkrumah', 'role' => 'CEO',                     'bio' => 'Leading BNS Consultancy with a strategic vision for global opportunities.', 'icon' => 'fas fa-user-tie'],
+                    ['photo' => '/assets/images/team/team_matthew.jpg',     'name' => 'Matthew Ananzo Quarm',     'role' => 'Travel Consultant',       'bio' => 'Expert travel guidance, planning, and destination advisory.',              'icon' => 'fas fa-compass'],
+                    ['photo' => '/assets/images/team/team_bismarck.jpg',    'name' => 'Bismarck Asare',           'role' => 'Customer Service',        'bio' => 'Providing exceptional, warm support and client care.',                     'icon' => 'fas fa-headset'],
+                    ['photo' => '/assets/images/team/team_dennis_real.jpg', 'name' => 'Dennis Sarfo',             'role' => 'Customer Care Director',  'bio' => 'Ensuring maximum client satisfaction across all travel programs.',         'icon' => 'fas fa-users'],
+                    ['photo' => '/assets/images/team/team_anita.jpg',       'name' => 'Ms. Anita Arloo',          'role' => 'Procurement Officer',     'bio' => 'Managing procurement, partnerships, and operations.',                      'icon' => 'fas fa-briefcase'],
+                    // Photo filename is role-based, not name-based: the name below is a
+                    // placeholder, so naming the file after it would go stale immediately.
+                    ['photo' => '/assets/images/team/team_tourism_director.jpg', 'name' => 'Jane Doe', 'role' => 'Travel Consultant and Tourism Director', 'bio' => 'Curating tourism experiences and guiding clients through every stage of their travel plans.', 'icon' => 'fas fa-compass'],
+                ],
             ],
         ],
     ],
@@ -974,30 +978,36 @@ BNSBLOCK],
                 'hero.breadcrumb' => ['label' => 'Breadcrumb label',      'type' => 'text',  'default' => 'Services'],
             ],
             'Service cards' => [
-                'card.1.name'  => ['label' => 'Card 1 — title', 'type' => 'text', 'default' => 'Visa Assistance'],
-                'card.1.desc'  => ['label' => 'Card 1 — description', 'type' => 'text', 'default' => 'Expert support for tourist, business, student, and transit visa applications across multiple embassies.'],
-                'card.2.name'  => ['label' => 'Card 2 — title', 'type' => 'text', 'default' => 'Airport Pickup'],
-                'card.2.desc'  => ['label' => 'Card 2 — description', 'type' => 'text', 'default' => 'Reliable, on-time airport pickup services in Accra and Takoradi — 24 hours, 7 days.'],
-                'card.3.name'  => ['label' => 'Card 3 — title', 'type' => 'text', 'default' => 'Car Rentals'],
-                'card.3.desc'  => ['label' => 'Card 3 — description', 'type' => 'text', 'default' => 'A range of well-maintained vehicles for any trip — saloon cars, SUVs, minibuses, and more.'],
-                'card.4.name'  => ['label' => 'Card 4 — title', 'type' => 'text', 'default' => 'Hotel Reservation'],
-                'card.4.desc'  => ['label' => 'Card 4 — description', 'type' => 'text', 'default' => 'Personalized hotel booking — luxury, boutique, budget, and family-friendly options across Ghana and abroad.'],
-                'card.5.name'  => ['label' => 'Card 5 — title', 'type' => 'text', 'default' => 'Tourism Packages'],
-                'card.5.desc'  => ['label' => 'Card 5 — description', 'type' => 'text', 'default' => "Carefully curated packages exploring Ghana's most captivating destinations and landmarks."],
-                'card.6.name'  => ['label' => 'Card 6 — title', 'type' => 'text', 'default' => 'Passport Assistance'],
-                'card.6.desc'  => ['label' => 'Card 6 — description', 'type' => 'text', 'default' => 'Full support for new passport applications, renewals, and replacements — quick and stress-free.'],
-                'card.7.name'  => ['label' => 'Card 7 — title', 'type' => 'text', 'default' => 'Job Recruitment'],
-                'card.7.desc'  => ['label' => 'Card 7 — description', 'type' => 'text', 'default' => 'Connecting qualified Ghanaians with reputable international companies in IT, healthcare, engineering and more.'],
-                'card.8.name'  => ['label' => 'Card 8 — title', 'type' => 'text', 'default' => 'Package Collection'],
-                'card.8.desc'  => ['label' => 'Card 8 — description', 'type' => 'text', 'default' => 'Secure receipt and storage of packages shipped from abroad to Ghana — Accra and Takoradi.'],
-                'card.9.name'  => ['label' => 'Card 9 — title', 'type' => 'text', 'default' => 'Nurse Recruitment'],
-                'card.9.desc'  => ['label' => 'Card 9 — description', 'type' => 'text', 'default' => 'Your gateway to a nursing career in the UK — NMC registration, English tests, job placement and visa support.'],
-                'card.10.name' => ['label' => 'Card 10 — title', 'type' => 'text', 'default' => 'Electrical Training'],
-                'card.10.desc' => ['label' => 'Card 10 — description', 'type' => 'text', 'default' => 'UK Part P compliance training in partnership with Turyhoz Ltd — recognized qualifications for international careers.'],
-                'card.11.name' => ['label' => 'Card 11 — title', 'type' => 'text', 'default' => 'Dubai Tour'],
-                'card.11.desc' => ['label' => 'Card 11 — description', 'type' => 'text', 'default' => 'Experience the luxury, adventure, and vibrant culture of Dubai with our all-inclusive tour packages.'],
-                'card.12.name' => ['label' => 'Card 12 — title', 'type' => 'text', 'default' => 'Business Trips'],
-                'card.12.desc' => ['label' => 'Card 12 — description', 'type' => 'text', 'default' => 'Expand your business globally with our Dubai & China business trip packages — factory visits, trade connections.'],
+                // Service cards are a repeater — see 'repeaters' below.
+            ],
+        ],
+        'repeaters' => [
+            'card' => [
+                'label'      => 'Service cards',
+                'group'      => 'Service cards',
+                'item_label' => 'Card',
+                'key_field'  => 'name',
+                'max'        => 30,
+                'fields'     => [
+                    'icon' => ['label' => 'Icon', 'type' => 'text', 'hint' => 'Font Awesome class.'],
+                    'name' => ['label' => 'Title', 'type' => 'text'],
+                    'desc' => ['label' => 'Description', 'type' => 'text'],
+                    'link' => ['label' => 'Links to', 'type' => 'text'],
+                ],
+                'defaults' => [
+                    ['icon' => 'fas fa-passport', 'name' => 'Visa Assistance', 'desc' => 'Expert support for tourist, business, student, and transit visa applications across multiple embassies.', 'link' => '/visa.php'],
+                    ['icon' => 'fas fa-car', 'name' => 'Airport Pickup', 'desc' => 'Reliable, on-time airport pickup services in Accra and Takoradi — 24 hours, 7 days.', 'link' => '/airport-pickup.php'],
+                    ['icon' => 'fas fa-car-side', 'name' => 'Car Rentals', 'desc' => 'A range of well-maintained vehicles for any trip — saloon cars, SUVs, minibuses, and more.', 'link' => '/car-rentals.php'],
+                    ['icon' => 'fas fa-hotel', 'name' => 'Hotel Reservation', 'desc' => 'Personalized hotel booking — luxury, boutique, budget, and family-friendly options across Ghana and abroad.', 'link' => '/hotel-reservation.php'],
+                    ['icon' => 'fas fa-umbrella-beach', 'name' => 'Tourism Packages', 'desc' => 'Carefully curated packages exploring Ghana\'s most captivating destinations and landmarks.', 'link' => '/tourism-packages.php'],
+                    ['icon' => 'fas fa-id-card', 'name' => 'Passport Assistance', 'desc' => 'Full support for new passport applications, renewals, and replacements — quick and stress-free.', 'link' => '/passport.php'],
+                    ['icon' => 'fas fa-briefcase', 'name' => 'Job Recruitment', 'desc' => 'Connecting qualified Ghanaians with reputable international companies in IT, healthcare, engineering and more.', 'link' => '/job-recruitment.php'],
+                    ['icon' => 'fas fa-box', 'name' => 'Package Collection', 'desc' => 'Secure receipt and storage of packages shipped from abroad to Ghana — Accra and Takoradi.', 'link' => '/package-collection.php'],
+                    ['icon' => 'fas fa-user-nurse', 'name' => 'Nurse Recruitment', 'desc' => 'Your gateway to a nursing career in the UK — NMC registration, English tests, job placement and visa support.', 'link' => '/nurse-recruitment.php'],
+                    ['icon' => 'fas fa-bolt', 'name' => 'Electrical Training', 'desc' => 'UK Part P compliance training in partnership with Turyhoz Ltd — recognized qualifications for international careers.', 'link' => '/electrical-training.php'],
+                    ['icon' => 'fas fa-city', 'name' => 'Dubai Tour', 'desc' => 'Experience the luxury, adventure, and vibrant culture of Dubai with our all-inclusive tour packages.', 'link' => '/dubai-tour.php'],
+                    ['icon' => 'fas fa-globe-asia', 'name' => 'Business Trips', 'desc' => 'Expand your business globally with our Dubai & China business trip packages — factory visits, trade connections.', 'link' => '/business-trip.php'],
+                ],
             ],
         ],
     ],
@@ -1013,30 +1023,31 @@ BNSBLOCK],
                 'hero.breadcrumb' => ['label' => 'Breadcrumb label', 'type' => 'text', 'default' => 'Terms & Conditions'],
             ],
             'Clauses' => [
-                'clause.1.title' => ['label' => 'Clause 1 — heading', 'type' => 'text', 'hint' => 'Clear the heading to remove a clause from the page.', 'default' => 'Acceptance of Terms'],
-                'clause.1.body'  => ['label' => 'Clause 1 — text', 'type' => 'rich', 'default' => 'By engaging any service offered by BNS Consultancy, you agree to be bound by these Terms and Conditions. If you do not agree, please do not use our services. BNS Consultancy reserves the right to update these terms at any time without prior notice.'],
-                'clause.2.title' => ['label' => 'Clause 2 — heading', 'type' => 'text', 'default' => 'Services Provided'],
-                'clause.2.body'  => ['label' => 'Clause 2 — text', 'type' => 'rich', 'default' => 'BNS Consultancy provides travel consultancy services including but not limited to: visa application assistance, airport pickup, car rentals, hotel reservations, tourism packages, passport assistance, job recruitment, package collection, nurse recruitment, and electrical training. All services are subject to availability and applicable fees.'],
-                'clause.3.title' => ['label' => 'Clause 3 — heading', 'type' => 'text', 'default' => 'Client Responsibilities'],
-                'clause.3.body'  => ['label' => 'Clause 3 — text', 'type' => 'rich', 'default' => 'Clients are responsible for providing accurate and complete information when applying for any service. BNS Consultancy shall not be liable for delays, rejections, or losses arising from incorrect or incomplete information provided by the client.'],
-                'clause.4.title' => ['label' => 'Clause 4 — heading', 'type' => 'text', 'default' => 'Visa Applications'],
-                'clause.4.body'  => ['label' => 'Clause 4 — text', 'type' => 'rich', 'default' => 'BNS Consultancy assists with the preparation and submission of visa applications. The final decision on any visa application rests solely with the relevant embassy or consulate. BNS Consultancy cannot guarantee visa approval and will not be held responsible for visa refusals.'],
-                'clause.5.title' => ['label' => 'Clause 5 — heading', 'type' => 'text', 'default' => 'Fees & Payments'],
-                'clause.5.body'  => ['label' => 'Clause 5 — text', 'type' => 'rich', 'default' => 'Service fees are communicated clearly before any commitment is made. Fees are non-refundable once processing has commenced, unless otherwise agreed in writing. All fees are subject to change without prior notice.'],
-                'clause.6.title' => ['label' => 'Clause 6 — heading', 'type' => 'text', 'default' => 'Confidentiality'],
-                'clause.6.body'  => ['label' => 'Clause 6 — text', 'type' => 'rich', 'default' => 'BNS Consultancy treats all client information as strictly confidential. We do not share personal data with third parties except where required for the delivery of services (e.g., embassy submissions, hotel bookings, airline ticketing).'],
-                'clause.7.title' => ['label' => 'Clause 7 — heading', 'type' => 'text', 'default' => 'Limitation of Liability'],
-                'clause.7.body'  => ['label' => 'Clause 7 — text', 'type' => 'rich', 'default' => 'BNS Consultancy shall not be liable for any direct, indirect, incidental, or consequential damages arising from the use of our services, including but not limited to: visa refusals, flight cancellations, hotel issues, or delays caused by third parties.'],
-                'clause.8.title' => ['label' => 'Clause 8 — heading', 'type' => 'text', 'default' => 'Governing Law'],
-                'clause.8.body'  => ['label' => 'Clause 8 — text', 'type' => 'rich', 'default' => 'These Terms and Conditions are governed by the laws of the Republic of Ghana. Any disputes arising from these terms shall be subject to the exclusive jurisdiction of the courts of Ghana.'],
-                'clause.9.title' => ['label' => 'Clause 9 — heading', 'type' => 'text', 'default' => 'Contact Us'],
-                'clause.9.body'  => ['label' => 'Clause 9 — text', 'type' => 'rich', 'default' => 'For questions regarding these Terms and Conditions, please contact us at: <strong>info@bnsconsultancy.com</strong> or call <strong>+233 244 135 696</strong>.'],
-                'clause.10.title' => ['label' => 'Clause 10 — heading', 'type' => 'text', 'hint' => 'Spare slot — add a heading and text to publish another clause.', 'default' => ''],
-                'clause.10.body'  => ['label' => 'Clause 10 — text', 'type' => 'rich', 'default' => ''],
-                'clause.11.title' => ['label' => 'Clause 11 — heading', 'type' => 'text', 'hint' => 'Spare slot.', 'default' => ''],
-                'clause.11.body'  => ['label' => 'Clause 11 — text', 'type' => 'rich', 'default' => ''],
-                'clause.12.title' => ['label' => 'Clause 12 — heading', 'type' => 'text', 'hint' => 'Spare slot.', 'default' => ''],
-                'clause.12.body'  => ['label' => 'Clause 12 — text', 'type' => 'rich', 'default' => ''],
+                // Clauses are a repeater — see 'repeaters' below.
+            ],
+        ],
+        'repeaters' => [
+            'clause' => [
+                'label'      => 'Clauses',
+                'group'      => 'Clauses',
+                'item_label' => 'Clause',
+                'key_field'  => 'title',
+                'max'        => 40,
+                'fields'     => [
+                    'title' => ['label' => 'Heading', 'type' => 'text'],
+                    'body' => ['label' => 'Text', 'type' => 'rich'],
+                ],
+                'defaults' => [
+                    ['title' => 'Acceptance of Terms', 'body' => 'By engaging any service offered by BNS Consultancy, you agree to be bound by these Terms and Conditions. If you do not agree, please do not use our services. BNS Consultancy reserves the right to update these terms at any time without prior notice.'],
+                    ['title' => 'Services Provided', 'body' => 'BNS Consultancy provides travel consultancy services including but not limited to: visa application assistance, airport pickup, car rentals, hotel reservations, tourism packages, passport assistance, job recruitment, package collection, nurse recruitment, and electrical training. All services are subject to availability and applicable fees.'],
+                    ['title' => 'Client Responsibilities', 'body' => 'Clients are responsible for providing accurate and complete information when applying for any service. BNS Consultancy shall not be liable for delays, rejections, or losses arising from incorrect or incomplete information provided by the client.'],
+                    ['title' => 'Visa Applications', 'body' => 'BNS Consultancy assists with the preparation and submission of visa applications. The final decision on any visa application rests solely with the relevant embassy or consulate. BNS Consultancy cannot guarantee visa approval and will not be held responsible for visa refusals.'],
+                    ['title' => 'Fees & Payments', 'body' => 'Service fees are communicated clearly before any commitment is made. Fees are non-refundable once processing has commenced, unless otherwise agreed in writing. All fees are subject to change without prior notice.'],
+                    ['title' => 'Confidentiality', 'body' => 'BNS Consultancy treats all client information as strictly confidential. We do not share personal data with third parties except where required for the delivery of services (e.g., embassy submissions, hotel bookings, airline ticketing).'],
+                    ['title' => 'Limitation of Liability', 'body' => 'BNS Consultancy shall not be liable for any direct, indirect, incidental, or consequential damages arising from the use of our services, including but not limited to: visa refusals, flight cancellations, hotel issues, or delays caused by third parties.'],
+                    ['title' => 'Governing Law', 'body' => 'These Terms and Conditions are governed by the laws of the Republic of Ghana. Any disputes arising from these terms shall be subject to the exclusive jurisdiction of the courts of Ghana.'],
+                    ['title' => 'Contact Us', 'body' => 'For questions regarding these Terms and Conditions, please contact us at: <strong>info@bnsconsultancy.com</strong> or call <strong>+233 244 135 696</strong>.'],
+                ],
             ],
         ],
     ],
@@ -1051,343 +1062,43 @@ BNSBLOCK],
                 'hero.subtitle'   => ['label' => 'Hero subtitle',    'type' => 'text', 'default' => 'Find quick answers to the most common questions about our services.'],
                 'hero.breadcrumb' => ['label' => 'Breadcrumb label', 'type' => 'text', 'default' => 'FAQ'],
             ],
-            'Section 1 — General Questions' => [
-                'cat.1.title' => ['label' => 'Section heading', 'type' => 'text', 'hint' => 'Clear the heading to hide this whole section.', 'default' => 'General Questions'],
-                'cat.1.q1.question' => [
-                    'label' => 'Q1 — question',
-                    'type'  => 'text',
-                    'default' => 'What services does BNS Consultancy offer?',
-                ],
-                'cat.1.q1.answer' => [
-                    'label' => 'Q1 — answer',
-                    'type'  => 'rich',
-                    'default' => 'We offer a range of travel-related services, including visa application assistance, car rentals, hotel reservations, airport pickups, and curated tourism packages focused on Ghana\'s top tourist sites.',
-                ],
-                'cat.1.q2.question' => [
-                    'label' => 'Q2 — question',
-                    'type'  => 'text',
-                    'default' => 'How can I contact BNS Consultancy?',
-                ],
-                'cat.1.q2.answer' => [
-                    'label' => 'Q2 — answer',
-                    'type'  => 'rich',
-                    'default' => 'You can reach us by phone at +233 244 135 696 (Ghana) or +44 743 522 1725 (UK), or email us at info@bnsconsultancy.com. Alternatively, fill out the contact form on our website.',
-                ],
-                'cat.1.q3.question' => [
-                    'label' => 'Q3 — question',
-                    'type'  => 'text',
-                    'default' => 'What are your office hours?',
-                ],
-                'cat.1.q3.answer' => [
-                    'label' => 'Q3 — answer',
-                    'type'  => 'rich',
-                    'default' => 'Monday to Friday, 8:00 AM – 6:00 PM, and Saturday from 9:00 AM – 2:00 PM. Closed on Sundays.',
-                ],
-                'cat.1.q4.question' => [
-                    'label' => 'Q4 — question',
-                    'type'  => 'text',
-                    'hint'  => 'Spare slot — leave blank to skip.',
-                    'default' => '',
-                ],
-                'cat.1.q4.answer' => [
-                    'label' => 'Q4 — answer',
-                    'type'  => 'rich',
-                    'default' => '',
-                ],
-                'cat.1.q5.question' => [
-                    'label' => 'Q5 — question',
-                    'type'  => 'text',
-                    'hint'  => 'Spare slot — leave blank to skip.',
-                    'default' => '',
-                ],
-                'cat.1.q5.answer' => [
-                    'label' => 'Q5 — answer',
-                    'type'  => 'rich',
-                    'default' => '',
-                ],
-                'cat.1.q6.question' => [
-                    'label' => 'Q6 — question',
-                    'type'  => 'text',
-                    'hint'  => 'Spare slot — leave blank to skip.',
-                    'default' => '',
-                ],
-                'cat.1.q6.answer' => [
-                    'label' => 'Q6 — answer',
-                    'type'  => 'rich',
-                    'default' => '',
-                ],
-            ],
-            'Section 2 — Visa & Documentation' => [
-                'cat.2.title' => ['label' => 'Section heading', 'type' => 'text', 'hint' => 'Clear the heading to hide this whole section.', 'default' => 'Visa & Documentation'],
-                'cat.2.q1.question' => [
-                    'label' => 'Q1 — question',
-                    'type'  => 'text',
-                    'default' => 'What types of visas can BNS Consultancy assist with?',
-                ],
-                'cat.2.q1.answer' => [
-                    'label' => 'Q1 — answer',
-                    'type'  => 'rich',
-                    'default' => 'We provide assistance with various types of visas, including tourist, business, student, and transit visas for multiple countries.',
-                ],
-                'cat.2.q2.question' => [
-                    'label' => 'Q2 — question',
-                    'type'  => 'text',
-                    'default' => 'How long does the visa application process take?',
-                ],
-                'cat.2.q2.answer' => [
-                    'label' => 'Q2 — answer',
-                    'type'  => 'rich',
-                    'default' => 'The processing time depends on the country and visa type. We provide an estimated timeline during your consultation.',
-                ],
-                'cat.2.q3.question' => [
-                    'label' => 'Q3 — question',
-                    'type'  => 'text',
-                    'hint'  => 'Spare slot — leave blank to skip.',
-                    'default' => '',
-                ],
-                'cat.2.q3.answer' => [
-                    'label' => 'Q3 — answer',
-                    'type'  => 'rich',
-                    'default' => '',
-                ],
-                'cat.2.q4.question' => [
-                    'label' => 'Q4 — question',
-                    'type'  => 'text',
-                    'hint'  => 'Spare slot — leave blank to skip.',
-                    'default' => '',
-                ],
-                'cat.2.q4.answer' => [
-                    'label' => 'Q4 — answer',
-                    'type'  => 'rich',
-                    'default' => '',
-                ],
-                'cat.2.q5.question' => [
-                    'label' => 'Q5 — question',
-                    'type'  => 'text',
-                    'hint'  => 'Spare slot — leave blank to skip.',
-                    'default' => '',
-                ],
-                'cat.2.q5.answer' => [
-                    'label' => 'Q5 — answer',
-                    'type'  => 'rich',
-                    'default' => '',
-                ],
-                'cat.2.q6.question' => [
-                    'label' => 'Q6 — question',
-                    'type'  => 'text',
-                    'hint'  => 'Spare slot — leave blank to skip.',
-                    'default' => '',
-                ],
-                'cat.2.q6.answer' => [
-                    'label' => 'Q6 — answer',
-                    'type'  => 'rich',
-                    'default' => '',
-                ],
-            ],
-            'Section 3 — Car Rentals & Travel' => [
-                'cat.3.title' => ['label' => 'Section heading', 'type' => 'text', 'hint' => 'Clear the heading to hide this whole section.', 'default' => 'Car Rentals & Travel'],
-                'cat.3.q1.question' => [
-                    'label' => 'Q1 — question',
-                    'type'  => 'text',
-                    'default' => 'What cars are available for rent?',
-                ],
-                'cat.3.q1.answer' => [
-                    'label' => 'Q1 — answer',
-                    'type'  => 'rich',
-                    'default' => 'We currently offer Chevrolet Cruze, Honda CRV, Chevrolet Equinox, and Hyundai Accent. All vehicles are well-maintained and come with 24/7 customer support.',
-                ],
-                'cat.3.q2.question' => [
-                    'label' => 'Q2 — question',
-                    'type'  => 'text',
-                    'default' => 'What is required to rent a car?',
-                ],
-                'cat.3.q2.answer' => [
-                    'label' => 'Q2 — answer',
-                    'type'  => 'rich',
-                    'default' => 'You will need a valid driver\'s license, identification (passport or national ID), a guarantor, and a credit/debit card for payment.',
-                ],
-                'cat.3.q3.question' => [
-                    'label' => 'Q3 — question',
-                    'type'  => 'text',
-                    'default' => 'Where is your airport pickup service available?',
-                ],
-                'cat.3.q3.answer' => [
-                    'label' => 'Q3 — answer',
-                    'type'  => 'rich',
-                    'default' => 'Currently available in Accra (Kotoka International Airport) and Takoradi (Takoradi Airport).',
-                ],
-                'cat.3.q4.question' => [
-                    'label' => 'Q4 — question',
-                    'type'  => 'text',
-                    'default' => 'Can I book an airport pickup in advance?',
-                ],
-                'cat.3.q4.answer' => [
-                    'label' => 'Q4 — answer',
-                    'type'  => 'rich',
-                    'default' => 'Yes, we recommend booking in advance to ensure availability and a smooth experience upon arrival.',
-                ],
-                'cat.3.q5.question' => [
-                    'label' => 'Q5 — question',
-                    'type'  => 'text',
-                    'hint'  => 'Spare slot — leave blank to skip.',
-                    'default' => '',
-                ],
-                'cat.3.q5.answer' => [
-                    'label' => 'Q5 — answer',
-                    'type'  => 'rich',
-                    'default' => '',
-                ],
-                'cat.3.q6.question' => [
-                    'label' => 'Q6 — question',
-                    'type'  => 'text',
-                    'hint'  => 'Spare slot — leave blank to skip.',
-                    'default' => '',
-                ],
-                'cat.3.q6.answer' => [
-                    'label' => 'Q6 — answer',
-                    'type'  => 'rich',
-                    'default' => '',
-                ],
-            ],
-            'Section 4 — Hotel Reservations & Tourism' => [
-                'cat.4.title' => ['label' => 'Section heading', 'type' => 'text', 'hint' => 'Clear the heading to hide this whole section.', 'default' => 'Hotel Reservations & Tourism'],
-                'cat.4.q1.question' => [
-                    'label' => 'Q1 — question',
-                    'type'  => 'text',
-                    'default' => 'Can I book a hotel for a group or event?',
-                ],
-                'cat.4.q1.answer' => [
-                    'label' => 'Q1 — answer',
-                    'type'  => 'rich',
-                    'default' => 'Yes, we can arrange hotel bookings for groups or special events. Contact us with your requirements for a customized package.',
-                ],
-                'cat.4.q2.question' => [
-                    'label' => 'Q2 — question',
-                    'type'  => 'text',
-                    'default' => 'Are there additional charges for booking a hotel through BNS Consultancy?',
-                ],
-                'cat.4.q2.answer' => [
-                    'label' => 'Q2 — answer',
-                    'type'  => 'rich',
-                    'default' => 'No, there are no hidden charges. Our hotel booking service includes the best available rates and all associated fees.',
-                ],
-                'cat.4.q3.question' => [
-                    'label' => 'Q3 — question',
-                    'type'  => 'text',
-                    'default' => 'What tourist sites are included in your packages?',
-                ],
-                'cat.4.q3.answer' => [
-                    'label' => 'Q3 — answer',
-                    'type'  => 'rich',
-                    'default' => 'Our packages include top tourist sites in Ghana, such as Cape Coast Castle, Kakum National Park, Mole National Park, Wli Waterfalls, and more.',
-                ],
-                'cat.4.q4.question' => [
-                    'label' => 'Q4 — question',
-                    'type'  => 'text',
-                    'default' => 'Can I customize a tourism package?',
-                ],
-                'cat.4.q4.answer' => [
-                    'label' => 'Q4 — answer',
-                    'type'  => 'rich',
-                    'default' => 'Absolutely! Our tourism packages are flexible and can be customized to suit your interests, travel dates, and budget.',
-                ],
-                'cat.4.q5.question' => [
-                    'label' => 'Q5 — question',
-                    'type'  => 'text',
-                    'hint'  => 'Spare slot — leave blank to skip.',
-                    'default' => '',
-                ],
-                'cat.4.q5.answer' => [
-                    'label' => 'Q5 — answer',
-                    'type'  => 'rich',
-                    'default' => '',
-                ],
-                'cat.4.q6.question' => [
-                    'label' => 'Q6 — question',
-                    'type'  => 'text',
-                    'hint'  => 'Spare slot — leave blank to skip.',
-                    'default' => '',
-                ],
-                'cat.4.q6.answer' => [
-                    'label' => 'Q6 — answer',
-                    'type'  => 'rich',
-                    'default' => '',
-                ],
-            ],
-            'Section 5 (spare)' => [
-                'cat.5.title' => ['label' => 'Section heading', 'type' => 'text', 'hint' => 'Spare section — add a heading and questions to publish it.', 'default' => ''],
-                'cat.5.q1.question' => [
-                    'label' => 'Q1 — question',
-                    'type'  => 'text',
-                    'hint'  => 'Spare slot — leave blank to skip.',
-                    'default' => '',
-                ],
-                'cat.5.q1.answer' => [
-                    'label' => 'Q1 — answer',
-                    'type'  => 'rich',
-                    'default' => '',
-                ],
-                'cat.5.q2.question' => [
-                    'label' => 'Q2 — question',
-                    'type'  => 'text',
-                    'hint'  => 'Spare slot — leave blank to skip.',
-                    'default' => '',
-                ],
-                'cat.5.q2.answer' => [
-                    'label' => 'Q2 — answer',
-                    'type'  => 'rich',
-                    'default' => '',
-                ],
-                'cat.5.q3.question' => [
-                    'label' => 'Q3 — question',
-                    'type'  => 'text',
-                    'hint'  => 'Spare slot — leave blank to skip.',
-                    'default' => '',
-                ],
-                'cat.5.q3.answer' => [
-                    'label' => 'Q3 — answer',
-                    'type'  => 'rich',
-                    'default' => '',
-                ],
-                'cat.5.q4.question' => [
-                    'label' => 'Q4 — question',
-                    'type'  => 'text',
-                    'hint'  => 'Spare slot — leave blank to skip.',
-                    'default' => '',
-                ],
-                'cat.5.q4.answer' => [
-                    'label' => 'Q4 — answer',
-                    'type'  => 'rich',
-                    'default' => '',
-                ],
-                'cat.5.q5.question' => [
-                    'label' => 'Q5 — question',
-                    'type'  => 'text',
-                    'hint'  => 'Spare slot — leave blank to skip.',
-                    'default' => '',
-                ],
-                'cat.5.q5.answer' => [
-                    'label' => 'Q5 — answer',
-                    'type'  => 'rich',
-                    'default' => '',
-                ],
-                'cat.5.q6.question' => [
-                    'label' => 'Q6 — question',
-                    'type'  => 'text',
-                    'hint'  => 'Spare slot — leave blank to skip.',
-                    'default' => '',
-                ],
-                'cat.5.q6.answer' => [
-                    'label' => 'Q6 — answer',
-                    'type'  => 'rich',
-                    'default' => '',
-                ],
+            'Questions' => [
+                // Questions are a repeater — see 'repeaters' below.
             ],
             'Closing box' => [
                 'cta.heading' => ['label' => 'Heading',         'type' => 'text', 'default' => 'Still have questions?'],
                 'cta.text'    => ['label' => 'Text',            'type' => 'text', 'default' => 'Our team is happy to answer any questions you have. Reach out directly.'],
                 'cta.primary' => ['label' => 'Button label',    'type' => 'text', 'default' => 'Contact Us'],
                 'cta.whatsapp'=> ['label' => 'WhatsApp button', 'type' => 'text', 'default' => 'WhatsApp'],
+            ],
+        ],
+        'repeaters' => [
+            'qa' => [
+                'label'      => 'Questions',
+                'group'      => 'Questions',
+                'item_label' => 'Question',
+                'key_field'  => 'question',
+                'max'        => 80,
+                'fields'     => [
+                    'section'  => ['label' => 'Section', 'type' => 'text', 'hint' => 'Questions are grouped under this heading. Reuse the exact same wording to put several questions in one section.'],
+                    'question' => ['label' => 'Question', 'type' => 'text'],
+                    'answer'   => ['label' => 'Answer', 'type' => 'rich'],
+                ],
+                'defaults' => [
+                    ['section' => 'General Questions', 'question' => 'What services does BNS Consultancy offer?', 'answer' => 'We offer a range of travel-related services, including visa application assistance, car rentals, hotel reservations, airport pickups, and curated tourism packages focused on Ghana\'s top tourist sites.'],
+                    ['section' => 'General Questions', 'question' => 'How can I contact BNS Consultancy?', 'answer' => 'You can reach us by phone at +233 244 135 696 (Ghana) or +44 743 522 1725 (UK), or email us at info@bnsconsultancy.com. Alternatively, fill out the contact form on our website.'],
+                    ['section' => 'General Questions', 'question' => 'What are your office hours?', 'answer' => 'Monday to Friday, 8:00 AM – 6:00 PM, and Saturday from 9:00 AM – 2:00 PM. Closed on Sundays.'],
+                    ['section' => 'Visa & Documentation', 'question' => 'What types of visas can BNS Consultancy assist with?', 'answer' => 'We provide assistance with various types of visas, including tourist, business, student, and transit visas for multiple countries.'],
+                    ['section' => 'Visa & Documentation', 'question' => 'How long does the visa application process take?', 'answer' => 'The processing time depends on the country and visa type. We provide an estimated timeline during your consultation.'],
+                    ['section' => 'Car Rentals & Travel', 'question' => 'What cars are available for rent?', 'answer' => 'We currently offer Chevrolet Cruze, Honda CRV, Chevrolet Equinox, and Hyundai Accent. All vehicles are well-maintained and come with 24/7 customer support.'],
+                    ['section' => 'Car Rentals & Travel', 'question' => 'What is required to rent a car?', 'answer' => 'You will need a valid driver\'s license, identification (passport or national ID), a guarantor, and a credit/debit card for payment.'],
+                    ['section' => 'Car Rentals & Travel', 'question' => 'Where is your airport pickup service available?', 'answer' => 'Currently available in Accra (Kotoka International Airport) and Takoradi (Takoradi Airport).'],
+                    ['section' => 'Car Rentals & Travel', 'question' => 'Can I book an airport pickup in advance?', 'answer' => 'Yes, we recommend booking in advance to ensure availability and a smooth experience upon arrival.'],
+                    ['section' => 'Hotel Reservations & Tourism', 'question' => 'Can I book a hotel for a group or event?', 'answer' => 'Yes, we can arrange hotel bookings for groups or special events. Contact us with your requirements for a customized package.'],
+                    ['section' => 'Hotel Reservations & Tourism', 'question' => 'Are there additional charges for booking a hotel through BNS Consultancy?', 'answer' => 'No, there are no hidden charges. Our hotel booking service includes the best available rates and all associated fees.'],
+                    ['section' => 'Hotel Reservations & Tourism', 'question' => 'What tourist sites are included in your packages?', 'answer' => 'Our packages include top tourist sites in Ghana, such as Cape Coast Castle, Kakum National Park, Mole National Park, Wli Waterfalls, and more.'],
+                    ['section' => 'Hotel Reservations & Tourism', 'question' => 'Can I customize a tourism package?', 'answer' => 'Absolutely! Our tourism packages are flexible and can be customized to suit your interests, travel dates, and budget.'],
+                ],
             ],
         ],
     ],
@@ -1449,137 +1160,49 @@ BNSBLOCK],
                 'hero.stat.4.label' => ['label' => 'Stat 4 — label', 'type' => 'text', 'default' => 'Countries Served'],
             ],
             'Feature strip' => [
-                'feature.1.title' => ['label' => 'Feature 1 — title', 'type' => 'text', 'default' => 'Trusted & Reliable'],
-                'feature.1.sub' => ['label' => 'Feature 1 — subtitle', 'type' => 'text', 'default' => 'Verified consultancy services'],
-                'feature.2.title' => ['label' => 'Feature 2 — title', 'type' => 'text', 'default' => 'Fast Processing'],
-                'feature.2.sub' => ['label' => 'Feature 2 — subtitle', 'type' => 'text', 'default' => 'Quick visa & travel solutions'],
-                'feature.3.title' => ['label' => 'Feature 3 — title', 'type' => 'text', 'default' => 'Global Reach'],
-                'feature.3.sub' => ['label' => 'Feature 3 — subtitle', 'type' => 'text', 'default' => 'Ghana, UK & beyond'],
-                'feature.4.title' => ['label' => 'Feature 4 — title', 'type' => 'text', 'default' => '24/7 Support'],
-                'feature.4.sub' => ['label' => 'Feature 4 — subtitle', 'type' => 'text', 'default' => 'Always here when you need us'],
+                // Feature items are a repeater — see 'repeaters' below.
             ],
             'Services section' => [
                 'services.eyebrow' => ['label' => 'Section label', 'type' => 'text', 'default' => 'What We Offer'],
                 'services.heading' => ['label' => 'Section heading', 'type' => 'text', 'default' => 'Our Core Services'],
                 'services.subtitle' => ['label' => 'Section subtitle', 'type' => 'text', 'default' => 'Comprehensive travel, recruitment, and training solutions tailored for individuals and businesses.'],
                 'services.button' => ['label' => 'Button label', 'type' => 'text', 'default' => 'View All Services'],
-                'service.1.name' => ['label' => 'Card 1 — title', 'type' => 'text', 'default' => 'Visa Assistance'],
-                'service.1.desc' => ['label' => 'Card 1 — description', 'type' => 'text', 'default' => 'Expert support for tourist, business, and student visa applications.'],
-                'service.2.name' => ['label' => 'Card 2 — title', 'type' => 'text', 'default' => 'Airport Pickup'],
-                'service.2.desc' => ['label' => 'Card 2 — description', 'type' => 'text', 'default' => 'Professional and reliable airport pickup services 24/7.'],
-                'service.3.name' => ['label' => 'Card 3 — title', 'type' => 'text', 'default' => 'Car Rentals'],
-                'service.3.desc' => ['label' => 'Card 3 — description', 'type' => 'text', 'default' => 'Well-maintained vehicles for any occasion or duration.'],
-                'service.4.name' => ['label' => 'Card 4 — title', 'type' => 'text', 'default' => 'Hotel Reservation'],
-                'service.4.desc' => ['label' => 'Card 4 — description', 'type' => 'text', 'default' => 'From budget to luxury, we find your perfect accommodation.'],
-                'service.5.name' => ['label' => 'Card 5 — title', 'type' => 'text', 'default' => 'Tourism Packages'],
-                'service.5.desc' => ['label' => 'Card 5 — description', 'type' => 'text', 'default' => 'Curated packages exploring Ghana\'s most beautiful destinations.'],
-                'service.6.name' => ['label' => 'Card 6 — title', 'type' => 'text', 'default' => 'Passport Assistance'],
-                'service.6.desc' => ['label' => 'Card 6 — description', 'type' => 'text', 'default' => 'New passports, renewals and replacement support made easy.'],
-                'service.7.name' => ['label' => 'Card 7 — title', 'type' => 'text', 'default' => 'Job Recruitment'],
-                'service.7.desc' => ['label' => 'Card 7 — description', 'type' => 'text', 'default' => 'Connecting skilled Ghanaians with international opportunities.'],
-                'service.8.name' => ['label' => 'Card 8 — title', 'type' => 'text', 'default' => 'Package Collection'],
-                'service.8.desc' => ['label' => 'Card 8 — description', 'type' => 'text', 'default' => 'Safe and secure package receipt and storage in Ghana.'],
-                'service.9.name' => ['label' => 'Card 9 — title', 'type' => 'text', 'default' => 'Nurse Recruitment'],
-                'service.9.desc' => ['label' => 'Card 9 — description', 'type' => 'text', 'default' => 'Your gateway to a nursing career in the UK.'],
-                'service.10.name' => ['label' => 'Card 10 — title', 'type' => 'text', 'default' => 'Electrical Training'],
-                'service.10.desc' => ['label' => 'Card 10 — description', 'type' => 'text', 'default' => 'UK-recognized Part P electrical training with Turyhoz Ltd.'],
-                'service.11.name' => ['label' => 'Card 11 — title', 'type' => 'text', 'default' => 'Dubai Tour'],
-                'service.11.desc' => ['label' => 'Card 11 — description', 'type' => 'text', 'default' => 'Experience the luxury and culture of Dubai.'],
-                'service.12.name' => ['label' => 'Card 12 — title', 'type' => 'text', 'default' => 'Business Trip'],
-                'service.12.desc' => ['label' => 'Card 12 — description', 'type' => 'text', 'default' => 'Expand your business globally with our Dubai & China packages.'],
-                'service.13.name' => ['label' => 'Card 13 — title', 'type' => 'text', 'default' => 'Buy a Car'],
-                'service.13.desc' => ['label' => 'Card 13 — description', 'type' => 'text', 'default' => 'Order any car — new or used. We source, import and deliver across Ghana.'],
+                // Service cards are a repeater — see 'repeaters' below.
             ],
             'Featured packages' => [
                 'packages.eyebrow' => ['label' => 'Section label', 'type' => 'text', 'default' => 'Featured Packages'],
                 'packages.heading' => ['label' => 'Section heading', 'type' => 'text', 'default' => 'Top Travel Packages'],
                 'packages.subtitle' => ['label' => 'Section subtitle', 'type' => 'text', 'default' => 'Explore our most popular curated travel experiences.'],
-                'package.1.badge' => ['label' => 'Package 1 — badge', 'type' => 'text', 'default' => 'Most Popular'],
-                'package.1.image' => ['label' => 'Package 1 — image', 'type' => 'image', 'default' => '/assets/images/services/dubai-tour.jpg'],
-                'package.1.title' => ['label' => 'Package 1 — title', 'type' => 'text', 'default' => 'Dubai Tour Package'],
-                'package.1.text' => ['label' => 'Package 1 — text', 'type' => 'text', 'default' => 'Experience the glamour and grandeur of Dubai — luxury hotels, desert safaris, shopping, and more in a meticulously planned package.'],
-                'package.1.button' => ['label' => 'Package 1 — button', 'type' => 'text', 'default' => 'Apply Now'],
-                'package.2.badge' => ['label' => 'Package 2 — badge', 'type' => 'text', 'default' => 'Business'],
-                'package.2.image' => ['label' => 'Package 2 — image', 'type' => 'image', 'default' => '/assets/images/services/business-trip.jpg'],
-                'package.2.title' => ['label' => 'Package 2 — title', 'type' => 'text', 'default' => 'China Business Trip'],
-                'package.2.text' => ['label' => 'Package 2 — text', 'type' => 'text', 'default' => 'Connect with world-class factories, discover profitable products, and learn international trade secrets in this transformative business trip to China.'],
-                'package.2.button' => ['label' => 'Package 2 — button', 'type' => 'text', 'default' => 'Apply Now'],
+                // Package cards are a repeater — see 'repeaters' below.
             ],
             'Buy a car banner' => [
                 'carbanner.eyebrow' => ['label' => 'Section label', 'type' => 'text', 'default' => 'New Service'],
                 'carbanner.heading' => ['label' => 'Heading', 'type' => 'rich', 'hint' => 'The teal words are inside a span — use the </> button to change which words are highlighted.', 'default' => 'Want to <span style="color:var(--teal);">Buy a Car?</span><br>Order Any Car At All.'],
                 'carbanner.text' => ['label' => 'Paragraph', 'type' => 'text', 'default' => 'Absolutely any make, model, or year—if the vehicle exists, we can source it locally or import it, handle all documentation, and deliver it straight to your door in Ghana.'],
-                'carbanner.point.1' => ['label' => 'Bullet 1', 'type' => 'text', 'default' => 'Any car at all — brand new or pre-owned'],
-                'carbanner.point.2' => ['label' => 'Bullet 2', 'type' => 'text', 'default' => 'Sourced globally (USA, Europe, UAE, Japan)'],
-                'carbanner.point.3' => ['label' => 'Bullet 3', 'type' => 'text', 'default' => 'Customs clearance & paperwork fully sorted'],
-                'carbanner.point.4' => ['label' => 'Bullet 4', 'type' => 'text', 'default' => 'Delivered anywhere across Ghana'],
+                'carbanner.points' => ['label' => 'Bullet list', 'type' => 'lines', 'hint' => 'One per line.', 'default' => 'Any car at all — brand new or pre-owned
+Sourced globally (USA, Europe, UAE, Japan)
+Customs clearance & paperwork fully sorted
+Delivered anywhere across Ghana'],
                 'carbanner.button' => ['label' => 'Button label', 'type' => 'text', 'default' => 'Order a Car Now'],
-                'carbanner.car.1.image' => ['label' => 'Photo 1 — image', 'type' => 'image', 'default' => '/assets/images/cars/chevrolet-cruze.jpg'],
-                'carbanner.car.1.name' => ['label' => 'Photo 1 — name', 'type' => 'text', 'default' => 'Chevrolet Cruze'],
-                'carbanner.car.1.type' => ['label' => 'Photo 1 — type', 'type' => 'text', 'default' => 'Saloon'],
-                'carbanner.car.2.image' => ['label' => 'Photo 2 — image', 'type' => 'image', 'default' => '/assets/images/cars/honda-crv.jpg'],
-                'carbanner.car.2.name' => ['label' => 'Photo 2 — name', 'type' => 'text', 'default' => 'Honda CR-V'],
-                'carbanner.car.2.type' => ['label' => 'Photo 2 — type', 'type' => 'text', 'default' => 'SUV'],
-                'carbanner.car.3.image' => ['label' => 'Photo 3 — image', 'type' => 'image', 'default' => '/assets/images/cars/chevrolet-equinox.webp'],
-                'carbanner.car.3.name' => ['label' => 'Photo 3 — name', 'type' => 'text', 'default' => 'Chevrolet Equinox'],
-                'carbanner.car.3.type' => ['label' => 'Photo 3 — type', 'type' => 'text', 'default' => 'SUV'],
-                'carbanner.car.4.image' => ['label' => 'Photo 4 — image', 'type' => 'image', 'default' => '/assets/images/cars/hyundai-accent.avif'],
-                'carbanner.car.4.name' => ['label' => 'Photo 4 — name', 'type' => 'text', 'default' => 'Hyundai Accent'],
-                'carbanner.car.4.type' => ['label' => 'Photo 4 — type', 'type' => 'text', 'default' => 'Economy'],
+                // Banner photos are a repeater — see 'repeaters' below.
             ],
             'Why choose us' => [
                 'why.eyebrow' => ['label' => 'Section label', 'type' => 'text', 'default' => 'Why BNS?'],
                 'why.heading' => ['label' => 'Section heading', 'type' => 'text', 'default' => 'Why Choose BNS Consultancy?'],
                 'why.text' => ['label' => 'Paragraph', 'type' => 'text', 'default' => 'We\'re not just a travel agency — we\'re your strategic partner. With deep expertise, personal attention, and a commitment to your success, we make every journey smooth and memorable.'],
-                'why.1.title' => ['label' => 'Point 1 — title', 'type' => 'text', 'default' => 'Expert Guidance'],
-                'why.1.desc' => ['label' => 'Point 1 — text', 'type' => 'text', 'default' => 'Our team has deep knowledge of visa requirements, immigration laws, and travel logistics.'],
-                'why.2.title' => ['label' => 'Point 2 — title', 'type' => 'text', 'default' => 'End-to-End Support'],
-                'why.2.desc' => ['label' => 'Point 2 — text', 'type' => 'text', 'default' => 'From application to arrival — we handle every detail so you don\'t have to.'],
-                'why.3.title' => ['label' => 'Point 3 — title', 'type' => 'text', 'default' => 'Personalized Service'],
-                'why.3.desc' => ['label' => 'Point 3 — text', 'type' => 'text', 'default' => 'Each client gets dedicated attention and a customized solution.'],
-                'why.4.title' => ['label' => 'Point 4 — title', 'type' => 'text', 'default' => 'Transparent Pricing'],
-                'why.4.desc' => ['label' => 'Point 4 — text', 'type' => 'text', 'default' => 'No hidden fees — honest, upfront pricing on all our services.'],
+                // Reasons are a repeater — see 'repeaters' below.
                 'why.button' => ['label' => 'Button label', 'type' => 'text', 'default' => 'Learn More About Us'],
-                'why.fact.1' => ['label' => 'Badge 1', 'type' => 'text', 'default' => 'Ghanaian & UK Based'],
-                'why.fact.2' => ['label' => 'Badge 2', 'type' => 'text', 'default' => 'All Visa Types'],
-                'why.fact.3' => ['label' => 'Badge 3', 'type' => 'text', 'default' => 'Fast Processing'],
-                'why.fact.4' => ['label' => 'Badge 4', 'type' => 'text', 'default' => 'WhatsApp Support'],
-                'why.fact.5' => ['label' => 'Badge 5', 'type' => 'text', 'default' => 'Certified Team'],
-                'why.fact.6' => ['label' => 'Badge 6', 'type' => 'text', 'default' => 'Data Privacy'],
+                'why.facts' => ['label' => 'Badge grid', 'type' => 'lines', 'hint' => 'One badge per line.', 'default' => 'Ghanaian & UK Based
+All Visa Types
+Fast Processing
+WhatsApp Support
+Certified Team
+Data Privacy'],
             ],
             'Testimonials' => [
                 'testimonials.eyebrow' => ['label' => 'Section label', 'type' => 'text', 'default' => 'Client Reviews'],
                 'testimonials.heading' => ['label' => 'Section heading', 'type' => 'text', 'default' => 'What Our Clients Say'],
-                'testimonial.1.name' => ['label' => 'Review 1 — name', 'type' => 'text', 'hint' => 'Clear the name to hide this review.', 'default' => 'Kwame Asante'],
-                'testimonial.1.initials' => ['label' => 'Review 1 — initials', 'type' => 'text', 'default' => 'KA'],
-                'testimonial.1.role' => ['label' => 'Review 1 — role', 'type' => 'text', 'default' => 'Business Traveler'],
-                'testimonial.1.rating' => ['label' => 'Review 1 — stars', 'type' => 'text', 'hint' => 'A number from 1 to 5.', 'default' => '5'],
-                'testimonial.1.text' => ['label' => 'Review 1 — quote', 'type' => 'text', 'default' => 'BNS Consultancy made my Dubai business trip seamless! From visa to hotel, everything was perfectly arranged. Highly recommend!'],
-                'testimonial.2.name' => ['label' => 'Review 2 — name', 'type' => 'text', 'default' => 'Abena Agyemang'],
-                'testimonial.2.initials' => ['label' => 'Review 2 — initials', 'type' => 'text', 'default' => 'AA'],
-                'testimonial.2.role' => ['label' => 'Review 2 — role', 'type' => 'text', 'default' => 'Nurse Recruit'],
-                'testimonial.2.rating' => ['label' => 'Review 2 — stars', 'type' => 'text', 'default' => '5'],
-                'testimonial.2.text' => ['label' => 'Review 2 — quote', 'type' => 'text', 'default' => 'The UK nurse recruitment programme changed my life. BNS guided me through every step — from NMC registration to job offer. Forever grateful.'],
-                'testimonial.3.name' => ['label' => 'Review 3 — name', 'type' => 'text', 'default' => 'Benjamin Adu'],
-                'testimonial.3.initials' => ['label' => 'Review 3 — initials', 'type' => 'text', 'default' => 'BA'],
-                'testimonial.3.role' => ['label' => 'Review 3 — role', 'type' => 'text', 'default' => 'Tourist'],
-                'testimonial.3.rating' => ['label' => 'Review 3 — stars', 'type' => 'text', 'default' => '5'],
-                'testimonial.3.text' => ['label' => 'Review 3 — quote', 'type' => 'text', 'default' => 'Rented a car and booked a hotel through BNS. The whole process was smooth, transparent, and hassle-free. Great team!'],
-                'testimonial.4.name' => ['label' => 'Review 4 — name', 'type' => 'text', 'hint' => 'Spare slot — add a name to publish another review.', 'default' => ''],
-                'testimonial.4.initials' => ['label' => 'Review 4 — initials', 'type' => 'text', 'default' => ''],
-                'testimonial.4.role' => ['label' => 'Review 4 — role', 'type' => 'text', 'default' => ''],
-                'testimonial.4.rating' => ['label' => 'Review 4 — stars', 'type' => 'text', 'default' => '5'],
-                'testimonial.4.text' => ['label' => 'Review 4 — quote', 'type' => 'text', 'default' => ''],
-                'testimonial.5.name' => ['label' => 'Review 5 — name', 'type' => 'text', 'hint' => 'Spare slot — add a name to publish another review.', 'default' => ''],
-                'testimonial.5.initials' => ['label' => 'Review 5 — initials', 'type' => 'text', 'default' => ''],
-                'testimonial.5.role' => ['label' => 'Review 5 — role', 'type' => 'text', 'default' => ''],
-                'testimonial.5.rating' => ['label' => 'Review 5 — stars', 'type' => 'text', 'default' => '5'],
-                'testimonial.5.text' => ['label' => 'Review 5 — quote', 'type' => 'text', 'default' => ''],
-                'testimonial.6.name' => ['label' => 'Review 6 — name', 'type' => 'text', 'hint' => 'Spare slot — add a name to publish another review.', 'default' => ''],
-                'testimonial.6.initials' => ['label' => 'Review 6 — initials', 'type' => 'text', 'default' => ''],
-                'testimonial.6.role' => ['label' => 'Review 6 — role', 'type' => 'text', 'default' => ''],
-                'testimonial.6.rating' => ['label' => 'Review 6 — stars', 'type' => 'text', 'default' => '5'],
-                'testimonial.6.text' => ['label' => 'Review 6 — quote', 'type' => 'text', 'default' => ''],
+                // Reviews are a repeater — see 'repeaters' below.
             ],
             'Blog & contact strip' => [
                 'blog.eyebrow' => ['label' => 'Blog section label', 'type' => 'text', 'default' => 'Our Blog'],
@@ -1588,6 +1211,129 @@ BNSBLOCK],
                 'strip.phone_gh_label' => ['label' => 'Strip — Ghana phone label', 'type' => 'text', 'hint' => 'The numbers themselves come from Site Settings.', 'default' => 'Phone (Ghana)'],
                 'strip.phone_uk_label' => ['label' => 'Strip — UK phone label', 'type' => 'text', 'default' => 'Phone (UK)'],
                 'strip.address_label' => ['label' => 'Strip — address label', 'type' => 'text', 'default' => 'Office Location'],
+            ],
+        ],
+        'repeaters' => [
+            'feature' => [
+                'label'      => 'Feature strip items',
+                'group'      => 'Feature strip',
+                'item_label' => 'Feature',
+                'key_field'  => 'title',
+                'max'        => 12,
+                'fields'     => [
+                    'icon' => ['label' => 'Icon', 'type' => 'text', 'hint' => 'Font Awesome class.'],
+                    'title' => ['label' => 'Title', 'type' => 'text'],
+                    'sub' => ['label' => 'Subtitle', 'type' => 'text'],
+                ],
+                'defaults' => [
+                    ['icon' => 'fas fa-shield-alt', 'title' => 'Trusted & Reliable', 'sub' => 'Verified consultancy services'],
+                    ['icon' => 'fas fa-bolt', 'title' => 'Fast Processing', 'sub' => 'Quick visa & travel solutions'],
+                    ['icon' => 'fas fa-globe', 'title' => 'Global Reach', 'sub' => 'Ghana, UK & beyond'],
+                    ['icon' => 'fas fa-headset', 'title' => '24/7 Support', 'sub' => 'Always here when you need us'],
+                ],
+            ],
+            'service' => [
+                'label'      => 'Service cards',
+                'group'      => 'Services section',
+                'item_label' => 'Card',
+                'key_field'  => 'name',
+                'max'        => 30,
+                'fields'     => [
+                    'icon' => ['label' => 'Icon', 'type' => 'text', 'hint' => 'Font Awesome class.'],
+                    'name' => ['label' => 'Title', 'type' => 'text'],
+                    'desc' => ['label' => 'Description', 'type' => 'text'],
+                    'link' => ['label' => 'Links to', 'type' => 'text', 'hint' => 'Page the card opens, e.g. <code>/visa.php</code>.'],
+                ],
+                'defaults' => [
+                    ['icon' => 'fas fa-passport', 'name' => 'Visa Assistance', 'desc' => 'Expert support for tourist, business, and student visa applications.', 'link' => '/visa.php'],
+                    ['icon' => 'fas fa-car', 'name' => 'Airport Pickup', 'desc' => 'Professional and reliable airport pickup services 24/7.', 'link' => '/airport-pickup.php'],
+                    ['icon' => 'fas fa-car-side', 'name' => 'Car Rentals', 'desc' => 'Well-maintained vehicles for any occasion or duration.', 'link' => '/car-rentals.php'],
+                    ['icon' => 'fas fa-hotel', 'name' => 'Hotel Reservation', 'desc' => 'From budget to luxury, we find your perfect accommodation.', 'link' => '/hotel-reservation.php'],
+                    ['icon' => 'fas fa-umbrella-beach', 'name' => 'Tourism Packages', 'desc' => 'Curated packages exploring Ghana\'s most beautiful destinations.', 'link' => '/tourism-packages.php'],
+                    ['icon' => 'fas fa-id-card', 'name' => 'Passport Assistance', 'desc' => 'New passports, renewals and replacement support made easy.', 'link' => '/passport.php'],
+                    ['icon' => 'fas fa-briefcase', 'name' => 'Job Recruitment', 'desc' => 'Connecting skilled Ghanaians with international opportunities.', 'link' => '/job-recruitment.php'],
+                    ['icon' => 'fas fa-box', 'name' => 'Package Collection', 'desc' => 'Safe and secure package receipt and storage in Ghana.', 'link' => '/package-collection.php'],
+                    ['icon' => 'fas fa-user-nurse', 'name' => 'Nurse Recruitment', 'desc' => 'Your gateway to a nursing career in the UK.', 'link' => '/nurse-recruitment.php'],
+                    ['icon' => 'fas fa-bolt', 'name' => 'Electrical Training', 'desc' => 'UK-recognized Part P electrical training with Turyhoz Ltd.', 'link' => '/electrical-training.php'],
+                    ['icon' => 'fas fa-city', 'name' => 'Dubai Tour', 'desc' => 'Experience the luxury and culture of Dubai.', 'link' => '/dubai-tour.php'],
+                    ['icon' => 'fas fa-globe-asia', 'name' => 'Business Trip', 'desc' => 'Expand your business globally with our Dubai & China packages.', 'link' => '/business-trip.php'],
+                    ['icon' => 'fas fa-car-alt', 'name' => 'Buy a Car', 'desc' => 'Order any car — new or used. We source, import and deliver across Ghana.', 'link' => '/buy-car.php'],
+                ],
+            ],
+            'package' => [
+                'label'      => 'Featured package cards',
+                'group'      => 'Featured packages',
+                'item_label' => 'Package',
+                'key_field'  => 'title',
+                'max'        => 12,
+                'fields'     => [
+                    'image' => ['label' => 'Photo', 'type' => 'image'],
+                    'title' => ['label' => 'Title', 'type' => 'text'],
+                    'text' => ['label' => 'Description', 'type' => 'text'],
+                    'badge' => ['label' => 'Badge', 'type' => 'text'],
+                    'icon' => ['label' => 'Badge icon', 'type' => 'text', 'hint' => 'Font Awesome class.'],
+                    'colour' => ['label' => 'Badge colour', 'type' => 'text', 'hint' => 'Optional CSS colour.'],
+                    'button' => ['label' => 'Button label', 'type' => 'text'],
+                    'link' => ['label' => 'Links to', 'type' => 'text'],
+                ],
+                'defaults' => [
+                    ['image' => '/assets/images/services/dubai-tour.jpg', 'title' => 'Dubai Tour Package', 'text' => 'Experience the glamour and grandeur of Dubai — luxury hotels, desert safaris, shopping, and more in a meticulously planned package.', 'badge' => 'Most Popular', 'icon' => 'fas fa-trophy', 'colour' => '', 'button' => 'Apply Now', 'link' => '/dubai-tour.php'],
+                    ['image' => '/assets/images/services/business-trip.jpg', 'title' => 'China Business Trip', 'text' => 'Connect with world-class factories, discover profitable products, and learn international trade secrets in this transformative business trip to China.', 'badge' => 'Business', 'icon' => 'fas fa-globe-asia', 'colour' => 'var(--navy)', 'button' => 'Apply Now', 'link' => '/business-trip.php'],
+                ],
+            ],
+            'why' => [
+                'label'      => 'Reasons',
+                'group'      => 'Why choose us',
+                'item_label' => 'Point',
+                'key_field'  => 'title',
+                'max'        => 12,
+                'fields'     => [
+                    'title' => ['label' => 'Title', 'type' => 'text'],
+                    'desc' => ['label' => 'Text', 'type' => 'text'],
+                ],
+                'defaults' => [
+                    ['title' => 'Expert Guidance', 'desc' => 'Our team has deep knowledge of visa requirements, immigration laws, and travel logistics.'],
+                    ['title' => 'End-to-End Support', 'desc' => 'From application to arrival — we handle every detail so you don\'t have to.'],
+                    ['title' => 'Personalized Service', 'desc' => 'Each client gets dedicated attention and a customized solution.'],
+                    ['title' => 'Transparent Pricing', 'desc' => 'No hidden fees — honest, upfront pricing on all our services.'],
+                ],
+            ],
+            'testimonial' => [
+                'label'      => 'Client reviews',
+                'group'      => 'Testimonials',
+                'item_label' => 'Review',
+                'key_field'  => 'name',
+                'max'        => 30,
+                'fields'     => [
+                    'name' => ['label' => 'Client name', 'type' => 'text'],
+                    'initials' => ['label' => 'Initials', 'type' => 'text', 'hint' => 'Shown in the round avatar.'],
+                    'role' => ['label' => 'Client role', 'type' => 'text'],
+                    'rating' => ['label' => 'Stars', 'type' => 'text', 'hint' => 'A number from 1 to 5.'],
+                    'text' => ['label' => 'Quote', 'type' => 'text'],
+                ],
+                'defaults' => [
+                    ['name' => 'Kwame Asante', 'initials' => 'KA', 'role' => 'Business Traveler', 'rating' => '5', 'text' => 'BNS Consultancy made my Dubai business trip seamless! From visa to hotel, everything was perfectly arranged. Highly recommend!'],
+                    ['name' => 'Abena Agyemang', 'initials' => 'AA', 'role' => 'Nurse Recruit', 'rating' => '5', 'text' => 'The UK nurse recruitment programme changed my life. BNS guided me through every step — from NMC registration to job offer. Forever grateful.'],
+                    ['name' => 'Benjamin Adu', 'initials' => 'BA', 'role' => 'Tourist', 'rating' => '5', 'text' => 'Rented a car and booked a hotel through BNS. The whole process was smooth, transparent, and hassle-free. Great team!'],
+                ],
+            ],
+            'bannercar' => [
+                'label'      => 'Banner photos',
+                'group'      => 'Buy a car banner',
+                'item_label' => 'Photo',
+                'key_field'  => 'name',
+                'max'        => 12,
+                'fields'     => [
+                    'image' => ['label' => 'Photo', 'type' => 'image'],
+                    'name' => ['label' => 'Name', 'type' => 'text'],
+                    'type' => ['label' => 'Category', 'type' => 'text'],
+                ],
+                'defaults' => [
+                    ['image' => '/assets/images/cars/chevrolet-cruze.jpg', 'name' => 'Chevrolet Cruze', 'type' => 'Saloon'],
+                    ['image' => '/assets/images/cars/honda-crv.jpg', 'name' => 'Honda CR-V', 'type' => 'SUV'],
+                    ['image' => '/assets/images/cars/chevrolet-equinox.webp', 'name' => 'Chevrolet Equinox', 'type' => 'SUV'],
+                    ['image' => '/assets/images/cars/hyundai-accent.avif', 'name' => 'Hyundai Accent', 'type' => 'Economy'],
+                ],
             ],
         ],
     ],
@@ -1603,26 +1349,22 @@ BNSBLOCK],
             'Package details' => [
                 'pkg.heading' => ['label' => 'Section heading', 'type' => 'text', 'default' => 'Package Inclusions & Requirements'],
                 'pkg.text'    => ['label' => 'Intro paragraph', 'type' => 'text', 'default' => 'Our comprehensive package ensures a hassle-free journey from start to finish. We handle visa processing, flights, hotel reservations, and select tours to make your Dubai experience unforgettable.'],
-                'inc.1'  => ['label' => 'Inclusion 1', 'type' => 'text', 'hint' => 'Clear an inclusion to remove it from the list.', 'default' => 'UAE Tourist Visa (30 Days)'],
-                'inc.2'  => ['label' => 'Inclusion 2', 'type' => 'text', 'default' => 'Return Flight Ticket (Accra - Dubai - Accra)'],
-                'inc.3'  => ['label' => 'Inclusion 3', 'type' => 'text', 'default' => '4-Star Hotel Accommodation (5 Nights)'],
-                'inc.4'  => ['label' => 'Inclusion 4', 'type' => 'text', 'default' => 'Daily Buffet Breakfast'],
-                'inc.5'  => ['label' => 'Inclusion 5', 'type' => 'text', 'default' => 'Desert Safari with BBQ Dinner'],
-                'inc.6'  => ['label' => 'Inclusion 6', 'type' => 'text', 'default' => 'Dubai Marina Dhow Cruise with Dinner'],
-                'inc.7'  => ['label' => 'Inclusion 7', 'type' => 'text', 'default' => 'Half-Day Dubai City Tour'],
-                'inc.8'  => ['label' => 'Inclusion 8', 'type' => 'text', 'default' => 'Airport Transfers in Dubai'],
-                'inc.9'  => ['label' => 'Inclusion 9',  'type' => 'text', 'hint' => 'Spare slot.', 'default' => ''],
-                'inc.10' => ['label' => 'Inclusion 10', 'type' => 'text', 'hint' => 'Spare slot.', 'default' => ''],
+                'inclusions' => ['label' => 'Package inclusions', 'type' => 'lines', 'hint' => 'One per line.', 'default' => 'UAE Tourist Visa (30 Days)
+Return Flight Ticket (Accra - Dubai - Accra)
+4-Star Hotel Accommodation (5 Nights)
+Daily Buffet Breakfast
+Desert Safari with BBQ Dinner
+Dubai Marina Dhow Cruise with Dinner
+Half-Day Dubai City Tour
+Airport Transfers in Dubai'],
             ],
             'Required documents' => [
                 'docs.heading' => ['label' => 'Section heading', 'type' => 'text', 'default' => 'Required Documents'],
                 'docs.text'    => ['label' => 'Intro line',      'type' => 'text', 'default' => 'Please ensure you have scans/copies of these ready during follow-up:'],
-                'doc.1' => ['label' => 'Document 1', 'type' => 'text', 'default' => 'Bio-data page of passport (valid for at least 6 months)'],
-                'doc.2' => ['label' => 'Document 2', 'type' => 'text', 'default' => 'One recent passport-sized photograph (white background)'],
-                'doc.3' => ['label' => 'Document 3', 'type' => 'text', 'default' => 'Proof of employment / business registration documents'],
-                'doc.4' => ['label' => 'Document 4', 'type' => 'text', 'default' => 'Last 3 months personal bank statement'],
-                'doc.5' => ['label' => 'Document 5', 'type' => 'text', 'hint' => 'Spare slot.', 'default' => ''],
-                'doc.6' => ['label' => 'Document 6', 'type' => 'text', 'hint' => 'Spare slot.', 'default' => ''],
+                'documents' => ['label' => 'Required documents', 'type' => 'lines', 'hint' => 'One per line.', 'default' => 'Bio-data page of passport (valid for at least 6 months)
+One recent passport-sized photograph (white background)
+Proof of employment / business registration documents
+Last 3 months personal bank statement'],
                 'flyer.image' => ['label' => 'Flyer image', 'type' => 'image', 'default' => '/assets/images/services/dubai-tour.jpg'],
             ],
             'Application form' => [
@@ -1648,22 +1390,20 @@ BNSBLOCK],
             'Dubai card' => [
                 'dubai.title' => ['label' => 'Card heading', 'type' => 'text', 'default' => 'Dubai Business Trip'],
                 'dubai.text'  => ['label' => 'Card text',    'type' => 'text', 'default' => "Explore Dubai's thriving business ecosystem — meet suppliers, visit trade exhibitions, discover investment opportunities, and experience world-class networking in the UAE."],
-                'dubai.point.1' => ['label' => 'Bullet 1', 'type' => 'text', 'hint' => 'Clear a bullet to remove it.', 'default' => 'Dubai Expo & Trade Shows'],
-                'dubai.point.2' => ['label' => 'Bullet 2', 'type' => 'text', 'default' => 'Supplier & Factory Meetings'],
-                'dubai.point.3' => ['label' => 'Bullet 3', 'type' => 'text', 'default' => 'Business Visa Included'],
-                'dubai.point.4' => ['label' => 'Bullet 4', 'type' => 'text', 'default' => 'Hotel & Airport Transfers'],
-                'dubai.point.5' => ['label' => 'Bullet 5', 'type' => 'text', 'default' => 'Networking Events'],
-                'dubai.point.6' => ['label' => 'Bullet 6', 'type' => 'text', 'hint' => 'Spare slot.', 'default' => ''],
+                'dubai.points' => ['label' => 'Dubai bullet list', 'type' => 'lines', 'hint' => 'One per line.', 'default' => 'Dubai Expo & Trade Shows
+Supplier & Factory Meetings
+Business Visa Included
+Hotel & Airport Transfers
+Networking Events'],
             ],
             'China card' => [
                 'china.title' => ['label' => 'Card heading', 'type' => 'text', 'default' => 'China Business Trip'],
                 'china.text'  => ['label' => 'Card text',    'type' => 'text', 'default' => 'Connect with world-class Chinese manufacturers in Guangzhou, Yiwu, and Shanghai. Discover profitable products, negotiate directly with suppliers, and learn the secrets of international trade.'],
-                'china.point.1' => ['label' => 'Bullet 1', 'type' => 'text', 'hint' => 'Clear a bullet to remove it.', 'default' => 'Guangzhou & Yiwu Factory Tours'],
-                'china.point.2' => ['label' => 'Bullet 2', 'type' => 'text', 'default' => 'Direct Supplier Negotiations'],
-                'china.point.3' => ['label' => 'Bullet 3', 'type' => 'text', 'default' => 'China Visa Assistance'],
-                'china.point.4' => ['label' => 'Bullet 4', 'type' => 'text', 'default' => 'Hotel & Local Transport'],
-                'china.point.5' => ['label' => 'Bullet 5', 'type' => 'text', 'default' => 'Trade Secrets Seminar'],
-                'china.point.6' => ['label' => 'Bullet 6', 'type' => 'text', 'hint' => 'Spare slot.', 'default' => ''],
+                'china.points' => ['label' => 'China bullet list', 'type' => 'lines', 'hint' => 'One per line.', 'default' => 'Guangzhou & Yiwu Factory Tours
+Direct Supplier Negotiations
+China Visa Assistance
+Hotel & Local Transport
+Trade Secrets Seminar'],
             ],
             'Flyer & about' => [
                 'flyer.eyebrow' => ['label' => 'Left — section label',   'type' => 'text',  'default' => 'Official Brochure'],
@@ -1749,246 +1489,90 @@ BNSBLOCK],
             'Featured packages' => [
                 'packages.eyebrow' => ['label' => 'Section label',   'type' => 'text', 'default' => 'Our Offerings'],
                 'packages.heading' => ['label' => 'Section heading', 'type' => 'text', 'default' => 'Featured Tourism Packages'],
-                'pkg.1.image' => ['label' => 'Package 1 — image', 'type' => 'image', 'default' => '/assets/images/tourism/cape-coast-castle.jpg'],
-                'pkg.1.badge' => ['label' => 'Package 1 — badge', 'type' => 'text', 'default' => 'Historic'],
-                'pkg.1.title' => ['label' => 'Package 1 — title', 'type' => 'text', 'hint' => 'Clear the title to remove this package card.', 'default' => 'Historic Ghana Tour'],
-                'pkg.1.text'  => ['label' => 'Package 1 — text',  'type' => 'text', 'default' => 'Discover Ghana\'s rich history with guided tours of Cape Coast Castle, Elmina Castle, and other significant heritage sites along the coast.'],
-                'pkg.1.item.1' => ['label' => 'Package 1 — bullet 1', 'type' => 'text', 'default' => 'Cape Coast Castle'],
-                'pkg.1.item.2' => ['label' => 'Package 1 — bullet 2', 'type' => 'text', 'default' => 'Elmina Castle'],
-                'pkg.1.item.3' => ['label' => 'Package 1 — bullet 3', 'type' => 'text', 'default' => 'Assin Manso Slave River'],
-                'pkg.1.item.4' => ['label' => 'Package 1 — bullet 4', 'type' => 'text', 'default' => 'Guided tours + Accommodation'],
-                'pkg.1.item.5' => ['label' => 'Package 1 — bullet 5', 'type' => 'text', 'default' => ''],
-                'pkg.1.button' => ['label' => 'Package 1 — button', 'type' => 'text', 'default' => 'Book This Package'],
-                'pkg.2.image' => ['label' => 'Package 2 — image', 'type' => 'image', 'default' => '/assets/images/tourism/wli-falls.jpg'],
-                'pkg.2.badge' => ['label' => 'Package 2 — badge', 'type' => 'text', 'default' => 'Adventure'],
-                'pkg.2.title' => ['label' => 'Package 2 — title', 'type' => 'text', 'default' => 'Nature & Adventure Package'],
-                'pkg.2.text'  => ['label' => 'Package 2 — text',  'type' => 'text', 'default' => 'Experience Ghana\'s wildlife, breathtaking landscapes, and natural beauty through Kakum National Park, Wli Waterfalls, and Mole National Park.'],
-                'pkg.2.item.1' => ['label' => 'Package 2 — bullet 1', 'type' => 'text', 'default' => 'Kakum National Park'],
-                'pkg.2.item.2' => ['label' => 'Package 2 — bullet 2', 'type' => 'text', 'default' => 'Wli Waterfalls'],
-                'pkg.2.item.3' => ['label' => 'Package 2 — bullet 3', 'type' => 'text', 'default' => 'Mole National Park'],
-                'pkg.2.item.4' => ['label' => 'Package 2 — bullet 4', 'type' => 'text', 'default' => 'Transportation included'],
-                'pkg.2.item.5' => ['label' => 'Package 2 — bullet 5', 'type' => 'text', 'default' => ''],
-                'pkg.2.button' => ['label' => 'Package 2 — button', 'type' => 'text', 'default' => 'Book This Package'],
-                'pkg.3.image' => ['label' => 'Package 3 — image', 'type' => 'image', 'default' => '/assets/images/tourism/monkey-sanctuary.jpg'],
-                'pkg.3.badge' => ['label' => 'Package 3 — badge', 'type' => 'text', 'default' => 'Cultural'],
-                'pkg.3.title' => ['label' => 'Package 3 — title', 'type' => 'text', 'default' => 'Cultural Experience Tour'],
-                'pkg.3.text'  => ['label' => 'Package 3 — text',  'type' => 'text', 'default' => 'Immerse yourself in Ghanaian culture with visits to traditional villages, craft markets, and festivals featuring local dance and traditional cuisine.'],
-                'pkg.3.item.1' => ['label' => 'Package 3 — bullet 1', 'type' => 'text', 'default' => 'Traditional village visits'],
-                'pkg.3.item.2' => ['label' => 'Package 3 — bullet 2', 'type' => 'text', 'default' => 'Craft markets & festivals'],
-                'pkg.3.item.3' => ['label' => 'Package 3 — bullet 3', 'type' => 'text', 'default' => 'Cultural dance performances'],
-                'pkg.3.item.4' => ['label' => 'Package 3 — bullet 4', 'type' => 'text', 'default' => 'Traditional cuisine experiences'],
-                'pkg.3.item.5' => ['label' => 'Package 3 — bullet 5', 'type' => 'text', 'default' => ''],
-                'pkg.3.button' => ['label' => 'Package 3 — button', 'type' => 'text', 'default' => 'Book This Package'],
-                'pkg.4.image' => ['label' => 'Package 4 — image', 'type' => 'image', 'default' => '/assets/images/tourism/kokrobite-beach.webp'],
-                'pkg.4.badge' => ['label' => 'Package 4 — badge', 'type' => 'text', 'default' => 'Beach'],
-                'pkg.4.title' => ['label' => 'Package 4 — title', 'type' => 'text', 'default' => 'Beach Getaway Package'],
-                'pkg.4.text'  => ['label' => 'Package 4 — text',  'type' => 'text', 'default' => 'Relax on the beautiful beaches of Ghana with our beach getaway package, featuring stays at resorts in Ada Foah, Busua Beach, and Cape Coast.'],
-                'pkg.4.item.1' => ['label' => 'Package 4 — bullet 1', 'type' => 'text', 'default' => 'Ada Foah Resort Stay'],
-                'pkg.4.item.2' => ['label' => 'Package 4 — bullet 2', 'type' => 'text', 'default' => 'Busua Beach'],
-                'pkg.4.item.3' => ['label' => 'Package 4 — bullet 3', 'type' => 'text', 'default' => 'Cape Coast Beach'],
-                'pkg.4.item.4' => ['label' => 'Package 4 — bullet 4', 'type' => 'text', 'default' => 'Kokrobite Beach visit'],
-                'pkg.4.item.5' => ['label' => 'Package 4 — bullet 5', 'type' => 'text', 'default' => ''],
-                'pkg.4.button' => ['label' => 'Package 4 — button', 'type' => 'text', 'default' => 'Book This Package'],
+                // Package cards are a repeater — see 'repeaters' below.
             ],
             'Destinations' => [
                 'dest.eyebrow'  => ['label' => 'Section label',   'type' => 'text', 'default' => 'Popular Destinations'],
                 'dest.heading'  => ['label' => 'Section heading', 'type' => 'text', 'default' => 'Tourist Sites by Region'],
                 'dest.subtitle' => ['label' => 'Section subtitle','type' => 'text', 'default' => 'Explore Ghana\'s top attractions spread across its diverse regions — each with unique history, nature, and culture.'],
-                'dest.gallery'  => [
-                    'label' => 'Regions and sites',
-                    'type'  => 'rich',
-                    'hint'  => 'The whole regions grid. Editing site names and captions works directly; to add or remove a card, use the &lt;/&gt; button and copy an existing block.',
-                    'default' => <<<'BNSBLOCK'
-    <!-- Greater Accra -->
-    <div class="tp-region animate-on-scroll">
-      <div class="tp-region-header">
-        <i class="fas fa-map-marker-alt"></i>
-        <h3>Greater Accra Region</h3>
-      </div>
-      <div class="tp-destination-grid">
-        <div class="tp-dest-card">
-          <div class="tp-dest-img-wrap">
-            <img src="/assets/images/tourism/museum.jpg" alt="Kwame Nkrumah Museum">
-          </div>
-          <div class="tp-dest-info">
-            <h4>Kwame Nkrumah Museum &amp; Mausoleum</h4>
-            <p>Ghana's founding father's final resting place and a monument to the country's independence journey.</p>
-          </div>
-        </div>
-        <div class="tp-dest-card">
-          <div class="tp-dest-img-wrap">
-            <img src="/assets/images/tourism/ada-foah.jpg" alt="Ada Foah">
-          </div>
-          <div class="tp-dest-info">
-            <h4>Ada Foah Beach Resort</h4>
-            <p>A scenic estuary where the Volta River meets the sea — popular for water sports and relaxation.</p>
-          </div>
-        </div>
-        <div class="tp-dest-card">
-          <div class="tp-dest-img-wrap">
-            <img src="/assets/images/tourism/legon-gardens.jpg" alt="Legon Botanical Gardens">
-          </div>
-          <div class="tp-dest-info">
-            <h4>Legon Botanical Gardens</h4>
-            <p>A serene green oasis on the University of Ghana campus with rich tropical flora and peaceful walking trails.</p>
-          </div>
-        </div>
-        <div class="tp-dest-card">
-          <div class="tp-dest-img-wrap">
-            <img src="/assets/images/tourism/kokrobite-beach.webp" alt="Kokrobite Beach">
-          </div>
-          <div class="tp-dest-info">
-            <h4>Kokrobite Beach</h4>
-            <p>A lively beach community known for its Afrobeat music, drumming circles, and relaxed beach vibes.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Central Region -->
-    <div class="tp-region animate-on-scroll">
-      <div class="tp-region-header">
-        <i class="fas fa-map-marker-alt"></i>
-        <h3>Central Region</h3>
-      </div>
-      <div class="tp-destination-grid">
-        <div class="tp-dest-card">
-          <div class="tp-dest-img-wrap">
-            <img src="/assets/images/tourism/cape-coast-castle.jpg" alt="Cape Coast Castle">
-          </div>
-          <div class="tp-dest-info">
-            <h4>Cape Coast Castle</h4>
-            <p>A UNESCO World Heritage Site — a deeply moving monument to the transatlantic slave trade history.</p>
-          </div>
-        </div>
-        <div class="tp-dest-card">
-          <div class="tp-dest-img-wrap">
-            <img src="/assets/images/tourism/elmina-castle.jpg" alt="Elmina Castle">
-          </div>
-          <div class="tp-dest-info">
-            <h4>Elmina Castle</h4>
-            <p>Built by the Portuguese in 1482, the oldest European building in sub-Saharan Africa, rich with colonial history.</p>
-          </div>
-        </div>
-        <div class="tp-dest-card">
-          <div class="tp-dest-img-wrap">
-            <img src="/assets/images/tourism/hans-cottage.jpg" alt="Hans Cottage Botel">
-          </div>
-          <div class="tp-dest-info">
-            <h4>Hans Cottage Botel</h4>
-            <p>A unique eco-resort built over a crocodile lagoon, offering an unforgettable lakeside dining experience.</p>
-          </div>
-        </div>
-        <div class="tp-dest-card">
-          <div class="tp-dest-img-wrap">
-            <img src="/assets/images/tourism/posuban-shrines.webp" alt="Posuban Shrines">
-          </div>
-          <div class="tp-dest-info">
-            <h4>Posuban Shrines (Asafo)</h4>
-            <p>Brightly coloured military shrines of the Fante people, each one unique and architecturally striking.</p>
-          </div>
-        </div>
-        <div class="tp-dest-card">
-          <div class="tp-dest-img-wrap">
-            <img src="/assets/images/tourism/assin-manso.jpg" alt="Assin Manso Slave River">
-          </div>
-          <div class="tp-dest-info">
-            <h4>Assin Manso Slave River</h4>
-            <p>The last bathing place of enslaved Africans before embarkation — a poignant and historical site.</p>
-          </div>
-        </div>
-        <div class="tp-dest-card">
-          <div class="tp-dest-img-wrap">
-            <img src="/assets/images/tourism/bee-centre.jpg" alt="Stingless Bee Centre">
-          </div>
-          <div class="tp-dest-info">
-            <h4>Stingless Bee Centre</h4>
-            <p>A unique ecotourism experience showcasing Ghana's stingless bees and their medicinal honey production.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Volta Region -->
-    <div class="tp-region animate-on-scroll">
-      <div class="tp-region-header">
-        <i class="fas fa-map-marker-alt"></i>
-        <h3>Volta Region</h3>
-      </div>
-      <div class="tp-destination-grid">
-        <div class="tp-dest-card">
-          <div class="tp-dest-img-wrap">
-            <img src="/assets/images/tourism/afadjato.jpg" alt="Mount Afadjato">
-          </div>
-          <div class="tp-dest-info">
-            <h4>Mount Afadjato</h4>
-            <p>Ghana's highest mountain at 885m — a challenging and rewarding trek with panoramic views of the landscape.</p>
-          </div>
-        </div>
-        <div class="tp-dest-card">
-          <div class="tp-dest-img-wrap">
-            <img src="/assets/images/tourism/amedzofe.jpg" alt="Amedzofe">
-          </div>
-          <div class="tp-dest-info">
-            <h4>Amedzofe Village</h4>
-            <p>A misty mountaintop village with spectacular views, known for its waterfall and serene highland environment.</p>
-          </div>
-        </div>
-        <div class="tp-dest-card">
-          <div class="tp-dest-img-wrap">
-            <img src="/assets/images/tourism/wli-falls.jpg" onerror="this.src='/assets/images/tourism/afadjato.jpg'" alt="Wli Waterfalls">
-          </div>
-          <div class="tp-dest-info">
-            <h4>Wli Waterfalls</h4>
-            <p>West Africa's highest waterfall, a stunning natural wonder hidden in a lush forest accessible by a scenic hike.</p>
-          </div>
-        </div>
-        <div class="tp-dest-card">
-          <div class="tp-dest-img-wrap">
-            <img src="/assets/images/tourism/monkey-sanctuary.jpg" onerror="this.src='/assets/images/tourism/museum.jpg'" alt="Tafi Atome Monkey Sanctuary">
-          </div>
-          <div class="tp-dest-info">
-            <h4>Tafi Atome Monkey Sanctuary</h4>
-            <p>A community-managed wildlife sanctuary where sacred Mona monkeys roam freely among villagers.</p>
-          </div>
-        </div>
-        <div class="tp-dest-card">
-          <div class="tp-dest-img-wrap">
-            <img src="/assets/images/tourism/crocodile-pond.jpg" onerror="this.src='/assets/images/tourism/hans-cottage.jpg'" alt="Akatekyi Crocodile Pond">
-          </div>
-          <div class="tp-dest-info">
-            <h4>Akatekyi Crocodile Pond</h4>
-            <p>A sacred crocodile pond where these revered creatures live in harmony with the local community.</p>
-          </div>
-        </div>
-        <div class="tp-dest-card">
-          <div class="tp-dest-img-wrap">
-            <img src="/assets/images/tourism/umbrella-rock.webp" alt="Umbrella Rock">
-          </div>
-          <div class="tp-dest-info">
-            <h4>Umbrella Rock</h4>
-            <p>A striking rock formation in the Volta Region offering panoramic views of the surrounding highlands.</p>
-          </div>
-        </div>
-        <div class="tp-dest-card">
-          <div class="tp-dest-img-wrap">
-            <img src="/assets/images/tourism/stilt-village.jpg" onerror="this.src='/assets/images/tourism/ada-foah.jpg'" alt="Stilt Village">
-          </div>
-          <div class="tp-dest-info">
-            <h4>Nzulezu Stilt Village</h4>
-            <p>A traditional village built entirely on Lake Tadane, accessible only by canoe — a truly unique experience.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-BNSBLOCK,
-                ],
+                // Destinations are a repeater — see 'repeaters' below.
             ],
             'Booking form' => [
                 'form.eyebrow'  => ['label' => 'Section label',    'type' => 'text', 'default' => 'Plan Your Trip'],
                 'form.heading'  => ['label' => 'Section heading',  'type' => 'text', 'default' => 'Book a Tour'],
                 'form.text'     => ['label' => 'Paragraph',        'type' => 'text', 'default' => 'Tell us which package or destinations interest you and our team will get in touch to arrange your perfect Ghana experience.'],
                 'form.subject'  => ['label' => 'Enquiry subject',  'type' => 'text', 'hint' => 'Shows up as the subject of the message you receive.', 'default' => 'Tourism Package Booking'],
+            ],
+        ],
+        'repeaters' => [
+            'pkg' => [
+                'label'      => 'Package cards',
+                'group'      => 'Featured packages',
+                'item_label' => 'Package',
+                'key_field'  => 'title',
+                'max'        => 24,
+                'fields'     => [
+                    'image'    => ['label' => 'Photo', 'type' => 'image'],
+                    'title'    => ['label' => 'Title', 'type' => 'text'],
+                    'text'     => ['label' => 'Description', 'type' => 'text'],
+                    'items'    => ['label' => 'What is included', 'type' => 'lines', 'hint' => 'One item per line.'],
+                    'badge'    => ['label' => 'Corner badge', 'type' => 'text'],
+                    'icon'     => ['label' => 'Badge icon', 'type' => 'text', 'hint' => 'Font Awesome class, e.g. <code>fas fa-landmark</code>.'],
+                    'colour'   => ['label' => 'Badge colour', 'type' => 'text', 'hint' => 'Optional CSS colour. Blank uses the default.'],
+                    'fallback' => ['label' => 'Fallback photo', 'type' => 'image', 'hint' => 'Used only if the main photo fails to load.'],
+                    'button'   => ['label' => 'Button label', 'type' => 'text'],
+                ],
+                'defaults' => [
+                    ['image' => '/assets/images/tourism/cape-coast-castle.jpg', 'title' => 'Historic Ghana Tour', 'text' => 'Discover Ghana\'s rich history with guided tours of Cape Coast Castle, Elmina Castle, and other significant heritage sites along the coast.', 'items' => 'Cape Coast Castle
+Elmina Castle
+Assin Manso Slave River
+Guided tours + Accommodation', 'badge' => 'Historic', 'icon' => 'fas fa-landmark', 'colour' => '', 'fallback' => '', 'button' => 'Book This Package'],
+                    ['image' => '/assets/images/tourism/wli-falls.jpg', 'title' => 'Nature & Adventure Package', 'text' => 'Experience Ghana\'s wildlife, breathtaking landscapes, and natural beauty through Kakum National Park, Wli Waterfalls, and Mole National Park.', 'items' => 'Kakum National Park
+Wli Waterfalls
+Mole National Park
+Transportation included', 'badge' => 'Adventure', 'icon' => 'fas fa-hiking', 'colour' => 'var(--teal)', 'fallback' => '/assets/images/tourism/afadjato.jpg', 'button' => 'Book This Package'],
+                    ['image' => '/assets/images/tourism/monkey-sanctuary.jpg', 'title' => 'Cultural Experience Tour', 'text' => 'Immerse yourself in Ghanaian culture with visits to traditional villages, craft markets, and festivals featuring local dance and traditional cuisine.', 'items' => 'Traditional village visits
+Craft markets & festivals
+Cultural dance performances
+Traditional cuisine experiences', 'badge' => 'Cultural', 'icon' => 'fas fa-masks-theater', 'colour' => '#8B4513', 'fallback' => '/assets/images/tourism/museum.jpg', 'button' => 'Book This Package'],
+                    ['image' => '/assets/images/tourism/kokrobite-beach.webp', 'title' => 'Beach Getaway Package', 'text' => 'Relax on the beautiful beaches of Ghana with our beach getaway package, featuring stays at resorts in Ada Foah, Busua Beach, and Cape Coast.', 'items' => 'Ada Foah Resort Stay
+Busua Beach
+Cape Coast Beach
+Kokrobite Beach visit', 'badge' => 'Beach', 'icon' => 'fas fa-umbrella-beach', 'colour' => '#1a7fc1', 'fallback' => '', 'button' => 'Book This Package'],
+                ],
+            ],
+            'dest' => [
+                'label'      => 'Destinations',
+                'group'      => 'Destinations',
+                'item_label' => 'Destination',
+                'key_field'  => 'title',
+                'max'        => 80,
+                'fields'     => [
+                    'region'   => ['label' => 'Region', 'type' => 'text', 'hint' => 'Destinations are grouped under this heading. Reuse the exact same wording to put several sites in one region.'],
+                    'image'    => ['label' => 'Photo', 'type' => 'image'],
+                    'title'    => ['label' => 'Site name', 'type' => 'text'],
+                    'desc'     => ['label' => 'Description', 'type' => 'text'],
+                    'fallback' => ['label' => 'Fallback photo', 'type' => 'image', 'hint' => 'Used only if the main photo fails to load.'],
+                ],
+                'defaults' => [
+                    ['region' => 'Greater Accra Region', 'image' => '/assets/images/tourism/museum.jpg', 'title' => 'Kwame Nkrumah Museum & Mausoleum', 'desc' => 'Ghana\'s founding father\'s final resting place and a monument to the country\'s independence journey.', 'fallback' => ''],
+                    ['region' => 'Greater Accra Region', 'image' => '/assets/images/tourism/ada-foah.jpg', 'title' => 'Ada Foah Beach Resort', 'desc' => 'A scenic estuary where the Volta River meets the sea — popular for water sports and relaxation.', 'fallback' => ''],
+                    ['region' => 'Greater Accra Region', 'image' => '/assets/images/tourism/legon-gardens.jpg', 'title' => 'Legon Botanical Gardens', 'desc' => 'A serene green oasis on the University of Ghana campus with rich tropical flora and peaceful walking trails.', 'fallback' => ''],
+                    ['region' => 'Greater Accra Region', 'image' => '/assets/images/tourism/kokrobite-beach.webp', 'title' => 'Kokrobite Beach', 'desc' => 'A lively beach community known for its Afrobeat music, drumming circles, and relaxed beach vibes.', 'fallback' => ''],
+                    ['region' => 'Central Region', 'image' => '/assets/images/tourism/cape-coast-castle.jpg', 'title' => 'Cape Coast Castle', 'desc' => 'A UNESCO World Heritage Site — a deeply moving monument to the transatlantic slave trade history.', 'fallback' => ''],
+                    ['region' => 'Central Region', 'image' => '/assets/images/tourism/elmina-castle.jpg', 'title' => 'Elmina Castle', 'desc' => 'Built by the Portuguese in 1482, the oldest European building in sub-Saharan Africa, rich with colonial history.', 'fallback' => ''],
+                    ['region' => 'Central Region', 'image' => '/assets/images/tourism/hans-cottage.jpg', 'title' => 'Hans Cottage Botel', 'desc' => 'A unique eco-resort built over a crocodile lagoon, offering an unforgettable lakeside dining experience.', 'fallback' => ''],
+                    ['region' => 'Central Region', 'image' => '/assets/images/tourism/posuban-shrines.webp', 'title' => 'Posuban Shrines (Asafo)', 'desc' => 'Brightly coloured military shrines of the Fante people, each one unique and architecturally striking.', 'fallback' => ''],
+                    ['region' => 'Central Region', 'image' => '/assets/images/tourism/assin-manso.jpg', 'title' => 'Assin Manso Slave River', 'desc' => 'The last bathing place of enslaved Africans before embarkation — a poignant and historical site.', 'fallback' => ''],
+                    ['region' => 'Central Region', 'image' => '/assets/images/tourism/bee-centre.jpg', 'title' => 'Stingless Bee Centre', 'desc' => 'A unique ecotourism experience showcasing Ghana\'s stingless bees and their medicinal honey production.', 'fallback' => ''],
+                    ['region' => 'Volta Region', 'image' => '/assets/images/tourism/afadjato.jpg', 'title' => 'Mount Afadjato', 'desc' => 'Ghana\'s highest mountain at 885m — a challenging and rewarding trek with panoramic views of the landscape.', 'fallback' => ''],
+                    ['region' => 'Volta Region', 'image' => '/assets/images/tourism/amedzofe.jpg', 'title' => 'Amedzofe Village', 'desc' => 'A misty mountaintop village with spectacular views, known for its waterfall and serene highland environment.', 'fallback' => ''],
+                    ['region' => 'Volta Region', 'image' => '/assets/images/tourism/wli-falls.jpg', 'title' => 'Wli Waterfalls', 'desc' => 'West Africa\'s highest waterfall, a stunning natural wonder hidden in a lush forest accessible by a scenic hike.', 'fallback' => '/assets/images/tourism/afadjato.jpg'],
+                    ['region' => 'Volta Region', 'image' => '/assets/images/tourism/monkey-sanctuary.jpg', 'title' => 'Tafi Atome Monkey Sanctuary', 'desc' => 'A community-managed wildlife sanctuary where sacred Mona monkeys roam freely among villagers.', 'fallback' => '/assets/images/tourism/museum.jpg'],
+                    ['region' => 'Volta Region', 'image' => '/assets/images/tourism/crocodile-pond.jpg', 'title' => 'Akatekyi Crocodile Pond', 'desc' => 'A sacred crocodile pond where these revered creatures live in harmony with the local community.', 'fallback' => '/assets/images/tourism/hans-cottage.jpg'],
+                    ['region' => 'Volta Region', 'image' => '/assets/images/tourism/umbrella-rock.webp', 'title' => 'Umbrella Rock', 'desc' => 'A striking rock formation in the Volta Region offering panoramic views of the surrounding highlands.', 'fallback' => ''],
+                    ['region' => 'Volta Region', 'image' => '/assets/images/tourism/stilt-village.jpg', 'title' => 'Nzulezu Stilt Village', 'desc' => 'A traditional village built entirely on Lake Tadane, accessible only by canoe — a truly unique experience.', 'fallback' => '/assets/images/tourism/ada-foah.jpg'],
+                ],
             ],
         ],
     ],
@@ -2015,55 +1599,83 @@ BNSBLOCK,
                 'fleet.eyebrow'  => ['label' => 'Section label',    'type' => 'text', 'default' => 'Our Fleet'],
                 'fleet.heading'  => ['label' => 'Section heading',  'type' => 'text', 'default' => 'Choose Your Ride'],
                 'fleet.subtitle' => ['label' => 'Section subtitle', 'type' => 'text', 'default' => 'Every vehicle in our fleet is regularly inspected, cleaned, and ready for the road — whether it\'s a city run or a cross-country trip.'],
-                'car.1.image' => ['label' => 'Vehicle 1 — photo', 'type' => 'image', 'hint' => 'Seat/AC/fuel chips below each car stay fixed — they are part of the card design.', 'default' => '/assets/images/cars/chevrolet-cruze.jpg'],
-                'car.1.badge' => ['label' => 'Vehicle 1 — badge', 'type' => 'text',  'default' => 'Saloon'],
-                'car.1.name'  => ['label' => 'Vehicle 1 — name',  'type' => 'text',  'default' => 'Chevrolet Cruze'],
-                'car.1.type'  => ['label' => 'Vehicle 1 — type',  'type' => 'text',  'default' => 'Executive Saloon'],
-                'car.1.price' => ['label' => 'Vehicle 1 — price', 'type' => 'text',  'default' => 'Contact Us'],
-                'car.2.image' => ['label' => 'Vehicle 2 — photo', 'type' => 'image', 'default' => '/assets/images/cars/honda-crv.jpg'],
-                'car.2.badge' => ['label' => 'Vehicle 2 — badge', 'type' => 'text',  'default' => 'SUV'],
-                'car.2.name'  => ['label' => 'Vehicle 2 — name',  'type' => 'text',  'default' => 'Honda CR-V'],
-                'car.2.type'  => ['label' => 'Vehicle 2 — type',  'type' => 'text',  'default' => 'Compact SUV'],
-                'car.2.price' => ['label' => 'Vehicle 2 — price', 'type' => 'text',  'default' => 'Contact Us'],
-                'car.3.image' => ['label' => 'Vehicle 3 — photo', 'type' => 'image', 'default' => '/assets/images/cars/chevrolet-equinox.webp'],
-                'car.3.badge' => ['label' => 'Vehicle 3 — badge', 'type' => 'text',  'default' => 'SUV'],
-                'car.3.name'  => ['label' => 'Vehicle 3 — name',  'type' => 'text',  'default' => 'Chevrolet Equinox'],
-                'car.3.type'  => ['label' => 'Vehicle 3 — type',  'type' => 'text',  'default' => 'Mid-Size SUV'],
-                'car.3.price' => ['label' => 'Vehicle 3 — price', 'type' => 'text',  'default' => 'Contact Us'],
-                'car.4.image' => ['label' => 'Vehicle 4 — photo', 'type' => 'image', 'default' => '/assets/images/cars/hyundai-accent.avif'],
-                'car.4.badge' => ['label' => 'Vehicle 4 — badge', 'type' => 'text',  'default' => 'Economy'],
-                'car.4.name'  => ['label' => 'Vehicle 4 — name',  'type' => 'text',  'default' => 'Hyundai Accent'],
-                'car.4.type'  => ['label' => 'Vehicle 4 — type',  'type' => 'text',  'default' => 'Economy Sedan'],
-                'car.4.price' => ['label' => 'Vehicle 4 — price', 'type' => 'text',  'default' => 'Contact Us'],
+                // Vehicles are a repeater — see 'repeaters' below.
+                'fleet.price_suffix' => ['label' => 'Price suffix', 'type' => 'text', 'default' => '/ for rate'],
+                'fleet.button'       => ['label' => 'Card button label', 'type' => 'text', 'default' => 'Book Now'],
             ],
             'Benefits strip' => [
-                'benefit.1.title' => ['label' => 'Benefit 1 — title', 'type' => 'text', 'default' => 'Well-Maintained'],
-                'benefit.1.text'  => ['label' => 'Benefit 1 — text',  'type' => 'text', 'default' => 'Every vehicle undergoes routine checks before each rental.'],
-                'benefit.2.title' => ['label' => 'Benefit 2 — title', 'type' => 'text', 'default' => 'Flexible Packages'],
-                'benefit.2.text'  => ['label' => 'Benefit 2 — text',  'type' => 'text', 'default' => 'Daily, weekly, and monthly rental options to fit any schedule.'],
-                'benefit.3.title' => ['label' => 'Benefit 3 — title', 'type' => 'text', 'default' => 'Pickup or Delivery'],
-                'benefit.3.text'  => ['label' => 'Benefit 3 — text',  'type' => 'text', 'default' => 'Collect from our office or we deliver directly to you.'],
-                'benefit.4.title' => ['label' => 'Benefit 4 — title', 'type' => 'text', 'default' => '24/7 Support'],
-                'benefit.4.text'  => ['label' => 'Benefit 4 — text',  'type' => 'text', 'default' => 'Round-the-clock assistance and roadside support on every trip.'],
+                // Benefits are a repeater — see 'repeaters' below.
             ],
             'How it works' => [
                 'how.eyebrow' => ['label' => 'Section label',   'type' => 'text', 'default' => 'How It Works'],
                 'how.heading' => ['label' => 'Section heading', 'type' => 'text', 'default' => 'Easy Booking, Smooth Ride'],
                 'how.text'    => ['label' => 'Paragraph',       'type' => 'text', 'default' => 'Whether you\'re a business traveler, tourist, or a local needing a reliable car, our process is simple and stress-free. No hidden fees, no surprises.'],
-                'step.1.title' => ['label' => 'Step 1 — title', 'type' => 'text', 'default' => 'Select Your Vehicle'],
-                'step.1.text'  => ['label' => 'Step 1 — text',  'type' => 'text', 'default' => 'Browse our fleet above and pick the car that suits your trip — size, style, or budget.'],
-                'step.2.title' => ['label' => 'Step 2 — title', 'type' => 'text', 'default' => 'Send a Booking Request'],
-                'step.2.text'  => ['label' => 'Step 2 — text',  'type' => 'text', 'default' => 'Fill out the form with your preferred vehicle, travel dates, and pickup location.'],
-                'step.3.title' => ['label' => 'Step 3 — title', 'type' => 'text', 'default' => 'Receive Confirmation'],
-                'step.3.text'  => ['label' => 'Step 3 — text',  'type' => 'text', 'default' => 'Our team will confirm availability and pricing within a few hours.'],
-                'step.4.title' => ['label' => 'Step 4 — title', 'type' => 'text', 'default' => 'Drive with Confidence'],
-                'step.4.text'  => ['label' => 'Step 4 — text',  'type' => 'text', 'default' => 'Enjoy your journey backed by 24/7 roadside assistance and full customer support.'],
+                // Steps are a repeater — see 'repeaters' below.
                 'note.title' => ['label' => 'Note box — title', 'type' => 'text', 'default' => 'Driver Included'],
                 'note.text'  => ['label' => 'Note box — text',  'type' => 'text', 'default' => 'All our rentals come with an experienced, professional driver familiar with routes across Accra, Takoradi, and beyond.'],
             ],
             'Booking form' => [
                 'form.heading'  => ['label' => 'Form heading',  'type' => 'text', 'default' => 'Book a Vehicle'],
                 'form.subtitle' => ['label' => 'Form subtitle', 'type' => 'text', 'default' => 'We\'ll confirm your booking within a few hours'],
+            ],
+        ],
+        'repeaters' => [
+            'fleet' => [
+                'label'      => 'Vehicles in the fleet',
+                'group'      => 'Fleet',
+                'item_label' => 'Vehicle',
+                'key_field'  => 'name',
+                'max'        => 40,
+                'fields'     => [
+                    'image'        => ['label' => 'Photo', 'type' => 'image'],
+                    'name'         => ['label' => 'Name',  'type' => 'text'],
+                    'type'         => ['label' => 'Category', 'type' => 'text', 'hint' => 'Small line under the name, e.g. "Executive Saloon".'],
+                    'badge'        => ['label' => 'Corner badge', 'type' => 'text'],
+                    'badge_colour' => ['label' => 'Badge colour', 'type' => 'text', 'hint' => 'Optional CSS colour, e.g. <code>#0a5c36</code>. Leave blank for the default teal.'],
+                    'price'        => ['label' => 'Price', 'type' => 'text'],
+                    'specs'        => ['label' => 'Spec chips', 'type' => 'lines', 'hint' => 'One per line. Write <code>icon | label</code> to choose the icon, e.g. <code>fas fa-snowflake | AC</code>.'],
+                ],
+                'defaults' => [
+                    ['image' => '/assets/images/cars/chevrolet-cruze.jpg',    'name' => 'Chevrolet Cruze',   'type' => 'Executive Saloon', 'badge' => 'Saloon',  'badge_colour' => '', 'price' => 'Contact Us', 'specs' => "fas fa-user-friends | 5 Seats\nfas fa-snowflake | AC\nfas fa-gas-pump | Petrol"],
+                    ['image' => '/assets/images/cars/honda-crv.jpg',          'name' => 'Honda CR-V',        'type' => 'Compact SUV',      'badge' => 'SUV',     'badge_colour' => '', 'price' => 'Contact Us', 'specs' => "fas fa-user-friends | 5 Seats\nfas fa-snowflake | AC\nfas fa-road | AWD"],
+                    ['image' => '/assets/images/cars/chevrolet-equinox.webp', 'name' => 'Chevrolet Equinox', 'type' => 'Mid-Size SUV',     'badge' => 'SUV',     'badge_colour' => '', 'price' => 'Contact Us', 'specs' => "fas fa-user-friends | 5 Seats\nfas fa-snowflake | AC\nfas fa-suitcase | Spacious"],
+                    ['image' => '/assets/images/cars/hyundai-accent.avif',    'name' => 'Hyundai Accent',    'type' => 'Economy Sedan',    'badge' => 'Economy', 'badge_colour' => '#0a5c36', 'price' => 'Contact Us', 'specs' => "fas fa-user-friends | 5 Seats\nfas fa-snowflake | AC\nfas fa-leaf | Fuel Efficient"],
+                ],
+            ],
+            'benefit' => [
+                'label'      => 'Benefits',
+                'group'      => 'Benefits strip',
+                'item_label' => 'Benefit',
+                'key_field'  => 'title',
+                'max'        => 12,
+                'fields'     => [
+                    'icon'  => ['label' => 'Icon', 'type' => 'text', 'hint' => 'Font Awesome class, e.g. <code>fas fa-tools</code>.'],
+                    'title' => ['label' => 'Title', 'type' => 'text'],
+                    'text'  => ['label' => 'Text',  'type' => 'text'],
+                ],
+                'defaults' => [
+                    ['icon' => 'fas fa-tools',           'title' => 'Well-Maintained',    'text' => 'Every vehicle undergoes routine checks before each rental.'],
+                    ['icon' => 'fas fa-calendar-alt',    'title' => 'Flexible Packages',  'text' => 'Daily, weekly, and monthly rental options to fit any schedule.'],
+                    ['icon' => 'fas fa-map-marker-alt',  'title' => 'Pickup or Delivery', 'text' => 'Collect from our office or we deliver directly to you.'],
+                    ['icon' => 'fas fa-headset',         'title' => '24/7 Support',       'text' => 'Round-the-clock assistance and roadside support on every trip.'],
+                ],
+            ],
+            'step' => [
+                'label'      => 'Booking steps',
+                'group'      => 'How it works',
+                'item_label' => 'Step',
+                'key_field'  => 'title',
+                'max'        => 12,
+                'fields'     => [
+                    'title' => ['label' => 'Title', 'type' => 'text'],
+                    'text'  => ['label' => 'Text',  'type' => 'text'],
+                ],
+                'defaults' => [
+                    ['title' => 'Select Your Vehicle',    'text' => 'Browse our fleet above and pick the car that suits your trip — size, style, or budget.'],
+                    ['title' => 'Send a Booking Request', 'text' => 'Fill out the form with your preferred vehicle, travel dates, and pickup location.'],
+                    ['title' => 'Receive Confirmation',   'text' => 'Our team will confirm availability and pricing within a few hours.'],
+                    ['title' => 'Drive with Confidence',  'text' => 'Enjoy your journey backed by 24/7 roadside assistance and full customer support.'],
+                ],
             ],
         ],
     ],
@@ -2091,76 +1703,31 @@ BNSBLOCK,
                 'hiw.eyebrow'  => ['label' => 'Section label',    'type' => 'text', 'default' => 'Simple Process'],
                 'hiw.heading'  => ['label' => 'Section heading',  'type' => 'text', 'default' => 'How It Works'],
                 'hiw.subtitle' => ['label' => 'Section subtitle', 'type' => 'text', 'default' => 'From your order to your driveway — we handle everything in between.'],
-                'hiw.1.title' => ['label' => 'Step 1 — title', 'type' => 'text', 'default' => 'Submit Your Order'],
-                'hiw.1.text'  => ['label' => 'Step 1 — text',  'type' => 'text', 'default' => 'Fill in the order form with the car make, model, year, colour, and any special requirements.'],
-                'hiw.2.title' => ['label' => 'Step 2 — title', 'type' => 'text', 'default' => 'We Source the Car'],
-                'hiw.2.text'  => ['label' => 'Step 2 — text',  'type' => 'text', 'default' => 'Our team searches local and international markets to find the best match for your specifications and budget.'],
-                'hiw.3.title' => ['label' => 'Step 3 — title', 'type' => 'text', 'default' => 'Get a Quote'],
-                'hiw.3.text'  => ['label' => 'Step 3 — text',  'type' => 'text', 'default' => 'We send you a transparent, all-inclusive quote covering the vehicle price, shipping, and duties — no surprises.'],
-                'hiw.4.title' => ['label' => 'Step 4 — title', 'type' => 'text', 'default' => 'Delivery to You'],
-                'hiw.4.text'  => ['label' => 'Step 4 — text',  'type' => 'text', 'default' => 'Once you confirm and pay, we handle import clearance and deliver the car directly to your location in Ghana.'],
+                // Process steps are a repeater — see 'repeaters' below.
             ],
             'Brands' => [
                 'brands.eyebrow'  => ['label' => 'Section label',    'type' => 'text', 'default' => 'Brands'],
                 'brands.heading'  => ['label' => 'Section heading',  'type' => 'text', 'default' => 'Any Type of Vehicle, Any Brand'],
                 'brands.subtitle' => ['label' => 'Section subtitle', 'type' => 'text', 'default' => 'From luxury saloons and family SUVs to heavy-duty pickups, commercial vans, hatchbacks, and electric vehicles—we can source absolutely any type of vehicle from any manufacturer globally.'],
-                'brand.1' => ['label' => 'Brand 1', 'type' => 'text', 'hint' => 'Clear a name to remove that pill.', 'default' => 'Toyota'],
-                'brand.2' => ['label' => 'Brand 2', 'type' => 'text', 'default' => 'Honda'],
-                'brand.3' => ['label' => 'Brand 3', 'type' => 'text', 'default' => 'Hyundai'],
-                'brand.4' => ['label' => 'Brand 4', 'type' => 'text', 'default' => 'Mercedes'],
-                'brand.5' => ['label' => 'Brand 5', 'type' => 'text', 'default' => 'BMW'],
-                'brand.6' => ['label' => 'Brand 6', 'type' => 'text', 'default' => 'Ford'],
-                'brand.7' => ['label' => 'Brand 7', 'type' => 'text', 'default' => 'Chevrolet'],
-                'brand.8' => ['label' => 'Brand 8', 'type' => 'text', 'default' => 'Nissan'],
-                'brand.9' => ['label' => 'Brand 9', 'type' => 'text', 'default' => 'Lexus'],
-                'brand.10' => ['label' => 'Brand 10', 'type' => 'text', 'default' => 'Kia'],
-                'brand.11' => ['label' => 'Brand 11', 'type' => 'text', 'default' => 'Volkswagen'],
-                'brand.12' => ['label' => 'Brand 12', 'type' => 'text', 'default' => 'Other…'],
+                'brands' => ['label' => 'Brand pills', 'type' => 'lines', 'hint' => 'One brand per line.', 'default' => 'Toyota
+Honda
+Hyundai
+Mercedes
+BMW
+Ford
+Chevrolet
+Nissan
+Lexus
+Kia
+Volkswagen
+Other…'],
             ],
             'Vehicle showcase' => [
                 'showcase.eyebrow'  => ['label' => 'Section label',    'type' => 'text', 'default' => 'Available Types'],
                 'showcase.heading'  => ['label' => 'Section heading',  'type' => 'text', 'default' => 'Any Type of Car Sourced'],
                 'showcase.subtitle' => ['label' => 'Section subtitle', 'type' => 'text', 'default' => 'Saloons, hatchbacks, compact crossovers, full-size SUVs, pickups, electric cars, or commercial vans—we cover every category.'],
-                'show.1.image' => ['label' => 'Vehicle 1 — photo', 'type' => 'image', 'default' => '/assets/images/cars/bmw-5-series.jpg'],
-                'show.1.name'  => ['label' => 'Vehicle 1 — name',  'type' => 'text', 'hint' => 'Clear the name to remove this card.', 'default' => 'BMW 5 Series'],
-                'show.1.type'  => ['label' => 'Vehicle 1 — badge', 'type' => 'text', 'default' => 'Executive Saloon'],
-                'show.1.desc'  => ['label' => 'Vehicle 1 — text',  'type' => 'text', 'default' => 'Comfort, performance and prestige in one elegant package.'],
-                'show.2.image' => ['label' => 'Vehicle 2 — photo', 'type' => 'image', 'default' => '/assets/images/cars/toyota-land-cruiser.jpg'],
-                'show.2.name'  => ['label' => 'Vehicle 2 — name',  'type' => 'text', 'default' => 'Toyota Land Cruiser'],
-                'show.2.type'  => ['label' => 'Vehicle 2 — badge', 'type' => 'text', 'default' => 'Full-Size SUV'],
-                'show.2.desc'  => ['label' => 'Vehicle 2 — text',  'type' => 'text', 'default' => 'The ultimate off-road SUV with legendary reliability.'],
-                'show.3.image' => ['label' => 'Vehicle 3 — photo', 'type' => 'image', 'default' => '/assets/images/cars/mercedes-gle.jpg'],
-                'show.3.name'  => ['label' => 'Vehicle 3 — name',  'type' => 'text', 'default' => 'Mercedes GLE'],
-                'show.3.type'  => ['label' => 'Vehicle 3 — badge', 'type' => 'text', 'default' => 'Luxury SUV'],
-                'show.3.desc'  => ['label' => 'Vehicle 3 — text',  'type' => 'text', 'default' => 'Unmatched refinement and cutting-edge tech for every journey.'],
-                'show.4.image' => ['label' => 'Vehicle 4 — photo', 'type' => 'image', 'default' => '/assets/images/cars/lexus-lx.jpg'],
-                'show.4.name'  => ['label' => 'Vehicle 4 — name',  'type' => 'text', 'default' => 'Lexus LX'],
-                'show.4.type'  => ['label' => 'Vehicle 4 — badge', 'type' => 'text', 'default' => 'Premium SUV'],
-                'show.4.desc'  => ['label' => 'Vehicle 4 — text',  'type' => 'text', 'default' => 'Top-tier luxury with exceptional off-road capability.'],
-                'show.5.image' => ['label' => 'Vehicle 5 — photo', 'type' => 'image', 'default' => '/assets/images/cars/hyundai-tucson.jpg'],
-                'show.5.name'  => ['label' => 'Vehicle 5 — name',  'type' => 'text', 'default' => 'Hyundai Tucson'],
-                'show.5.type'  => ['label' => 'Vehicle 5 — badge', 'type' => 'text', 'default' => 'Compact SUV'],
-                'show.5.desc'  => ['label' => 'Vehicle 5 — text',  'type' => 'text', 'default' => 'Stylish, fuel-efficient and perfect for city and highway.'],
-                'show.6.image' => ['label' => 'Vehicle 6 — photo', 'type' => 'image', 'default' => '/assets/images/cars/nissan-pathfinder.jpg'],
-                'show.6.name'  => ['label' => 'Vehicle 6 — name',  'type' => 'text', 'default' => 'Nissan Pathfinder'],
-                'show.6.type'  => ['label' => 'Vehicle 6 — badge', 'type' => 'text', 'default' => 'Family SUV'],
-                'show.6.desc'  => ['label' => 'Vehicle 6 — text',  'type' => 'text', 'default' => 'Spacious 7-seater built for family adventures.'],
-                'show.7.image' => ['label' => 'Vehicle 7 — photo', 'type' => 'image', 'default' => '/assets/images/cars/chevrolet-cruze.jpg'],
-                'show.7.name'  => ['label' => 'Vehicle 7 — name',  'type' => 'text', 'default' => 'Chevrolet Cruze'],
-                'show.7.type'  => ['label' => 'Vehicle 7 — badge', 'type' => 'text', 'default' => 'Compact Saloon'],
-                'show.7.desc'  => ['label' => 'Vehicle 7 — text',  'type' => 'text', 'default' => 'Sleek styling with a smooth, economical drive.'],
-                'show.8.image' => ['label' => 'Vehicle 8 — photo', 'type' => 'image', 'default' => '/assets/images/cars/honda-crv.jpg'],
-                'show.8.name'  => ['label' => 'Vehicle 8 — name',  'type' => 'text', 'default' => 'Honda CR-V'],
-                'show.8.type'  => ['label' => 'Vehicle 8 — badge', 'type' => 'text', 'default' => 'Crossover SUV'],
-                'show.8.desc'  => ['label' => 'Vehicle 8 — text',  'type' => 'text', 'default' => 'Dependable, roomy and backed by Honda reliability.'],
-                'show.9.image' => ['label' => 'Vehicle 9 — photo', 'type' => 'image', 'default' => '/assets/images/cars/chevrolet-equinox.webp'],
-                'show.9.name'  => ['label' => 'Vehicle 9 — name',  'type' => 'text', 'default' => 'Chevrolet Equinox'],
-                'show.9.type'  => ['label' => 'Vehicle 9 — badge', 'type' => 'text', 'default' => 'Mid-Size SUV'],
-                'show.9.desc'  => ['label' => 'Vehicle 9 — text',  'type' => 'text', 'default' => 'Versatile everyday SUV with modern comfort features.'],
-                'show.10.image' => ['label' => 'Vehicle 10 — photo', 'type' => 'image', 'default' => '/assets/images/cars/hyundai-accent.avif'],
-                'show.10.name'  => ['label' => 'Vehicle 10 — name',  'type' => 'text', 'default' => 'Hyundai Accent'],
-                'show.10.type'  => ['label' => 'Vehicle 10 — badge', 'type' => 'text', 'default' => 'Economy Saloon'],
-                'show.10.desc'  => ['label' => 'Vehicle 10 — text',  'type' => 'text', 'default' => 'Budget-friendly, fuel-efficient and easy to maintain.'],
+                // The vehicle cards are a repeater — see the 'repeaters' key below,
+                // which lets an admin add and remove cards rather than filling fixed slots.
                 'showcase.button' => ['label' => 'Card button label', 'type' => 'text', 'default' => 'Order This Type'],
                 'showcase.note'   => ['label' => 'Closing note', 'type' => 'rich', 'default' => 'Don\'t see what you need? <a href="#order-form">Submit a custom order</a> and we\'ll source it for you.'],
             ],
@@ -2168,6 +1735,51 @@ BNSBLOCK,
                 'order.eyebrow' => ['label' => 'Section label',   'type' => 'text', 'default' => 'Place Your Order'],
                 'order.heading' => ['label' => 'Section heading', 'type' => 'rich', 'default' => 'Tell Us Exactly<br>What You Want'],
                 'order.text'    => ['label' => 'Paragraph',       'type' => 'text', 'default' => 'Whether it\'s a brand-new saloon, a rugged 4×4, a commercial minibus, or a luxury executive car — we\'ll find it for you. Fill in as much detail as possible so we can give you the most accurate quote.'],
+            ],
+        ],
+        'repeaters' => [
+            'show' => [
+                'label'      => 'Vehicle cards',
+                'group'      => 'Vehicle showcase',
+                'item_label' => 'Vehicle',
+                'key_field'  => 'name',
+                'max'        => 40,
+                'fields'     => [
+                    'image' => ['label' => 'Photo', 'type' => 'image'],
+                    'name'  => ['label' => 'Name',  'type' => 'text'],
+                    'type'  => ['label' => 'Badge', 'type' => 'text', 'hint' => 'The small label over the photo, e.g. "Luxury SUV".'],
+                    'desc'  => ['label' => 'Description', 'type' => 'text'],
+                ],
+                'defaults' => [
+                    ['image' => '/assets/images/cars/bmw-5-series.jpg',        'name' => 'BMW 5 Series',        'type' => 'Executive Saloon', 'desc' => 'Comfort, performance and prestige in one elegant package.'],
+                    ['image' => '/assets/images/cars/toyota-land-cruiser.jpg', 'name' => 'Toyota Land Cruiser', 'type' => 'Full-Size SUV',    'desc' => 'The ultimate off-road SUV with legendary reliability.'],
+                    ['image' => '/assets/images/cars/mercedes-gle.jpg',        'name' => 'Mercedes GLE',        'type' => 'Luxury SUV',       'desc' => 'Unmatched refinement and cutting-edge tech for every journey.'],
+                    ['image' => '/assets/images/cars/lexus-lx.jpg',            'name' => 'Lexus LX',            'type' => 'Premium SUV',      'desc' => 'Top-tier luxury with exceptional off-road capability.'],
+                    ['image' => '/assets/images/cars/hyundai-tucson.jpg',      'name' => 'Hyundai Tucson',      'type' => 'Compact SUV',      'desc' => 'Stylish, fuel-efficient and perfect for city and highway.'],
+                    ['image' => '/assets/images/cars/nissan-pathfinder.jpg',   'name' => 'Nissan Pathfinder',   'type' => 'Family SUV',       'desc' => 'Spacious 7-seater built for family adventures.'],
+                    ['image' => '/assets/images/cars/chevrolet-cruze.jpg',     'name' => 'Chevrolet Cruze',     'type' => 'Compact Saloon',   'desc' => 'Sleek styling with a smooth, economical drive.'],
+                    ['image' => '/assets/images/cars/honda-crv.jpg',           'name' => 'Honda CR-V',          'type' => 'Crossover SUV',    'desc' => 'Dependable, roomy and backed by Honda reliability.'],
+                    ['image' => '/assets/images/cars/chevrolet-equinox.webp',  'name' => 'Chevrolet Equinox',   'type' => 'Mid-Size SUV',     'desc' => 'Versatile everyday SUV with modern comfort features.'],
+                    ['image' => '/assets/images/cars/hyundai-accent.avif',     'name' => 'Hyundai Accent',      'type' => 'Economy Saloon',   'desc' => 'Budget-friendly, fuel-efficient and easy to maintain.'],
+                ],
+            ],
+            'hiw' => [
+                'label'      => 'Process steps',
+                'group'      => 'How it works',
+                'item_label' => 'Step',
+                'key_field'  => 'title',
+                'max'        => 12,
+                'fields'     => [
+                    'title' => ['label' => 'Title', 'type' => 'text'],
+                    'text' => ['label' => 'Text', 'type' => 'text'],
+                    'icon' => ['label' => 'Icon', 'type' => 'text', 'hint' => 'Font Awesome class.'],
+                ],
+                'defaults' => [
+                    ['title' => 'Submit Your Order', 'text' => 'Fill in the order form with the car make, model, year, colour, and any special requirements.', 'icon' => 'fas fa-clipboard-list'],
+                    ['title' => 'We Source the Car', 'text' => 'Our team searches local and international markets to find the best match for your specifications and budget.', 'icon' => 'fas fa-search'],
+                    ['title' => 'Get a Quote', 'text' => 'We send you a transparent, all-inclusive quote covering the vehicle price, shipping, and duties — no surprises.', 'icon' => 'fas fa-file-invoice-dollar'],
+                    ['title' => 'Delivery to You', 'text' => 'Once you confirm and pay, we handle import clearance and deliver the car directly to your location in Ghana.', 'icon' => 'fas fa-truck'],
+                ],
             ],
         ],
     ],

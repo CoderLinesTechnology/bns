@@ -61,7 +61,7 @@ include __DIR__ . '/includes/public_header.php';
             <i class="fas fa-gem" style="color:var(--teal);"></i> <?= block('about', 'values.heading') ?>
           </h3>
           <ul style="color:rgba(255,255,255,.75);list-style:none;display:flex;flex-direction:column;gap:.6rem;">
-            <?php foreach([block('about','values.1'), block('about','values.2'), block('about','values.3'), block('about','values.4')] as $v): ?>
+            <?php foreach(block_lines('about', 'values.list') as $v): ?>
             <li style="display:flex;align-items:center;gap:.6rem;"><i class="fas fa-check-circle" style="color:var(--teal);flex-shrink:0;"></i> <?= $v ?></li>
             <?php endforeach; ?>
           </ul>
@@ -81,18 +81,11 @@ include __DIR__ . '/includes/public_header.php';
     </div>
     <div style="display:flex; flex-wrap:wrap; gap:1.75rem; justify-content:center; max-width:960px; margin:0 auto;">
       <?php
-      // Photo, name, role and bio come from the Pages editor; the icon stays a design choice.
-      $team_icons = ['fas fa-user-tie', 'fas fa-compass', 'fas fa-headset', 'fas fa-users', 'fas fa-briefcase'];
+      // Team members come from Admin → Pages → About Us, where they can be added
+      // and removed. Members with a blank name are skipped.
       $team = [];
-      foreach ($team_icons as $ti => $ticon) {
-          $n = $ti + 1;
-          $team[] = [
-              block('about', "team.$n.photo"),
-              block('about', "team.$n.name"),
-              block('about', "team.$n.role"),
-              $ticon,
-              block('about', "team.$n.bio"),
-          ];
+      foreach (repeater_items('about', 'team') as $tm) {
+          $team[] = [$tm['photo'], $tm['name'], $tm['role'], $tm['icon'] ?: 'fas fa-user-tie', $tm['bio']];
       }
       foreach ($team as $i => [$src, $name, $role, $icon, $bio]):
       ?>

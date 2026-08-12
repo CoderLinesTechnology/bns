@@ -80,6 +80,77 @@ function block_has(string $page, string $key): bool {
     return trim(block_raw($page, $key)) !== '';
 }
 
+/* ---------------------------------------------------------------- repeaters
+ *
+ * A repeater is a list the admin can grow and shrink — vehicle cards, packages,
+ * team members. It is stored in the same page_blocks table as ordinary blocks,
+ * using the keys "<name>.<index>.<field>" plus one "<name>.__count" row that
+ * records how many items exist.
+ *
+ * With no __count row the shipped defaults are used, so a repeater behaves
+ * exactly like the rest of the block system until somebody edits it.
+ */
+
+/** Repeater definition from the registry, or [] if there is no such repeater. */
+function repeater_def(string $page, string $name): array {
+    return block_registry()[$page]['repeaters'][$name] ?? [];
+}
+
+/** How many items the page should render. */
+function repeater_count(string $page, string $name): int {
+    $def = repeater_def($page, $name);
+    if (!$def) return 0;
+
+    $override = block_overrides()[$page . '|' . $name . '.__count'] ?? null;
+    if ($override !== null && $override !== '') {
+        return max(0, min((int)$override, (int)($def['max'] ?? 50)));
+    }
+    return count($def['defaults'] ?? []);
+}
+
+/** Raw value of one field of one item (1-based index). */
+function repeater_raw(string $page, string $name, int $i, string $field): string {
+    $def      = repeater_def($page, $name);
+    $override = block_overrides()[$page . '|' . "$name.$i.$field"] ?? null;
+    if ($override !== null) return $override;
+    return (string)($def['defaults'][$i - 1][$field] ?? '');
+}
+
+/** Output-ready value of one field of one item. */
+function repeater_value(string $page, string $name, int $i, string $field): string {
+    $val  = repeater_raw($page, $name, $i, $field);
+    $type = repeater_def($page, $name)['fields'][$field]['type'] ?? 'text';
+    return $type === 'rich' ? $val : htmlspecialchars($val, ENT_QUOTES, 'UTF-8');
+}
+
+/**
+ * Every item as an array of output-ready values, keyed by field name.
+ *
+ * Items whose "key_field" is blank are skipped, so an admin can empty a card
+ * to hide it without deleting the row.
+ */
+function repeater_items(string $page, string $name): array {
+    $def = repeater_def($page, $name);
+    if (!$def) return [];
+
+    $key_field = $def['key_field'] ?? null;
+    $fields    = array_keys($def['fields']);
+    $items     = [];
+
+    for ($i = 1, $n = repeater_count($page, $name); $i <= $n; $i++) {
+        if ($key_field !== null && trim(repeater_raw($page, $name, $i, $key_field)) === '') continue;
+        $item = ['_index' => $i];
+        foreach ($fields as $f) {
+            // "lines" fields come back as an array of bullets, everything else as a string.
+            $item[$f] = ($def['fields'][$f]['type'] ?? 'text') === 'lines'
+                ? repeater_lines($page, $name, $i, $f)
+                : repeater_value($page, $name, $i, $f);
+        }
+        $items[] = $item;
+    }
+    return $items;
+}
+
 /**
  * Sanitise HTML coming out of the rich text editor.
  *
@@ -201,6 +272,41 @@ function sanitize_block_value(string $type, string $value): string {
     return match ($type) {
         'rich'  => sanitize_rich_html($value),
         'image' => sanitize_block_image($value),
+        'lines' => sanitize_block_lines($value),
         default => trim(strip_tags($value)),
     };
+}
+
+/**
+ * A "lines" value is a bullet list edited as one item per line. Stored as plain
+ * newline-separated text so it stays readable in the database and needs no
+ * escaping dance on the way in.
+ */
+function sanitize_block_lines(string $value): string {
+    $out = [];
+    foreach (preg_split('/\R/', $value) as $line) {
+        $line = trim(strip_tags($line));
+        if ($line !== '') $out[] = $line;
+    }
+    return implode("\n", $out);
+}
+
+/** Split a stored "lines" value into escaped, ready-to-echo strings. */
+function split_lines(string $raw): array {
+    $out = [];
+    foreach (preg_split('/\R/', $raw) as $line) {
+        $line = trim($line);
+        if ($line !== '') $out[] = htmlspecialchars($line, ENT_QUOTES, 'UTF-8');
+    }
+    return $out;
+}
+
+/** A "lines" block as an array of escaped strings. */
+function block_lines(string $page, string $key): array {
+    return split_lines(block_raw($page, $key));
+}
+
+/** A "lines" field of a repeater item as an array of escaped strings. */
+function repeater_lines(string $page, string $name, int $i, string $field): array {
+    return split_lines(repeater_raw($page, $name, $i, $field));
 }

@@ -420,89 +420,43 @@ include __DIR__ . '/includes/public_header.php';
     </div>
 
     <div class="fleet-grid">
-      <!-- Chevrolet Cruze -->
-      <div class="fleet-card animate-on-scroll">
+      <?php
+      // Vehicles come from Admin → Pages → Car Rentals, where they can be added
+      // and removed. Blank names are skipped.
+      $fleet = repeater_items('car-rentals', 'fleet');
+      foreach ($fleet as $fi => $car):
+      ?>
+      <div class="fleet-card animate-on-scroll<?= $fi ? ' delay-' . min($fi, 3) : '' ?>">
         <div class="fleet-card-img">
-          <img src="<?= block('car-rentals', 'car.1.image') ?>" alt="Chevrolet Cruze" loading="lazy">
-          <span class="fleet-card-badge"><?= block('car-rentals', 'car.1.badge') ?></span>
+          <?php if ($car['image']): ?>
+          <img src="<?= $car['image'] ?>" alt="<?= $car['name'] ?>" loading="lazy">
+          <?php endif; ?>
+          <?php if ($car['badge']): ?>
+          <span class="fleet-card-badge"<?= $car['badge_colour'] ? ' style="background:' . $car['badge_colour'] . ';"' : '' ?>><?= $car['badge'] ?></span>
+          <?php endif; ?>
         </div>
         <div class="fleet-card-body">
-          <div class="fleet-card-name"><?= block('car-rentals', 'car.1.name') ?></div>
-          <div class="fleet-card-type"><?= block('car-rentals', 'car.1.type') ?></div>
+          <div class="fleet-card-name"><?= $car['name'] ?></div>
+          <div class="fleet-card-type"><?= $car['type'] ?></div>
           <div class="fleet-card-specs">
-            <div class="fleet-spec"><i class="fas fa-user-friends"></i> 5 Seats</div>
-            <div class="fleet-spec"><i class="fas fa-snowflake"></i> AC</div>
-            <div class="fleet-spec"><i class="fas fa-gas-pump"></i> Petrol</div>
+            <?php
+            // Each spec line may be written as "icon | label"; a bare label gets
+            // a sensible default icon.
+            foreach ($car['specs'] as $spec):
+                $parts = array_map('trim', explode('|', $spec, 2));
+                $sicon = count($parts) === 2 ? $parts[0] : 'fas fa-circle-check';
+                $stext = count($parts) === 2 ? $parts[1] : $parts[0];
+            ?>
+            <div class="fleet-spec"><i class="<?= $sicon ?>"></i> <?= $stext ?></div>
+            <?php endforeach; ?>
           </div>
           <div class="fleet-card-footer">
-            <div class="fleet-price"><?= block('car-rentals', 'car.1.price') ?> <span>/ for rate</span></div>
-            <a href="#book-car" class="btn-fleet"><i class="fas fa-arrow-right"></i> Book Now</a>
+            <div class="fleet-price"><?= $car['price'] ?> <span><?= block('car-rentals', 'fleet.price_suffix') ?></span></div>
+            <a href="#book-car" class="btn-fleet"><i class="fas fa-arrow-right"></i> <?= block('car-rentals', 'fleet.button') ?></a>
           </div>
         </div>
       </div>
-
-      <!-- Honda CRV -->
-      <div class="fleet-card animate-on-scroll delay-1">
-        <div class="fleet-card-img">
-          <img src="<?= block('car-rentals', 'car.2.image') ?>" alt="Honda CRV" loading="lazy">
-          <span class="fleet-card-badge"><?= block('car-rentals', 'car.2.badge') ?></span>
-        </div>
-        <div class="fleet-card-body">
-          <div class="fleet-card-name"><?= block('car-rentals', 'car.2.name') ?></div>
-          <div class="fleet-card-type"><?= block('car-rentals', 'car.2.type') ?></div>
-          <div class="fleet-card-specs">
-            <div class="fleet-spec"><i class="fas fa-user-friends"></i> 5 Seats</div>
-            <div class="fleet-spec"><i class="fas fa-snowflake"></i> AC</div>
-            <div class="fleet-spec"><i class="fas fa-road"></i> AWD</div>
-          </div>
-          <div class="fleet-card-footer">
-            <div class="fleet-price"><?= block('car-rentals', 'car.2.price') ?> <span>/ for rate</span></div>
-            <a href="#book-car" class="btn-fleet"><i class="fas fa-arrow-right"></i> Book Now</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Chevrolet Equinox -->
-      <div class="fleet-card animate-on-scroll delay-2">
-        <div class="fleet-card-img">
-          <img src="<?= block('car-rentals', 'car.3.image') ?>" alt="Chevrolet Equinox" loading="lazy">
-          <span class="fleet-card-badge"><?= block('car-rentals', 'car.3.badge') ?></span>
-        </div>
-        <div class="fleet-card-body">
-          <div class="fleet-card-name"><?= block('car-rentals', 'car.3.name') ?></div>
-          <div class="fleet-card-type"><?= block('car-rentals', 'car.3.type') ?></div>
-          <div class="fleet-card-specs">
-            <div class="fleet-spec"><i class="fas fa-user-friends"></i> 5 Seats</div>
-            <div class="fleet-spec"><i class="fas fa-snowflake"></i> AC</div>
-            <div class="fleet-spec"><i class="fas fa-suitcase"></i> Spacious</div>
-          </div>
-          <div class="fleet-card-footer">
-            <div class="fleet-price"><?= block('car-rentals', 'car.3.price') ?> <span>/ for rate</span></div>
-            <a href="#book-car" class="btn-fleet"><i class="fas fa-arrow-right"></i> Book Now</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Hyundai Accent -->
-      <div class="fleet-card animate-on-scroll delay-3">
-        <div class="fleet-card-img">
-          <img src="<?= block('car-rentals', 'car.4.image') ?>" alt="Hyundai Accent" loading="lazy">
-          <span class="fleet-card-badge" style="background:#0a5c36;"><?= block('car-rentals', 'car.4.badge') ?></span>
-        </div>
-        <div class="fleet-card-body">
-          <div class="fleet-card-name"><?= block('car-rentals', 'car.4.name') ?></div>
-          <div class="fleet-card-type"><?= block('car-rentals', 'car.4.type') ?></div>
-          <div class="fleet-card-specs">
-            <div class="fleet-spec"><i class="fas fa-user-friends"></i> 5 Seats</div>
-            <div class="fleet-spec"><i class="fas fa-snowflake"></i> AC</div>
-            <div class="fleet-spec"><i class="fas fa-leaf"></i> Fuel Efficient</div>
-          </div>
-          <div class="fleet-card-footer">
-            <div class="fleet-price"><?= block('car-rentals', 'car.4.price') ?> <span>/ for rate</span></div>
-            <a href="#book-car" class="btn-fleet"><i class="fas fa-arrow-right"></i> Book Now</a>
-          </div>
-        </div>
-      </div>
+      <?php endforeach; ?>
     </div>
   </div>
 </section>
@@ -511,26 +465,13 @@ include __DIR__ . '/includes/public_header.php';
 <section class="benefits-strip">
   <div class="container">
     <div class="benefits-grid">
-      <div class="benefit-item animate-on-scroll">
-        <div class="benefit-icon"><i class="fas fa-tools"></i></div>
-        <h4><?= block('car-rentals', 'benefit.1.title') ?></h4>
-        <p><?= block('car-rentals', 'benefit.1.text') ?></p>
+      <?php foreach (repeater_items('car-rentals', 'benefit') as $bi => $ben): ?>
+      <div class="benefit-item animate-on-scroll<?= $bi ? ' delay-' . min($bi, 3) : '' ?>">
+        <div class="benefit-icon"><i class="<?= $ben['icon'] ?: 'fas fa-circle-check' ?>"></i></div>
+        <h4><?= $ben['title'] ?></h4>
+        <p><?= $ben['text'] ?></p>
       </div>
-      <div class="benefit-item animate-on-scroll delay-1">
-        <div class="benefit-icon"><i class="fas fa-calendar-alt"></i></div>
-        <h4><?= block('car-rentals', 'benefit.2.title') ?></h4>
-        <p><?= block('car-rentals', 'benefit.2.text') ?></p>
-      </div>
-      <div class="benefit-item animate-on-scroll delay-2">
-        <div class="benefit-icon"><i class="fas fa-map-marker-alt"></i></div>
-        <h4><?= block('car-rentals', 'benefit.3.title') ?></h4>
-        <p><?= block('car-rentals', 'benefit.3.text') ?></p>
-      </div>
-      <div class="benefit-item animate-on-scroll delay-3">
-        <div class="benefit-icon"><i class="fas fa-headset"></i></div>
-        <h4><?= block('car-rentals', 'benefit.4.title') ?></h4>
-        <p><?= block('car-rentals', 'benefit.4.text') ?></p>
-      </div>
+      <?php endforeach; ?>
     </div>
   </div>
 </section>
@@ -548,34 +489,15 @@ include __DIR__ . '/includes/public_header.php';
         </p>
 
         <ol class="steps-list">
+          <?php foreach (repeater_items('car-rentals', 'step') as $si => $st): ?>
           <li class="step-item">
-            <div class="step-num">1</div>
+            <div class="step-num"><?= $si + 1 ?></div>
             <div class="step-body">
-              <strong><?= block('car-rentals', 'step.1.title') ?></strong>
-              <p><?= block('car-rentals', 'step.1.text') ?></p>
+              <strong><?= $st['title'] ?></strong>
+              <p><?= $st['text'] ?></p>
             </div>
           </li>
-          <li class="step-item">
-            <div class="step-num">2</div>
-            <div class="step-body">
-              <strong><?= block('car-rentals', 'step.2.title') ?></strong>
-              <p><?= block('car-rentals', 'step.2.text') ?></p>
-            </div>
-          </li>
-          <li class="step-item">
-            <div class="step-num">3</div>
-            <div class="step-body">
-              <strong><?= block('car-rentals', 'step.3.title') ?></strong>
-              <p><?= block('car-rentals', 'step.3.text') ?></p>
-            </div>
-          </li>
-          <li class="step-item">
-            <div class="step-num">4</div>
-            <div class="step-body">
-              <strong><?= block('car-rentals', 'step.4.title') ?></strong>
-              <p><?= block('car-rentals', 'step.4.text') ?></p>
-            </div>
-          </li>
+          <?php endforeach; ?>
         </ol>
 
         <div style="background:var(--off-white);border-radius:16px;padding:1.5rem;display:flex;align-items:start;gap:1rem;margin-top:1rem;">

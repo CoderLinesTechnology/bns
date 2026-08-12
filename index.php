@@ -51,12 +51,12 @@ include __DIR__ . '/includes/public_header.php';
 <div class="feature-strip">
   <div class="container">
     <div class="feature-strip-grid">
-      <?php foreach (['fas fa-shield-alt', 'fas fa-bolt', 'fas fa-globe', 'fas fa-headset'] as $fi => $ficon): $fn = $fi + 1; ?>
+      <?php foreach (repeater_items('home', 'feature') as $ft): ?>
       <div class="feature-item">
-        <div class="feature-item-icon"><i class="<?= $ficon ?>" style="color:var(--teal);font-size:1.6rem;"></i></div>
+        <div class="feature-item-icon"><i class="<?= $ft['icon'] ?: 'fas fa-circle-check' ?>" style="color:var(--teal);font-size:1.6rem;"></i></div>
         <div class="feature-item-text">
-          <div class="title"><?= block('home', "feature.$fn.title") ?></div>
-          <div class="sub"><?= block('home', "feature.$fn.sub") ?></div>
+          <div class="title"><?= $ft['title'] ?></div>
+          <div class="sub"><?= $ft['sub'] ?></div>
         </div>
       </div>
       <?php endforeach; ?>
@@ -74,27 +74,10 @@ include __DIR__ . '/includes/public_header.php';
     </div>
     <div class="grid-3" style="gap:1.5rem;">
       <?php
-      // Icon and destination are structural; titles and descriptions are editable
-      // through Admin → Pages → Home page.
-      $service_meta = [
-        ['fas fa-passport',       '/visa.php'],
-        ['fas fa-car',            '/airport-pickup.php'],
-        ['fas fa-car-side',       '/car-rentals.php'],
-        ['fas fa-hotel',          '/hotel-reservation.php'],
-        ['fas fa-umbrella-beach', '/tourism-packages.php'],
-        ['fas fa-id-card',        '/passport.php'],
-        ['fas fa-briefcase',      '/job-recruitment.php'],
-        ['fas fa-box',            '/package-collection.php'],
-        ['fas fa-user-nurse',     '/nurse-recruitment.php'],
-        ['fas fa-bolt',           '/electrical-training.php'],
-        ['fas fa-city',           '/dubai-tour.php'],
-        ['fas fa-globe-asia',     '/business-trip.php'],
-        ['fas fa-car-alt',        '/buy-car.php'],
-      ];
+      // Cards come from Admin → Pages → Home page, where they can be added and removed.
       $services = [];
-      foreach ($service_meta as $mi => [$icon, $link]) {
-          $n = $mi + 1;
-          $services[] = [$icon, block('home', "service.$n.name"), $link, block('home', "service.$n.desc")];
+      foreach (repeater_items('home', 'service') as $sv) {
+          $services[] = [$sv['icon'] ?: 'fas fa-circle-check', $sv['name'], $sv['link'] ?: '#', $sv['desc']];
       }
       foreach ($services as $i => [$icon, $name, $link, $desc]):
       ?>
@@ -121,28 +104,21 @@ include __DIR__ . '/includes/public_header.php';
       <p style="color:var(--grey-text);max-width:500px;margin-top:.5rem;"><?= block('home', 'packages.subtitle') ?></p>
     </div>
     <div class="grid-2" style="max-width:900px;margin:0 auto;">
-      <div class="package-card animate-on-scroll delay-1">
-        <div class="package-badge"><i class="fas fa-trophy" style="font-size:.65rem;"></i> <?= block('home', 'package.1.badge') ?></div>
+      <?php foreach (repeater_items('home', 'package') as $qi => $pk): ?>
+      <div class="package-card animate-on-scroll delay-<?= $qi + 1 ?>">
+        <?php if ($pk['badge']): ?>
+        <div class="package-badge"<?= $pk['colour'] ? ' style="background:' . $pk['colour'] . ';color:#fff;"' : '' ?>><i class="<?= $pk['icon'] ?: 'fas fa-star' ?>" style="font-size:.65rem;"></i> <?= $pk['badge'] ?></div>
+        <?php endif; ?>
         <div class="package-img">
-          <img src="<?= block('home', 'package.1.image') ?>" alt="<?= block('home', 'package.1.title') ?>" loading="lazy">
+          <img src="<?= $pk['image'] ?>" alt="<?= $pk['title'] ?>" loading="lazy">
         </div>
         <div class="package-body">
-          <h3><?= block('home', 'package.1.title') ?></h3>
-          <p><?= block('home', 'package.1.text') ?></p>
-          <a href="/dubai-tour.php" class="btn btn-primary"><?= block('home', 'package.1.button') ?> <i class="fas fa-arrow-right"></i></a>
+          <h3><?= $pk['title'] ?></h3>
+          <p><?= $pk['text'] ?></p>
+          <a href="<?= $pk['link'] ?: '#' ?>" class="btn btn-primary"><?= $pk['button'] ?> <i class="fas fa-arrow-right"></i></a>
         </div>
       </div>
-      <div class="package-card animate-on-scroll delay-2">
-        <div class="package-badge" style="background:var(--navy);color:#fff;"><i class="fas fa-globe-asia" style="font-size:.65rem;"></i> <?= block('home', 'package.2.badge') ?></div>
-        <div class="package-img">
-          <img src="<?= block('home', 'package.2.image') ?>" alt="<?= block('home', 'package.2.title') ?>" loading="lazy">
-        </div>
-        <div class="package-body">
-          <h3><?= block('home', 'package.2.title') ?></h3>
-          <p><?= block('home', 'package.2.text') ?></p>
-          <a href="/business-trip.php" class="btn btn-primary"><?= block('home', 'package.2.button') ?> <i class="fas fa-arrow-right"></i></a>
-        </div>
-      </div>
+      <?php endforeach; ?>
     </div>
   </div>
 </section>
@@ -161,7 +137,7 @@ include __DIR__ . '/includes/public_header.php';
           <?= block('home', 'carbanner.text') ?>
         </p>
         <div style="display:flex;flex-direction:column;gap:.85rem;margin-bottom:2rem;">
-          <?php foreach([block('home','carbanner.point.1'), block('home','carbanner.point.2'), block('home','carbanner.point.3'), block('home','carbanner.point.4')] as $pt): if (!$pt) continue; ?>
+          <?php foreach(block_lines('home', 'carbanner.points') as $pt): ?>
           <div style="display:flex;gap:.75rem;align-items:center;">
             <span style="color:var(--teal);font-size:1rem;"><i class="fas fa-check-circle"></i></span>
             <span style="color:rgba(255,255,255,.75);font-size:.93rem;"><?= $pt ?></span>
@@ -175,13 +151,8 @@ include __DIR__ . '/includes/public_header.php';
       <div class="animate-on-scroll delay-2" style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
         <?php
         $cars = [];
-        for ($ci = 1; $ci <= 4; $ci++) {
-            if (!block_has('home', "carbanner.car.$ci.image")) continue;
-            $cars[] = [
-                block('home', "carbanner.car.$ci.image"),
-                block('home', "carbanner.car.$ci.name"),
-                block('home', "carbanner.car.$ci.type"),
-            ];
+        foreach (repeater_items('home', 'bannercar') as $bc) {
+            $cars[] = [$bc['image'], $bc['name'], $bc['type']];
         }
         foreach($cars as [$img,$name,$type]):
         ?>
@@ -211,10 +182,7 @@ include __DIR__ . '/includes/public_header.php';
         <div style="display:flex;flex-direction:column;gap:1rem;">
           <?php
           $whys = [];
-          for ($wi = 1; $wi <= 4; $wi++) {
-              if (!block_has('home', "why.$wi.title")) continue;
-              $whys[] = [block('home', "why.$wi.title"), block('home', "why.$wi.desc")];
-          }
+          foreach (repeater_items('home', 'why') as $w) $whys[] = [$w['title'], $w['desc']];
           foreach ($whys as [$title, $desc]):
           ?>
           <div style="display:flex;gap:1rem;align-items:flex-start;">
@@ -236,10 +204,8 @@ include __DIR__ . '/includes/public_header.php';
             <?php
             $fact_icons = ['fas fa-globe-africa', 'fas fa-clipboard-list', 'fas fa-bolt', 'fab fa-whatsapp', 'fas fa-medal', 'fas fa-lock'];
             $facts = [];
-            foreach ($fact_icons as $fk => $ficon2) {
-                $n = $fk + 1;
-                if (!block_has('home', "why.fact.$n")) continue;
-                $facts[] = [$ficon2, block('home', "why.fact.$n")];
+            foreach (block_lines('home', 'why.facts') as $fk => $flabel) {
+                $facts[] = [$fact_icons[$fk] ?? 'fas fa-circle-check', $flabel];
             }
             foreach ($facts as [$icon, $label]):
             ?>
@@ -265,14 +231,10 @@ include __DIR__ . '/includes/public_header.php';
     <div class="grid-3">
       <?php
       $testimonials = [];
-      for ($ti = 1; $ti <= 6; $ti++) {
-          if (!block_has('home', "testimonial.$ti.name")) continue;
+      foreach (repeater_items('home', 'testimonial') as $tm) {
           $testimonials[] = [
-              block('home', "testimonial.$ti.initials"),
-              block('home', "testimonial.$ti.name"),
-              block('home', "testimonial.$ti.role"),
-              max(0, min(5, (int)block_raw('home', "testimonial.$ti.rating"))),
-              block('home', "testimonial.$ti.text"),
+              $tm['initials'], $tm['name'], $tm['role'],
+              max(0, min(5, (int)$tm['rating'])), $tm['text'],
           ];
       }
       foreach ($testimonials as $i => [$init, $name, $role, $rating, $text]):

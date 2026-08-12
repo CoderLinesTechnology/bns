@@ -26,26 +26,10 @@ include __DIR__ . '/includes/public_header.php';
   <div class="container">
     <div class="grid-3" style="gap:1.5rem;">
       <?php
-      // Icon and destination are structural; the title and description are editable
-      // through Admin → Pages → Services.
-      $service_meta = [
-        ['fas fa-passport',       '/visa.php'],
-        ['fas fa-car',            '/airport-pickup.php'],
-        ['fas fa-car-side',       '/car-rentals.php'],
-        ['fas fa-hotel',          '/hotel-reservation.php'],
-        ['fas fa-umbrella-beach', '/tourism-packages.php'],
-        ['fas fa-id-card',        '/passport.php'],
-        ['fas fa-briefcase',      '/job-recruitment.php'],
-        ['fas fa-box',            '/package-collection.php'],
-        ['fas fa-user-nurse',     '/nurse-recruitment.php'],
-        ['fas fa-bolt',           '/electrical-training.php'],
-        ['fas fa-city',           '/dubai-tour.php'],
-        ['fas fa-globe-asia',     '/business-trip.php'],
-      ];
+      // Cards come from Admin → Pages → Services, where they can be added and removed.
       $services = [];
-      foreach ($service_meta as $mi => [$icon, $link]) {
-          $n = $mi + 1;
-          $services[] = [$icon, block('services', "card.$n.name"), $link, block('services', "card.$n.desc")];
+      foreach (repeater_items('services', 'card') as $sv) {
+          $services[] = [$sv['icon'] ?: 'fas fa-circle-check', $sv['name'], $sv['link'] ?: '#', $sv['desc']];
       }
       foreach ($services as $i => [$icon, $name, $link, $desc]):
       ?>

@@ -5,19 +5,14 @@ require_once __DIR__ . '/includes/config.php';
 require_once __DIR__ . '/includes/auth.php';
 admin_start_session();
 
-// Sections and questions come from Admin → Pages → FAQ. A section with an empty
-// heading is skipped, and so is any question left blank — so clearing a field in
-// the admin panel removes it from the page.
-$faqs = [];
-for ($fc = 1; $fc <= 5; $fc++) {
-    if (!block_has('faq', "cat.$fc.title")) continue;
-    $items = [];
-    for ($fq = 1; $fq <= 6; $fq++) {
-        if (!block_has('faq', "cat.$fc.q$fq.question")) continue;
-        $items[] = [block('faq', "cat.$fc.q$fq.question"), block('faq', "cat.$fc.q$fq.answer")];
-    }
-    if ($items) $faqs[] = [block('faq', "cat.$fc.title"), $items];
+// Questions come from Admin → Pages → FAQ, where they can be added and removed.
+// They are grouped by their Section field, in the order they appear there.
+$grouped = [];
+foreach (repeater_items('faq', 'qa') as $qa) {
+    $grouped[$qa['section']][] = [$qa['question'], $qa['answer']];
 }
+$faqs = [];
+foreach ($grouped as $section => $items) $faqs[] = [$section, $items];
 
 $page_data  = get_page('faq');
 $page_title = $page_data['title'] ?? 'FAQ';

@@ -272,11 +272,77 @@
     render();
   }
 
+  /* ------------------------------------------------------------ repeaters */
+
+  var newRowSeq = 0;
+
+  function renumber(rep) {
+    var items = rep.querySelectorAll('.bns-repeater-item');
+    items.forEach(function (item, i) {
+      var num = item.querySelector('.bns-repeater-title .num');
+      if (num) num.textContent = i + 1;
+    });
+    var badge = rep.querySelector('.bns-repeater-count');
+    if (badge) badge.textContent = items.length;
+
+    var addBtn = rep.querySelector('[data-action=add-item]');
+    if (addBtn) {
+      var max = parseInt(rep.dataset.max || '50', 10);
+      addBtn.disabled = items.length >= max;
+      addBtn.title = addBtn.disabled ? 'Maximum of ' + max + ' reached' : '';
+    }
+  }
+
+  function wireRepeater(rep) {
+    if (rep.dataset.repReady) return;
+    rep.dataset.repReady = '1';
+
+    var list = rep.querySelector('.bns-repeater-items');
+    var tpl  = rep.querySelector('[data-repeater-template]');
+
+    rep.addEventListener('click', function (e) {
+      var addBtn = e.target.closest('[data-action=add-item]');
+      if (addBtn && rep.contains(addBtn)) {
+        e.preventDefault();
+        var max = parseInt(rep.dataset.max || '50', 10);
+        if (list.querySelectorAll('.bns-repeater-item').length >= max) return;
+
+        // Unique key per new row so PHP sees them as separate entries.
+        var html = tpl.innerHTML.replace(/__IDX__/g, 'new_' + (++newRowSeq));
+        var wrap = document.createElement('div');
+        wrap.innerHTML = html.trim();
+        var node = wrap.firstElementChild;
+        list.appendChild(node);
+        init(node);
+        renumber(rep);
+        node.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        var first = node.querySelector('input[type=text], textarea');
+        if (first) first.focus();
+        return;
+      }
+
+      var rmBtn = e.target.closest('[data-action=remove-item]');
+      if (rmBtn && rep.contains(rmBtn)) {
+        e.preventDefault();
+        var item = rmBtn.closest('.bns-repeater-item');
+        if (!item) return;
+        var label = item.querySelector('input[type=text]');
+        var name  = label && label.value ? '"' + label.value + '"' : 'this item';
+        if (!window.confirm('Remove ' + name + ' from the page?\n\nIt is only removed when you press Save changes.')) return;
+        item.remove();
+        renumber(rep);
+      }
+    });
+
+    renumber(rep);
+  }
+
   /* ----------------------------------------------------------------- init */
 
   function init(root) {
     (root || document).querySelectorAll('textarea[data-rich]').forEach(build);
     (root || document).querySelectorAll('.bns-imgfield').forEach(wireImageField);
+    (root || document).querySelectorAll('.bns-repeater').forEach(wireRepeater);
   }
 
   if (document.readyState === 'loading') {

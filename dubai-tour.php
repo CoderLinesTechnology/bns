@@ -100,11 +100,8 @@ include __DIR__ . '/includes/public_header.php';
 
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:2.5rem;" class="grid-1">
           <?php
-          // Inclusions come from Admin → Pages → Dubai Tour; blank ones are skipped.
-          $inclusions = [];
-          for ($ii = 1; $ii <= 10; $ii++) {
-              if (block_has('dubai-tour', "inc.$ii")) $inclusions[] = block('dubai-tour', "inc.$ii");
-          }
+          // Inclusions come from Admin → Pages → Dubai Tour, one per line.
+          $inclusions = block_lines('dubai-tour', 'inclusions');
           foreach ($inclusions as $inc):
           ?>
           <div style="display:flex;align-items:center;gap:.75rem;font-size:.95rem;font-weight:500;"><i class="fas fa-check" style="color:var(--teal);font-size:1.1rem;"></i> <?= $inc ?></div>
@@ -115,10 +112,7 @@ include __DIR__ . '/includes/public_header.php';
         <p style="color:var(--grey-text);margin-bottom:1.5rem;font-size:.9rem;"><?= block('dubai-tour', 'docs.text') ?></p>
         <div style="display:flex;flex-direction:column;gap:.75rem;margin-bottom:2.5rem;">
           <?php
-          $reqs = [];
-          for ($di = 1; $di <= 6; $di++) {
-              if (block_has('dubai-tour', "doc.$di")) $reqs[] = block('dubai-tour', "doc.$di");
-          }
+          $reqs = block_lines('dubai-tour', 'documents');
           foreach ($reqs as $f):
           ?>
           <div style="display:flex;align-items:center;gap:.5rem;font-size:.875rem;"><i class="fas fa-check-circle" style="color:var(--teal);"></i> <?= $f ?></div>

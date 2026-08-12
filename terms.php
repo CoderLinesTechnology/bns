@@ -24,13 +24,10 @@ include __DIR__ . '/includes/public_header.php';
   <div class="container" style="max-width:860px;">
     <div class="card" style="padding:2.5rem;">
       <?php
-      // Clauses come from Admin → Pages → Terms & Conditions. A clause with an
-      // empty heading is skipped, so clearing one removes it from the page.
+      // Clauses come from Admin → Pages → Terms & Conditions, where they can be
+      // added and removed.
       $sections = [];
-      for ($ci = 1; $ci <= 12; $ci++) {
-          if (!block_has('terms', "clause.$ci.title")) continue;
-          $sections[] = [block('terms', "clause.$ci.title"), block('terms', "clause.$ci.body")];
-      }
+      foreach (repeater_items('terms', 'clause') as $cl) $sections[] = [$cl['title'], $cl['body']];
       foreach ($sections as $i => [$title, $body]):
       ?>
       <div style="margin-bottom:2rem;<?= $i > 0 ? 'padding-top:2rem;border-top:1px solid var(--grey-light);' : '' ?>">

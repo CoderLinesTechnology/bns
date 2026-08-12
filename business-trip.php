@@ -90,9 +90,9 @@ include __DIR__ . '/includes/public_header.php';
         <h3><?= block('business-trip', 'dubai.title') ?></h3>
         <p style="color:var(--grey-text);"><?= block('business-trip', 'dubai.text') ?></p>
         <ul style="list-style:none;display:flex;flex-direction:column;gap:.5rem;margin-top:1rem;">
-          <?php for ($bi = 1; $bi <= 6; $bi++): if (!block_has('business-trip', "dubai.point.$bi")) continue; $f = block('business-trip', "dubai.point.$bi"); ?>
+          <?php foreach (block_lines('business-trip', 'dubai.points') as $f): ?>
           <li style="display:flex;align-items:center;gap:.5rem;font-size:.875rem;"><i class="fas fa-check-circle" style="color:var(--teal);"></i> <?= $f ?></li>
-          <?php endfor; ?>
+          <?php endforeach; ?>
         </ul>
       </div>
       <div class="card" style="padding:2rem;border-top:4px solid var(--gold);">
@@ -100,9 +100,9 @@ include __DIR__ . '/includes/public_header.php';
         <h3><?= block('business-trip', 'china.title') ?></h3>
         <p style="color:var(--grey-text);"><?= block('business-trip', 'china.text') ?></p>
         <ul style="list-style:none;display:flex;flex-direction:column;gap:.5rem;margin-top:1rem;">
-          <?php for ($bi = 1; $bi <= 6; $bi++): if (!block_has('business-trip', "china.point.$bi")) continue; $f = block('business-trip', "china.point.$bi"); ?>
+          <?php foreach (block_lines('business-trip', 'china.points') as $f): ?>
           <li style="display:flex;align-items:center;gap:.5rem;font-size:.875rem;"><i class="fas fa-check-circle" style="color:var(--gold);"></i> <?= $f ?></li>
-          <?php endfor; ?>
+          <?php endforeach; ?>
         </ul>
       </div>
     </div>
