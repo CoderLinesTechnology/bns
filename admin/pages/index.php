@@ -24,11 +24,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_page'])) {
         $error = 'Unknown page.';
     } else {
         // SEO fields live in site_pages, alongside the slug the public page loads.
-        $title = trim($_POST['title'] ?? '');
-        $meta  = trim($_POST['meta_desc'] ?? '');
-        $stmt  = $db->prepare("SELECT id FROM site_pages WHERE slug = ? LIMIT 1");
+        // Only touch them when they were actually submitted: a POST that carries
+        // just repeater rows must not wipe the page title.
+        $stmt = $db->prepare("SELECT id, title, meta_desc FROM site_pages WHERE slug = ? LIMIT 1");
         $stmt->execute([$slug]);
-        if ($row = $stmt->fetch()) {
+        $row = $stmt->fetch();
+
+        $title = array_key_exists('title', $_POST)
+            ? trim($_POST['title'])
+            : (string)($row['title'] ?? $registry[$slug]['label']);
+        $meta = array_key_exists('meta_desc', $_POST)
+            ? trim($_POST['meta_desc'])
+            : (string)($row['meta_desc'] ?? '');
+
+        // An empty title would render a blank browser tab, so fall back to the
+        // page's name rather than saving nothing.
+        if ($title === '') $title = (string)($row['title'] ?? '') ?: $registry[$slug]['label'];
+
+        if ($row) {
             $db->prepare("UPDATE site_pages SET title=?, meta_desc=?, updated_by=? WHERE id=?")
                ->execute([$title, $meta, $_SESSION['admin_id'] ?? null, $row['id']]);
         } else {
